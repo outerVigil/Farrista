@@ -1476,6 +1476,34 @@
       scene.background = new THREE.Color(0x1e1c1a);
       scene.fog = new THREE.FogExp2(0x1e1c1a, 0.025);
 
+      const envScene = new THREE.Scene();
+      envScene.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: 0x2a2420, side: THREE.BackSide })));
+      [[-9, 11, 7, 0xfff1d6], [9, 9, -5, 0xffdcaa], [0, 15, 0, 0xffffff]].forEach(([x, y, z, c]) => {
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+        panel.position.set(x, y, z);
+        panel.lookAt(0, 0, 0);
+        envScene.add(panel);
+      });
+      scene.environment = new THREE.PMREMGenerator(renderer).fromScene(envScene, 0.04).texture;
+
+      function makeGrainTexture() {
+        const c = document.createElement('canvas');
+        c.width = c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 6000; i++) {
+          ctx.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.14)' : 'rgba(255,240,220,0.08)';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+        const t = new THREE.CanvasTexture(c);
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(6, 6);
+        t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+      }
+      const grainMap = makeGrainTexture();
+
       const camera = new THREE.PerspectiveCamera(42, stage.clientWidth / stage.clientHeight, 0.1, 100);
 
       function resizeStudio() {
@@ -1508,7 +1536,7 @@
 
       const floor = new THREE.Mesh(
         new THREE.CircleGeometry(16, 96),
-        new THREE.MeshStandardMaterial({ color: 0x3a3129, roughness: 0.9, metalness: 0.02 })
+        new THREE.MeshStandardMaterial({ color: 0x4a3d32, roughness: 0.92, metalness: 0.02, map: grainMap })
       );
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
@@ -1516,7 +1544,7 @@
 
       const aisle = new THREE.Mesh(
         new THREE.PlaneGeometry(2.4, 11),
-        new THREE.MeshStandardMaterial({ color: 0x7a1223, roughness: 0.9 })
+        new THREE.MeshStandardMaterial({ color: 0x8a1b2c, roughness: 0.9, map: grainMap })
       );
       aisle.rotation.x = -Math.PI / 2;
       aisle.position.set(0, 0.01, 2.2);
@@ -1524,10 +1552,19 @@
       scene.add(aisle);
 
       const hedgeMat = new THREE.MeshStandardMaterial({ color: 0x2c4a2c, roughness: 0.95 });
+      const hedgeGeo = new THREE.IcosahedronGeometry(1, 3);
+      const hedgePos = hedgeGeo.attributes.position;
+      for (let i = 0; i < hedgePos.count; i++) {
+        const x = hedgePos.getX(i), y = hedgePos.getY(i), z = hedgePos.getZ(i);
+        const k = 1 + 0.12 * Math.sin(x * 7.1 + y * 3.3) * Math.cos(z * 5.7 - y * 2.1);
+        hedgePos.setXYZ(i, x * k, y * k, z * k);
+      }
+      hedgeGeo.computeVertexNormals();
       for (let i = 0; i < 36; i++) {
         const a = (i / 36) * Math.PI * 2;
         const r = 13.2 + (i % 3) * 0.4;
-        const hedge = new THREE.Mesh(new THREE.SphereGeometry(1.1 + (i % 4) * 0.12, 12, 10), hedgeMat);
+        const hedge = new THREE.Mesh(hedgeGeo, hedgeMat);
+        hedge.scale.setScalar(1.1 + (i % 4) * 0.12);
         hedge.position.set(Math.cos(a) * r, 0.9, Math.sin(a) * r);
         hedge.castShadow = true;
         hedge.receiveShadow = true;
@@ -1545,6 +1582,7 @@
       const ivoryMat = new THREE.MeshStandardMaterial({ color: 0xfdfbf7, roughness: 0.5 });
       const marigoldMat = new THREE.MeshStandardMaterial({ color: 0xf08c24, roughness: 0.6 });
       const marbleMat = new THREE.MeshStandardMaterial({ color: 0xefe8dc, roughness: 0.35, metalness: 0.05 });
+      const canopyMat = new THREE.MeshStandardMaterial({ color: 0xf6efe3, roughness: 0.85, side: THREE.DoubleSide });
 
       function createMandap(x, z) {
         const g = new THREE.Group();
@@ -1569,11 +1607,16 @@
           g.add(garland);
         });
 
-        const canopy = new THREE.Mesh(new THREE.ConeGeometry(2.6, 0.85, 4), sindoorMat);
-        canopy.rotation.y = Math.PI / 4;
-        canopy.position.y = 3.25;
+        const canopy = new THREE.Mesh(new THREE.SphereGeometry(2.7, 48, 18, 0, Math.PI * 2, 0, Math.PI / 3), canopyMat);
+        canopy.position.y = 1.5;
         canopy.castShadow = true;
+        canopy.receiveShadow = true;
         g.add(canopy);
+
+        const canopyRim = new THREE.Mesh(new THREE.TorusGeometry(2.34, 0.04, 8, 64), goldMat);
+        canopyRim.rotation.x = Math.PI / 2;
+        canopyRim.position.y = 2.85;
+        g.add(canopyRim);
 
         const havan = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.25, 0.22, 16), goldMat);
         havan.position.y = 0.46;
@@ -1655,6 +1698,13 @@
         back.rotation.x = -0.08;
         back.castShadow = true;
         g.add(back);
+
+        const hitArea = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.4, 0.4, 1.0, 12),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+        );
+        hitArea.position.y = 0.5;
+        g.add(hitArea);
         return g;
       }
 
