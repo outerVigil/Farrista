@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a wedding ceremony package | Farrista</title>
+  <meta name="description" content="Fixed rupee prices for mandap, chairs, tables and lanterns. Pay a 10% refundable token, 40% advance, and 50% after the on-site check." />
+  <meta property="og:title" content="Book a wedding ceremony package | Farrista" />
+  <meta property="og:description" content="Fixed rupee prices for Indian wedding decor set up on site. No hidden add-ons." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1b1d3d" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Indian wedding ceremony decor",
+    "provider": { "@type": "Organization", "name": "Farrista" },
+    "areaServed": "India",
+    "offers": [
+      { "@type": "Offer", "name": "Haldi & Mehendi", "priceCurrency": "INR", "price": "4240" },
+      { "@type": "Offer", "name": "Sangeet Night", "priceCurrency": "INR", "price": "5630" },
+      { "@type": "Offer", "name": "Royal Mandap", "priceCurrency": "INR", "price": "9320" },
+      { "@type": "Offer", "name": "Courtyard Lights", "priceCurrency": "INR", "price": "3380" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --dusk: #1b1d3d;
+      --ink: #22212b;
+      --paper: #f6f1e7;
+      --marigold: #e0a430;
+      --sindoor: #9b2a2c;
+      --rule: #cdc3af;
+      --muted: #4d4b57;
+      --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
+      --text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--text); }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+    .skip { position: absolute; left: 12px; top: -48px; background: var(--dusk); color: var(--paper); padding: 10px 14px; border-radius: 6px; z-index: 10; }
+    .skip:focus { top: 12px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header { border-bottom: 1px solid var(--rule); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
+    .mark { font-family: var(--display); font-size: 22px; text-decoration: none; }
+    .mark:focus-visible { outline-offset: 4px; }
+
+    .intro { padding: clamp(48px, 9vw, 96px) 0 clamp(32px, 6vw, 64px); display: grid; gap: 20px; max-width: 46rem; }
+    h1 { font-family: var(--display); font-weight: 500; font-size: clamp(38px, 6.4vw, 64px); line-height: 1.04; letter-spacing: -0.01em; }
+    .intro p { color: var(--muted); font-size: clamp(17px, 2vw, 19px); max-width: 36rem; }
+
+    fieldset { border: 0; }
+    legend { font-family: var(--display); font-size: 26px; margin-bottom: 8px; padding: 0; }
+    .hint { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+    .packages { border-top: 2px solid var(--ink); }
+    .pkg { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 20px; align-items: center; padding: 22px 16px; margin: 0 -16px; border-bottom: 1px solid var(--rule); cursor: pointer; min-height: 56px; border-radius: 4px; }
+    .pkg:hover { background: rgba(27, 29, 61, 0.04); }
+    .pkg input { width: 22px; height: 22px; accent-color: var(--sindoor); grid-row: span 2; align-self: center; margin-right: 4px; }
+    .pkg:has(input:checked) { background: var(--dusk); color: var(--paper); }
+    .pkg:has(input:focus-visible) { outline: 3px solid var(--marigold); outline-offset: 2px; }
+    .pkg .name { font-family: var(--display); font-size: 24px; line-height: 1.2; grid-column: 2; grid-row: 1; }
+    .pkg .units { color: var(--muted); font-size: 15px; grid-column: 2 / 4; grid-row: 2; }
+    .pkg .price { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 20px; grid-column: 3; grid-row: 1; justify-self: end; }
+    .pkg:has(input:checked) .units { color: #d9d4e6; }
+
+    .plan { margin-top: clamp(40px, 7vw, 72px); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 64px); align-items: start; padding-bottom: clamp(56px, 10vw, 112px); }
+    .plan h2 { font-family: var(--display); font-weight: 500; font-size: 30px; margin-bottom: 16px; }
+    .steps { list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 8px 12px; padding: 16px 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+    .steps li:last-child { border-bottom: 1px solid var(--rule); }
+    .steps li::before { content: counter(s) '.'; color: var(--sindoor); font-weight: 650; }
+    .steps small { grid-column: 2 / 4; color: var(--muted); font-size: 15px; }
+    .total-box { border-left: 3px solid var(--marigold); padding-left: 24px; }
+    .total-box .label { color: var(--muted); }
+    .total { font-family: var(--display); font-size: clamp(44px, 7vw, 60px); line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 4px; }
+    .total-box p + p { margin-top: 14px; color: var(--muted); font-size: 15px; }
+
+    @media (max-width: 760px) { .plan { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  </style>
+<link rel="stylesheet" href="fx/catalogue.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to packages</a>
+  <header>
+    <div class="wrap">
+      <a class="mark" href="#">Farrista</a>
+      <span class="hint" style="margin:0">Fixed rupee prices</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Book your wedding ceremony decor, set up on site.</h1>
+      <p>Choose a package and see exactly what you pay and when. Every price is the sum of its items, with no hidden add-ons.</p>
+    </section>
+
+    <form onsubmit="return false" aria-describedby="pkg-hint">
+      <fieldset>
+        <legend>Choose a package</legend>
+        <p class="hint" id="pkg-hint">Prices include setup and the on-site coordinator.</p>
+        <div class="packages" id="packages"></div>
+      </fieldset>
+    </form>
+
+    <section class="plan" aria-labelledby="plan-title" aria-live="polite">
+      <div>
+        <h2 id="plan-title">Your payment plan</h2>
+        <ol class="steps">
+          <li><span>Token to hold the date</span><span id="token">₹0</span><small>10%, refundable</small></li>
+          <li><span>Advance</span><span id="advance">₹0</span><small>40% of the total</small></li>
+          <li><span>Final payment</span><span id="final">₹0</span><small>50%, paid after the coordinator verifies the mandap and seating</small></li>
+        </ol>
+      </div>
+      <div class="total-box">
+        <p class="label">Package total</p>
+        <p class="total" id="total">₹0</p>
+        <p>The three payments always add up to this total.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const UNIT = { chairs: 20, tables: 180, mandap: 2400, lights: 450 };
+    const PACKAGES = [
+      { id: 'haldi', name: 'Haldi & Mehendi', chairs: 20, tables: 3, mandap: 1, lights: 2 },
+      { id: 'sangeet', name: 'Sangeet Night', chairs: 40, tables: 6, mandap: 1, lights: 3 },
+      { id: 'royal', name: 'Royal Mandap', chairs: 64, tables: 8, mandap: 2, lights: 4 },
+      { id: 'lights', name: 'Courtyard Lights', chairs: 16, tables: 2, mandap: 0, lights: 6 }
+    ];
+    const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    const totalOf = p => p.chairs * UNIT.chairs + p.tables * UNIT.tables + p.mandap * UNIT.mandap + p.lights * UNIT.lights;
+
+    const list = document.getElementById('packages');
+    PACKAGES.forEach((p, i) => {
+      const row = document.createElement('label');
+      row.className = 'pkg';
+      row.innerHTML = `
+        <input type="radio" name="package" value="${p.id}" ${i === 0 ? 'checked' : ''}>
+        <span class="name">${p.name}</span>
+        <span class="units">${p.chairs} chairs, ${p.tables} tables, ${p.mandap} mandap, ${p.lights} lantern pillars</span>
+        <span class="price">${inr(totalOf(p))}</span>`;
+      list.appendChild(row);
+    });
+
+    function update() {
+      const chosen = PACKAGES.find(p => p.id === document.querySelector('input[name="package"]:checked').value);
+      const total = totalOf(chosen);
+      const token = Math.round(total * 0.1);
+      const advance = Math.round(total * 0.4);
+      document.getElementById('token').textContent = inr(token);
+      document.getElementById('advance').textContent = inr(advance);
+      document.getElementById('final').textContent = inr(total - token - advance);
+      document.getElementById('total').textContent = inr(total);
+    }
+    list.addEventListener('change', update);
+    update();
+  </script>
+<script src="fx/catalogue.js" defer data-bg="#f6f1e7" data-ink="#22212b" data-muted="#4d4b57" data-accent="#9b2a2c" data-accent-ink="#fbf7f0" data-rule="#cdc3af"></script>
+</body>
+</html>

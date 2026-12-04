@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farrista | Royal Indian Wedding Decor &amp; 3D Gifting</title>
+  <meta name="description" content="Gift Indian wedding decor in live 3D from anywhere in the world, while Farrista handles every setup on site." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* Hallmark · genre: editorial · theme: custom (mist alabaster, espresso ink, saffron gold and sindoor crimson) · hero: Stage · nav: edge-aligned · footer: mast · signature: Scrolltide-inspired depth hero with photorealistic perched butterfly behind-text layering and floating metric cards · fonts: Cormorant Garamond, Plus Jakarta Sans */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, kept focused on the hero arrival, blessing card, family relief, and 3D courtyard */
+    :root {
+      --color-mist: #dce4e8;
+      --color-alabaster: #f5f2ed;
+      --color-ivory: #fcfaf6;
+      --color-ink: #1c1b22;
+      --color-ink-muted: #595663;
+      --color-charcoal: #1b1a23;
+      --color-charcoal-card: #252430;
+      --color-saffron: #d49234;
+      --color-saffron-deep: #b2751f;
+      --color-gold-soft: #f3e1c2;
+      --color-sindoor: #8f2b42;
+      --color-watermark: rgba(252, 250, 246, 0.72);
+      --color-border: rgba(28, 27, 34, 0.12);
+      --color-border-light: rgba(252, 250, 246, 0.2);
+      --color-scrim-top: rgba(27, 26, 35, 0.38);
+      --color-scrim: rgba(27, 26, 35, 0.76);
+      --color-scrim-soft: rgba(27, 26, 35, 0.18);
+      --color-shadow: rgba(27, 26, 35, 0.22);
+      --color-hint-bg: rgba(27, 26, 35, 0.88);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+      --text-caption: 12px;
+      --text-sm: 14px;
+      --text-body: 16px;
+      --text-lg: 18px;
+      --text-heading-sm: 28px;
+      --text-heading: 38px;
+      --text-display: 60px;
+
+      --max-width: 1240px;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-alabaster);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--color-alabaster);
+      color: var(--color-ink);
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; font-size: inherit; }
+
+    :focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 2px; }
+    button:disabled, input:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; right: 0; height: 2px;
+      background-color: var(--color-saffron);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    /* Editorial Top Navigation */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0; z-index: 120;
+      color: var(--color-ivory);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background-color: var(--color-ivory);
+      color: var(--color-ink);
+      border-bottom-color: var(--color-border);
+    }
+
+    .navbar.scrolled .btn-light {
+      color: var(--color-ink);
+      border-color: var(--color-ink);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: inherit;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 12px;
+      font-weight: 600;
+      color: inherit;
+      opacity: 0.88;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    /* Buttons (One Filled Primary Recipe) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background-color: var(--color-saffron);
+      color: var(--color-ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-saffron-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-ink);
+      background: transparent;
+      color: var(--color-ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-ink);
+      color: var(--color-ivory);
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border-light);
+      background: transparent;
+      color: var(--color-ivory);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Scrolltide-Style Full-Bleed Depth Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--color-mist);
+      color: var(--color-ink);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 104px 24px 48px;
+    }
+
+    .hero-watermark {
+      position: fixed;
+      top: 15dvh;
+      left: clamp(24px, 5vw, 72px);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(72px, 12vw, 164px);
+      color: var(--color-watermark);
+      line-height: 1;
+      transform-origin: top left;
+      user-select: none;
+      z-index: 125;
+      white-space: nowrap;
+      will-change: transform, color;
+    }
+
+    .hero-subject-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      pointer-events: none;
+    }
+
+    .hero-subject {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 56% 42%;
+      transform-origin: center center;
+    }
+
+    .hero-subject-landed {
+      opacity: 0;
+      z-index: 2;
+    }
+
+    .hero-flight-butterfly {
+      position: relative;
+      z-index: 3;
+      width: min(42vw, 440px);
+      height: auto;
+      mix-blend-mode: multiply;
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-ui {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, var(--color-scrim-top) 0%, var(--color-scrim-soft) 45%, var(--color-scrim) 100%);
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.5vw, var(--text-display));
+      font-weight: 600;
+      line-height: 1.02;
+      color: var(--color-ivory);
+      text-wrap: balance;
+    }
+
+    .hero-lede {
+      font-size: var(--text-body);
+      color: var(--color-gold-soft);
+      max-width: 360px;
+    }
+
+    /* Bottom-Right Floating Metric / Ceremony Cards */
+    .hero-cards {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .float-card {
+      width: 156px;
+      padding: 16px;
+      border-radius: 14px;
+      background-color: var(--color-charcoal);
+      color: var(--color-ivory);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 20px 40px var(--color-shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .float-card:hover { transform: translateY(-4px); }
+
+    .float-card-thumb {
+      width: 100%;
+      height: 68px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .float-card-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--color-gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .float-card-label {
+      font-size: var(--text-caption);
+      color: var(--color-gold-soft);
+    }
+
+    /* Sections */
+    .section {
+      width: 100%;
+      padding: 80px 24px;
+      background-color: var(--color-alabaster);
+      color: var(--color-ink);
+    }
+
+    .section-charcoal {
+      width: 100%;
+      padding: 80px 24px;
+      background-color: var(--color-charcoal);
+      color: var(--color-ivory);
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .heading-lg {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 600;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .heading-sm {
+      font-family: var(--font-display);
+      font-size: var(--text-heading-sm);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .body-muted {
+      font-size: var(--text-body);
+      color: var(--color-ink-muted);
+    }
+
+    .section-charcoal .body-muted { color: var(--color-gold-soft); }
+
+    /* Interactive Gift Composer + Photorealistic Card */
+    .composer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .composer-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .occasion-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .occasion-btn {
+      text-align: left;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: var(--color-ink);
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .occasion-btn:hover { border-color: var(--color-saffron); }
+
+    .occasion-btn.active {
+      border-color: var(--color-sindoor);
+      background-color: var(--color-ivory);
+    }
+
+    .occasion-name { font-weight: 600; font-size: var(--text-sm); }
+    .occasion-price { font-size: var(--text-caption); color: var(--color-sindoor); font-variant-numeric: tabular-nums; }
+
+    .blessing-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-ivory);
+      color: var(--color-ink);
+      outline: none;
+    }
+
+    .blessing-input:focus { border-color: var(--color-saffron); }
+
+    .gift-stage { perspective: 1200px; }
+
+    .gift-photo-card {
+      position: relative;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      min-height: 400px;
+      display: flex;
+      align-items: flex-end;
+      color: var(--color-ivory);
+      background-color: var(--color-charcoal);
+      box-shadow: 0 28px 56px var(--color-shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .gift-photo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gift-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--color-scrim-soft) 0%, var(--color-scrim) 100%);
+    }
+
+    .gift-photo-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateZ(24px);
+    }
+
+    .gift-card-title {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--color-gold-soft);
+    }
+
+    .gift-card-msg {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--color-ivory);
+    }
+
+    .gift-card-amount {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Family Relief Toggle */
+    .compare-box {
+      background-color: var(--color-ivory);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .compare-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background-color: var(--color-mist);
+      color: var(--color-ink);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      gap: 4px;
+    }
+
+    .pill-tab {
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--color-ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-tab.active {
+      background-color: var(--color-ink);
+      color: var(--color-ivory);
+    }
+
+    .compare-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .compare-list li {
+      background-color: var(--color-alabaster);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: var(--text-sm);
+      color: var(--color-ink-muted);
+    }
+
+    .compare-list strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: var(--text-body);
+      color: var(--color-ink);
+    }
+
+    /* Interactive 3D Shaadi Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .viewport-card {
+      background-color: var(--color-charcoal-card);
+      color: var(--color-ivory);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 540px;
+    }
+
+    .viewport-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-group-dark {
+      display: inline-flex;
+      background-color: var(--color-charcoal);
+      color: var(--color-ivory);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      gap: 4px;
+    }
+
+    .pill-tab-dark {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--color-gold-soft);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-tab-dark.active {
+      background-color: var(--color-saffron);
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+
+    .canvas-stage {
+      position: relative;
+      flex: 1;
+      min-height: 410px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--color-charcoal);
+      cursor: grab;
+    }
+
+    .canvas-stage.mode-move { cursor: crosshair; }
+    .canvas-stage:active { cursor: grabbing; }
+
+    #studio-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    .viewport-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-hint-bg);
+      color: var(--color-gold-soft);
+      font-size: var(--text-caption);
+      pointer-events: none;
+    }
+
+    .viewport-bottombar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .config-card {
+      background-color: var(--color-charcoal-card);
+      color: var(--color-ivory);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .calc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border-light);
+      gap: 12px;
+    }
+
+    .calc-item:last-child { border-bottom: none; }
+    .calc-item-info { display: flex; flex-direction: column; gap: 4px; }
+    .calc-item-name { font-size: var(--text-body); font-weight: 500; }
+    .calc-item-spec { font-size: var(--text-caption); color: var(--color-gold-soft); }
+
+    .qty-control { display: inline-flex; align-items: center; gap: 12px; }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border-light);
+      background: transparent;
+      color: var(--color-ivory);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-value { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    .summary-strip {
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-total { display: flex; justify-content: space-between; align-items: baseline; }
+
+    .total-figure {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--color-gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .milestone-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .milestone-cell { display: flex; flex-direction: column; gap: 4px; }
+    .milestone-label { font-size: var(--text-caption); color: var(--color-gold-soft); }
+    .milestone-val { font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Booking Close Strip */
+    .close-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .email-capture {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 480px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-ivory);
+      gap: 8px;
+    }
+
+    .email-capture input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      color: var(--color-ink);
+      outline: none;
+    }
+
+    .capture-feedback { min-height: 24px; font-size: var(--text-sm); color: var(--color-sindoor); }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--color-border);
+      padding: 32px 24px;
+      background-color: var(--color-alabaster);
+      color: var(--color-ink-muted);
+      font-size: var(--text-sm);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .composer-grid, .studio-grid { grid-template-columns: minmax(0, 1fr); }
+      .compare-list { grid-template-columns: minmax(0, 1fr); }
+      .nav-links { display: none; }
+      .hero-cards { width: 100%; }
+      .float-card { flex: 1; min-width: 120px; }
+    }
+
+    @media (max-width: 600px) {
+      .occasion-list, .milestone-row { grid-template-columns: 1fr; }
+      .email-capture { flex-direction: column; border-radius: 16px; padding: 12px; }
+      .email-capture input { width: 100%; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Editorial Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <span style="width: 112px;" aria-hidden="true"></span>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#gift">Ceremonies</a>
+        <a href="#relief">Family Relief</a>
+        <a href="#studio">3D Courtyard</a>
+      </nav>
+      <a href="#book" class="btn-light">Plan Shaadi</a>
+    </div>
+  </header>
+
+  <a href="#" class="hero-watermark" id="morph-brand">Farrista</a>
+
+  <!-- Scrolltide-Inspired Photorealistic Depth Hero -->
+  <section class="hero" id="hero">
+
+    <div class="hero-subject-wrap">
+      <video
+        class="hero-subject"
+        id="hero-butterfly-video"
+        src="assets/butterfly-landing.mp4"
+        poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+    </div>
+
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-ui">
+      <div class="hero-copy">
+        <h1 class="hero-title">Celebrate from afar.</h1>
+        <p class="hero-lede">
+          Gift Indian wedding decor in 3D while we handle every detail.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <a href="#gift" class="btn-primary">Compose a Gift</a>
+          <button type="button" class="btn-light" id="replay-flight">Replay flight</button>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+        <a href="#gift" class="float-card">
+          <img src="assets/farrista-mandap-courtyard.jpg" alt="Royal Indian Mandap Courtyard" class="float-card-thumb" />
+          <div>
+            <div style="font-size: 14px; font-weight: 600;">Royal Mandap</div>
+            <div class="float-card-label">Gift in 3D · ₹9,320</div>
+          </div>
+        </a>
+
+        <a href="#studio" class="float-card">
+          <span class="float-card-num">10%</span>
+          <div>
+            <div style="font-size: 14px; font-weight: 600;">Refundable Token</div>
+            <div class="float-card-label">Confirm 3 options first</div>
+          </div>
+        </a>
+
+        <a href="#relief" class="float-card">
+          <span class="float-card-num">0</span>
+          <div>
+            <div style="font-size: 14px; font-weight: 600;">Vendor Calls</div>
+            <div class="float-card-label">Family stays stress-free</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Wedding Gift Composer with Photorealistic Preview -->
+  <section class="section" id="gift">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="heading-lg">Send a ceremony gift from anywhere.</h2>
+        <p class="body-muted">
+          Choose the ritual you want to sponsor, add your personal blessing, and preview it in 3D.
+        </p>
+      </div>
+
+      <div class="composer-grid">
+        <div class="composer-controls">
+          <div class="occasion-list" role="tablist" aria-label="Wedding Ceremony">
+            <button class="occasion-btn active" data-pkg="haldi" data-chair="20" data-table="3" data-mandap="1" data-lights="2" data-tier="daylight">
+              <span class="occasion-name">Haldi &amp; Mehendi</span>
+              <span class="occasion-price">₹3,840</span>
+            </button>
+            <button class="occasion-btn" data-pkg="sangeet" data-chair="40" data-table="6" data-mandap="1" data-lights="3" data-tier="golden">
+              <span class="occasion-name">Sangeet Night</span>
+              <span class="occasion-price">₹5,630</span>
+            </button>
+            <button class="occasion-btn" data-pkg="pheras" data-chair="64" data-table="8" data-mandap="2" data-lights="4" data-tier="evening">
+              <span class="occasion-name">Royal Mandap</span>
+              <span class="occasion-price">₹9,320</span>
+            </button>
+            <button class="occasion-btn" data-pkg="lights" data-chair="16" data-table="2" data-mandap="0" data-lights="6" data-tier="evening">
+              <span class="occasion-name">Courtyard Lights</span>
+              <span class="occasion-price">₹3,380</span>
+            </button>
+          </div>
+
+          <input
+            type="text"
+            class="blessing-input"
+            id="blessing-input"
+            value="Wishing you both a lifetime of laughter and love."
+            placeholder="Write a personal wedding blessing…"
+            aria-label="Personal wedding blessing"
+          />
+
+          <button class="btn-primary" id="preview-gift-3d" style="align-self: flex-start;">
+            Load gift in 3D Courtyard
+          </button>
+        </div>
+
+        <div class="gift-stage">
+          <div class="gift-photo-card" id="gift-card-3d">
+            <img src="assets/farrista-mandap-courtyard.jpg" alt="Heritage Indian Wedding Mandap Courtyard" class="gift-photo-bg" />
+            <div class="gift-photo-scrim"></div>
+            <div class="gift-photo-content">
+              <span style="font-size: 12px; color: var(--color-gold-soft);">Farrista Wedding Blessing</span>
+              <h3 class="gift-card-title" id="gift-title">Haldi &amp; Mehendi</h3>
+              <p class="gift-card-msg" id="gift-msg">“Wishing you both a lifetime of laughter and love.”</p>
+              <span class="gift-card-amount" id="gift-amount">₹3,840</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Family Relief Comparison Toggle -->
+  <section class="section" id="relief">
+    <div class="section-inner">
+      <div class="compare-box">
+        <div class="compare-top">
+          <div>
+            <h2 class="heading-lg">Why Indian families call us their “Farrist”.</h2>
+            <p class="body-muted">See what changes when one dedicated team owns your entire venue setup.</p>
+          </div>
+
+          <div class="pill-group" role="tablist" aria-label="Comparison">
+            <button class="pill-tab active" data-compare="with" role="tab" aria-selected="true">With Farrista</button>
+            <button class="pill-tab" data-compare="without" role="tab" aria-selected="false">Without Farrista</button>
+          </div>
+        </div>
+
+        <ul class="compare-list" id="compare-list">
+          <li><strong>One fixed ₹ quote</strong>No vendor markups, no surprise wedding-morning price hikes.</li>
+          <li><strong>Zero vendor calls</strong>Your family’s numbers stay private while our crew handles every truck.</li>
+          <li><strong>Pay final 50% after check</strong>Our on-site coordinator verifies the mandap and seating first.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Shaadi Courtyard Studio -->
+  <section class="section-charcoal" id="studio">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="heading-lg">Walk around your wedding courtyard in 3D.</h2>
+        <p class="body-muted">
+          Switch lighting between Shaadi Night, Sangeet Dusk, and Haldi Morning, or drag mandaps, tables, and individual chairs directly on the floor.
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="viewport-card">
+          <div class="viewport-topbar">
+            <div class="pill-group-dark" role="tablist" aria-label="Lighting Atmosphere">
+              <button class="pill-tab-dark active" data-tier="evening" role="tab" aria-selected="true">Shaadi Night</button>
+              <button class="pill-tab-dark" data-tier="golden" role="tab" aria-selected="false">Sangeet Dusk</button>
+              <button class="pill-tab-dark" data-tier="daylight" role="tab" aria-selected="false">Haldi Morning</button>
+            </div>
+
+            <div class="pill-group-dark" role="tablist" aria-label="Studio Mode">
+              <button class="pill-tab-dark active" data-mode="orbit" role="tab" aria-selected="true">Rotate</button>
+              <button class="pill-tab-dark" data-mode="move" role="tab" aria-selected="false">Move Items</button>
+            </div>
+
+            <div class="pill-group-dark" aria-label="Camera Views">
+              <button class="pill-tab-dark active" data-cam="overview">Overview</button>
+              <button class="pill-tab-dark" data-cam="mandap">Mandap</button>
+              <button class="pill-tab-dark" data-cam="seating">Seating</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage" id="studio-stage">
+            <canvas id="studio-canvas" aria-label="Interactive 3D Indian wedding courtyard"></canvas>
+            <span class="viewport-hint" id="viewport-hint">Drag to rotate 360°</span>
+          </div>
+
+          <div class="viewport-bottombar">
+            <span class="calc-item-spec" id="tier-caption">Shaadi Night: Glowing brass lanterns, sacred havan fire, and floral mandap.</span>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-light" id="reset-layout">Reset layout</button>
+              <button class="btn-light" id="toggle-spin">Pause rotation</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-card">
+          <div>
+            <h3 class="heading-sm" style="margin-bottom: 4px;">Your Wedding Setup</h3>
+            <p class="calc-item-spec">Fixed ₹ pricing · Verified dimensions</p>
+          </div>
+
+          <div>
+            <div class="calc-item">
+              <div class="calc-item-info">
+                <span class="calc-item-name">Chiavari Chairs</span>
+                <span class="calc-item-spec">45 × 45 × 90 cm (₹20 each)</span>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" data-id="chair" data-delta="-4" aria-label="Decrease chairs">−</button>
+                <span class="qty-value" id="qty-chair">24</span>
+                <button class="qty-btn" data-id="chair" data-delta="4" aria-label="Increase chairs">+</button>
+              </div>
+            </div>
+
+            <div class="calc-item">
+              <div class="calc-item-info">
+                <span class="calc-item-name">Draped Tables</span>
+                <span class="calc-item-spec">150 cm linen + marigolds (₹180 each)</span>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" data-id="table" data-delta="-1" aria-label="Decrease tables">−</button>
+                <span class="qty-value" id="qty-table">4</span>
+                <button class="qty-btn" data-id="table" data-delta="1" aria-label="Increase tables">+</button>
+              </div>
+            </div>
+
+            <div class="calc-item">
+              <div class="calc-item-info">
+                <span class="calc-item-name">Floral Mandap</span>
+                <span class="calc-item-spec">400 × 300 cm canopy (₹2,400 each)</span>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" data-id="mandap" data-delta="-1" aria-label="Decrease mandap">−</button>
+                <span class="qty-value" id="qty-mandap">1</span>
+                <button class="qty-btn" data-id="mandap" data-delta="1" aria-label="Increase mandap">+</button>
+              </div>
+            </div>
+
+            <div class="calc-item">
+              <div class="calc-item-info">
+                <span class="calc-item-name">Diya Lantern Pillars</span>
+                <span class="calc-item-spec">Brass glow towers (₹450 each)</span>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" data-id="lights" data-delta="-1" aria-label="Decrease lanterns">−</button>
+                <span class="qty-value" id="qty-lights">2</span>
+                <button class="qty-btn" data-id="lights" data-delta="1" aria-label="Increase lanterns">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-strip">
+            <div class="summary-total">
+              <span class="calc-item-spec">Locked Total</span>
+              <span class="total-figure" id="total-display">₹4,500</span>
+            </div>
+
+            <div class="milestone-row">
+              <div class="milestone-cell">
+                <span class="milestone-label">1. Token (10%)</span>
+                <span class="milestone-val" id="token-display">₹450</span>
+              </div>
+              <div class="milestone-cell">
+                <span class="milestone-label">2. Advance (50%)</span>
+                <span class="milestone-val" id="advance-display">₹1,800</span>
+              </div>
+              <div class="milestone-cell">
+                <span class="milestone-label">3. Wedding Day</span>
+                <span class="milestone-val" id="final-display">₹2,250</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#book" class="btn-primary" style="width: 100%; text-align: center;">Lock with 10% Token</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Strip -->
+  <section class="section" id="book">
+    <div class="close-inner">
+      <h2 class="heading-lg">Save or gift your 3D wedding layout.</h2>
+      <p class="body-muted">
+        Enter your email or WhatsApp number to receive three tailored concepts for your celebration.
+      </p>
+      <form class="email-capture" id="book-form" novalidate>
+        <input type="text" id="book-email" placeholder="Email or WhatsApp number" aria-label="Email or WhatsApp number" required />
+        <button type="submit" class="btn-primary">Save plan</button>
+      </form>
+      <div class="capture-feedback" id="book-feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Farrista Wedding Atelier</span>
+      <span>100% refundable token if no design option is confirmed.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+    // 1. Navbar scroll state
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 24);
+    });
+
+    // 2. Hero Video Playback (Flies in at native 1.0x smoothness and settles at 3.85s)
+    const heroVideo = document.getElementById('hero-butterfly-video');
+    const replayBtn = document.getElementById('replay-flight');
+    const SETTLE_TIME = 3.85;
+
+    function watchVideoSettle() {
+      if (!heroVideo || heroVideo.paused) return;
+      if (heroVideo.currentTime >= SETTLE_TIME) {
+        heroVideo.pause();
+        heroVideo.currentTime = SETTLE_TIME;
+        return;
+      }
+      requestAnimationFrame(watchVideoSettle);
+    }
+
+    if (heroVideo) {
+      if (prefersReducedMotion) {
+        heroVideo.addEventListener('loadedmetadata', () => {
+          heroVideo.currentTime = SETTLE_TIME;
+          heroVideo.pause();
+        }, { once: true });
+      } else {
+        heroVideo.addEventListener('play', () => requestAnimationFrame(watchVideoSettle));
+      }
+    }
+
+    if (replayBtn && heroVideo) {
+      replayBtn.addEventListener('click', () => {
+        heroVideo.playbackRate = 1.0;
+        heroVideo.currentTime = 0;
+        heroVideo.play().catch(() => {});
+      });
+    }
+
+    let heroVisible = true;
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      if (!heroVideo) return;
+      if (!heroVisible) heroVideo.pause();
+      else if (heroVideo.currentTime < SETTLE_TIME) heroVideo.play().catch(() => {});
+    }).observe(document.getElementById('hero'));
+
+    if (window.gsap && !prefersReducedMotion) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-copy > *, .float-card', {
+        y: 24, opacity: 0, duration: 0.85, stagger: 0.09, ease: 'power3.out', delay: 0.2
+      });
+
+      const morphBrand = document.getElementById('morph-brand');
+      if (morphBrand) {
+        gsap.to(morphBrand, {
+          x: () => {
+            const targetLeft = Math.max(24, (window.innerWidth - 1240) / 2 + 24);
+            const startLeft = Math.min(72, Math.max(24, window.innerWidth * 0.05));
+            return targetLeft - startLeft;
+          },
+          y: () => 19 - window.innerHeight * 0.15,
+          scale: () => {
+            const fs = parseFloat(getComputedStyle(morphBrand).fontSize) || 120;
+            return 32 / fs;
+          },
+          color: '#1c1b22',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: '+=360',
+            scrub: 0.35,
+            invalidateOnRefresh: true
+          }
+        });
+      }
+
+      gsap.to('#scroll-progress', {
+        scaleX: 1, ease: 'none',
+        scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.2 }
+      });
+
+      // Layered Hero Parallax (video sinks, foreground UI lifts at different speeds)
+      if (!isCoarsePointer) gsap.to('.hero-subject-wrap', {
+        y: 64,
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+
+      gsap.to('.hero-copy', {
+        y: -32,
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+
+      gsap.to('.hero-cards', {
+        y: -52,
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+
+      // Line-by-Line Masked Reveal for Section Headings & Subtitles
+      gsap.utils.toArray('.section-header, .close-inner').forEach(group => {
+        const heading = group.querySelector('.heading-lg');
+        const sub = group.querySelector('.body-muted');
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: group, start: 'top 84%', once: true }
+        });
+        if (heading) {
+          tl.fromTo(heading,
+            { clipPath: 'inset(0 0 100% 0)', y: 28, opacity: 0 },
+            { clipPath: 'inset(0 0 0% 0)', y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' }
+          );
+        }
+        if (sub) {
+          tl.fromTo(sub,
+            { clipPath: 'inset(0 0 100% 0)', y: 18, opacity: 0 },
+            { clipPath: 'inset(0 0 0% 0)', y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
+            '-=0.45'
+          );
+        }
+      });
+
+      // Scroll Reveal Effects for Interactive Panels
+      gsap.utils.toArray('.gift-stage, .compare-box, .viewport-card, .config-card').forEach(el => {
+        gsap.from(el, {
+          y: 36,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 84%', once: true }
+        });
+      });
+
+      gsap.from('.occasion-btn', {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.occasion-list', start: 'top 85%', once: true }
+      });
+
+      gsap.from('.compare-list li', {
+        y: 24,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.compare-list', start: 'top 86%', once: true }
+      });
+
+      gsap.from('.calc-item', {
+        x: 20,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.config-card', start: 'top 82%', once: true }
+      });
+    }
+
+    // Subtle Mouse-Reactive Depth Parallax on Hero Video
+    if (!prefersReducedMotion && !isCoarsePointer && heroVideo) {
+      document.getElementById('hero').addEventListener('pointermove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 10;
+        const y = (e.clientY / window.innerHeight - 0.5) * 8;
+        heroVideo.style.transform = `translate3d(${-x}px, ${-y}px, 0) scale(1.03)`;
+      });
+    }
+
+    const giftCard = document.getElementById('gift-card-3d');
+    if (!prefersReducedMotion && giftCard) {
+      giftCard.addEventListener('mousemove', (e) => {
+        const rect = giftCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        giftCard.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      });
+      giftCard.addEventListener('mouseleave', () => {
+        giftCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // 3. Interactive Gift Composer
+    const blessingInput = document.getElementById('blessing-input');
+    const giftTitle = document.getElementById('gift-title');
+    const giftMsg = document.getElementById('gift-msg');
+    const giftAmount = document.getElementById('gift-amount');
+    let selectedPkg = { chair: 20, table: 3, mandap: 1, lights: 2, tier: 'daylight' };
+
+    blessingInput.addEventListener('input', () => {
+      const text = blessingInput.value.trim() || 'Wishing you both a lifetime of laughter and love.';
+      giftMsg.textContent = `“${text}”`;
+    });
+
+    document.querySelectorAll('.occasion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.occasion-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        giftTitle.textContent = btn.querySelector('.occasion-name').textContent;
+        giftAmount.textContent = btn.querySelector('.occasion-price').textContent;
+        selectedPkg = {
+          chair: parseInt(btn.dataset.chair, 10),
+          table: parseInt(btn.dataset.table, 10),
+          mandap: parseInt(btn.dataset.mandap, 10),
+          lights: parseInt(btn.dataset.lights, 10),
+          tier: btn.dataset.tier
+        };
+      });
+    });
+
+    // 4. Family Relief Toggle
+    const compareData = {
+      with: [
+        '<strong>One fixed ₹ quote</strong>No vendor markups, no surprise wedding-morning price hikes.',
+        '<strong>Zero vendor calls</strong>Your family’s numbers stay private while our crew handles every truck.',
+        '<strong>Pay final 50% after check</strong>Our on-site coordinator verifies the mandap and seating first.'
+      ],
+      without: [
+        '<strong>Chasing 10+ vendors</strong>Separate calls for chairs, flowers, lighting, and stage setup.',
+        '<strong>Last-minute delays</strong>Parents and siblings stuck coordinating deliveries instead of dancing.',
+        '<strong>Unclear final bills</strong>Hidden add-on charges and deposits with zero setup guarantee.'
+      ]
+    };
+
+    document.querySelectorAll('[data-compare]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-compare]').forEach(b => {
+          b.classList.remove('active'); b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+        document.getElementById('compare-list').innerHTML = compareData[btn.dataset.compare].map(item => `<li>${item}</li>`).join('');
+      });
+    });
+
+    // 5. Booking Form
+    const bookForm = document.getElementById('book-form');
+    const bookEmail = document.getElementById('book-email');
+    const bookFeedback = document.getElementById('book-feedback');
+    bookForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = bookEmail.value.trim();
+      if (val.length < 5) {
+        bookFeedback.textContent = 'Please enter a valid email or WhatsApp number.';
+        return;
+      }
+      bookFeedback.textContent = `Saved for ${val}. Your Farrista coordinator will share 3 options shortly.`;
+      bookEmail.value = '';
+    });
+
+    // 6. Hero Ambient Golden Pollen Particles (Three.js)
+    function initHero3D() {
+      if (!window.THREE) return;
+      const canvas = document.getElementById('hero-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(isCoarsePointer ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 8;
+
+      const count = 80;
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 16;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 4;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xd98a26, size: 0.055, transparent: true, opacity: 0.5 }));
+      scene.add(pts);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        if (!heroVisible) return;
+        if (!prefersReducedMotion) {
+          pts.rotation.y += 0.0006;
+          pts.position.y = Math.sin(now * 0.0007) * 0.14;
+        }
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    // 7. Interactive 3D Shaadi Courtyard Studio
+    function initStudio3D() {
+      if (!window.THREE) return;
+      const stage = document.getElementById('studio-stage');
+      const canvas = document.getElementById('studio-canvas');
+      const hint = document.getElementById('viewport-hint');
+      const lowPower = isCoarsePointer;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(lowPower ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x1e1c1a);
+      scene.fog = new THREE.FogExp2(0x1e1c1a, 0.018);
+
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
+
+      function resizeStudio() {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight || 420;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      resizeStudio();
+      window.addEventListener('resize', resizeStudio);
+
+      const envScene = new THREE.Scene();
+      envScene.add(new THREE.Mesh(new THREE.SphereGeometry(40, 32, 16), new THREE.MeshBasicMaterial({ color: 0x2a2420, side: THREE.BackSide })));
+      [[-12, 16, 9, 0xfff0d2, 5], [12, 12, -6, 0xffd9a0, 4], [0, 22, 0, 0xffffff, 6]].forEach(([x, y, z, c, s]) => {
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+        panel.position.set(x, y, z);
+        panel.lookAt(0, 0, 0);
+        envScene.add(panel);
+      });
+      scene.environment = new THREE.PMREMGenerator(renderer).fromScene(envScene, 0.04).texture;
+
+      function makeGrainTexture() {
+        const c = document.createElement('canvas');
+        c.width = c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 6000; i++) {
+          ctx.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.14)' : 'rgba(255,240,220,0.08)';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+        const t = new THREE.CanvasTexture(c);
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(6, 6);
+        t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+      }
+      const grainMap = makeGrainTexture();
+
+      const hemiLight = new THREE.HemisphereLight(0xf5dfb8, 0x2a2118, 0.6);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xffdfb0, 1.6);
+      sunLight.position.set(9, 16, 7);
+      sunLight.castShadow = true;
+      const shadowSize = lowPower ? 1024 : 2048;
+      sunLight.shadow.mapSize.set(shadowSize, shadowSize);
+      Object.assign(sunLight.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50 });
+      sunLight.shadow.camera.updateProjectionMatrix();
+      sunLight.shadow.bias = -0.0005;
+      sunLight.shadow.normalBias = 0.03;
+      scene.add(sunLight);
+
+      const ground = new THREE.Mesh(
+        new THREE.CircleGeometry(22, 96),
+        new THREE.MeshStandardMaterial({ color: 0x4a3d30, roughness: 0.95, map: grainMap })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      const hedgeGeo = new THREE.IcosahedronGeometry(1, 3);
+      const hedgePos = hedgeGeo.attributes.position;
+      for (let i = 0; i < hedgePos.count; i++) {
+        const x = hedgePos.getX(i), y = hedgePos.getY(i), z = hedgePos.getZ(i);
+        const k = 1 + 0.12 * Math.sin(x * 7.1 + y * 3.3) * Math.cos(z * 5.7 - y * 2.1);
+        hedgePos.setXYZ(i, x * k, y * k, z * k);
+      }
+      hedgeGeo.computeVertexNormals();
+      const hedgeMats = [0x2c4a2c, 0x34532f, 0x263f27].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 }));
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2 + (i % 2) * 0.04;
+        const r = 15.5 + (i % 3) * 0.5;
+        const s = 1.3 + (i % 4) * 0.18;
+        const bush = new THREE.Mesh(hedgeGeo, hedgeMats[i % 3]);
+        bush.scale.set(s, s * 0.8, s);
+        bush.position.set(Math.cos(a) * r, s * 0.6, Math.sin(a) * r);
+        bush.castShadow = true;
+        bush.receiveShadow = true;
+        scene.add(bush);
+      }
+
+      const ivoryMat = new THREE.MeshStandardMaterial({ color: 0xf4ecdf, roughness: 0.9, side: THREE.DoubleSide });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xd9a64a, roughness: 0.28, metalness: 0.9 });
+      const brassMat = new THREE.MeshStandardMaterial({ color: 0xb08338, roughness: 0.38, metalness: 0.85 });
+      const marbleMat = new THREE.MeshStandardMaterial({ color: 0xeee8dd, roughness: 0.3, metalness: 0.02 });
+      const sindoorMat = new THREE.MeshStandardMaterial({ color: 0x9e2a3c, roughness: 0.85, side: THREE.DoubleSide });
+      const marigoldMat = new THREE.MeshStandardMaterial({ color: 0xe9891c, roughness: 0.55 });
+      const glowMat = new THREE.MeshStandardMaterial({ color: 0xffd778, emissive: 0xffb347, emissiveIntensity: 1.4, roughness: 0.4 });
+      const runnerMat = new THREE.MeshStandardMaterial({ color: 0x8a1b2c, roughness: 0.9, map: grainMap });
+
+      const aisle = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 11), runnerMat);
+      aisle.rotation.x = -Math.PI / 2;
+      aisle.position.set(0, 0.01, 2.2);
+      aisle.receiveShadow = true;
+      scene.add(aisle);
+      [-1.2, 1.2].forEach(x => {
+        const edge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.01, 11), goldMat);
+        edge.position.set(x, 0.015, 2.2);
+        scene.add(edge);
+      });
+
+      const toProfile = pts => pts.map(([x, y]) => new THREE.Vector2(x, y));
+      const pillarGeo = new THREE.LatheGeometry(toProfile([
+        [0, 0], [0.17, 0], [0.17, 0.08], [0.09, 0.15], [0.07, 0.22],
+        [0.07, 2.6], [0.11, 2.72], [0.11, 2.8], [0.04, 2.86], [0, 2.9]
+      ]), 24);
+      const lanternGeo = new THREE.LatheGeometry(toProfile([
+        [0, 0], [0.2, 0], [0.2, 0.06], [0.07, 0.14], [0.05, 0.2],
+        [0.05, 1.7], [0.13, 1.82], [0.17, 1.9], [0, 1.9]
+      ]), 20);
+      const havanGeo = new THREE.LatheGeometry(toProfile([
+        [0, 0], [0.3, 0], [0.34, 0.1], [0.22, 0.2], [0, 0.2]
+      ]), 24);
+      const vaseGeo = new THREE.LatheGeometry(toProfile([
+        [0, 0], [0.07, 0], [0.11, 0.08], [0.06, 0.17], [0.03, 0.22], [0.05, 0.3], [0, 0.32]
+      ]), 20);
+      const petalGeo = new THREE.SphereGeometry(0.07, 10, 8);
+      const flameGeo = new THREE.ConeGeometry(0.1, 0.3, 12);
+      const dummy = new THREE.Object3D();
+
+      const chairBackShape = new THREE.Shape();
+      chairBackShape.moveTo(-0.17, 0);
+      chairBackShape.lineTo(0.17, 0);
+      chairBackShape.lineTo(0.17, 0.36);
+      chairBackShape.quadraticCurveTo(0.17, 0.47, 0, 0.47);
+      chairBackShape.quadraticCurveTo(-0.17, 0.47, -0.17, 0.36);
+      chairBackShape.lineTo(-0.17, 0);
+      const chairBackGeo = new THREE.ExtrudeGeometry(chairBackShape, { depth: 0.018, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2, curveSegments: 16 });
+      const chairLegGeo = new THREE.CylinderGeometry(0.014, 0.02, 0.44, 10);
+
+      const drapeGeo = new THREE.PlaneGeometry(3.0, 1.8, 30, 6);
+      const drapePos = drapeGeo.attributes.position;
+      for (let i = 0; i < drapePos.count; i++) {
+        const x = drapePos.getX(i);
+        const wave = Math.sin((x + 1.5) * Math.PI * 4.5) * 0.07 + Math.sin((x + 1.5) * 9.1) * 0.02;
+        drapePos.setZ(i, wave);
+      }
+      drapeGeo.computeVertexNormals();
+
+      let itemGroup = null;
+      let draggableRoots = [];
+      let lightSources = [];
+      const customOffsets = { mandap: [], table: [], lights: [], chair: [] };
+
+      function createChair(x, z, rotY) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.y = rotY;
+
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.025, 0.4), goldMat);
+        frame.position.y = 0.45;
+        frame.castShadow = true;
+        g.add(frame);
+
+        const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.035, 0.34), ivoryMat);
+        cushion.position.y = 0.478;
+        cushion.castShadow = true;
+        g.add(cushion);
+
+        [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(chairLegGeo, goldMat);
+          leg.position.set(lx, 0.22, lz);
+          leg.castShadow = true;
+          g.add(leg);
+        });
+
+        const back = new THREE.Mesh(chairBackGeo, goldMat);
+        back.position.set(0, 0.46, -0.2);
+        back.rotation.x = -0.08;
+        back.castShadow = true;
+        g.add(back);
+
+        const hitArea = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.4, 0.4, 1.0, 12),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+        );
+        hitArea.position.y = 0.5;
+        g.add(hitArea);
+        return g;
+      }
+
+      function createMandap(x, z) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.userData = { draggable: true, kind: 'mandap' };
+
+        const dais = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.4, 4.0), marbleMat);
+        dais.position.y = 0.2;
+        dais.castShadow = true;
+        dais.receiveShadow = true;
+        g.add(dais);
+
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(4.06, 0.04, 4.06), goldMat);
+        plinth.position.y = 0.02;
+        g.add(plinth);
+
+        const corners = [[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]];
+        corners.forEach(([px, pz]) => {
+          const pillar = new THREE.Mesh(pillarGeo, goldMat);
+          pillar.position.set(px, 0.4, pz);
+          pillar.castShadow = true;
+          g.add(pillar);
+        });
+
+        for (let i = 0; i < 4; i++) {
+          const [ax, az] = corners[i];
+          const [bx, bz] = corners[(i + 1) % 4];
+          const garland = new THREE.TubeGeometry(
+            new THREE.CatmullRomCurve3([
+              new THREE.Vector3(ax, 2.9, az),
+              new THREE.Vector3((ax + bx) / 2, 2.35, (az + bz) / 2),
+              new THREE.Vector3(bx, 2.9, bz)
+            ]),
+            32, 0.035, 8, false
+          );
+          g.add(new THREE.Mesh(garland, marigoldMat));
+        }
+
+        [[0, -1.5, 0], [1.5, 0, Math.PI / 2], [0, 1.5, 0], [-1.5, 0, Math.PI / 2]].forEach(([dx, dz, ry]) => {
+          const drape = new THREE.Mesh(drapeGeo, sindoorMat);
+          drape.position.set(dx, 2.05, dz);
+          drape.rotation.y = ry;
+          drape.castShadow = true;
+          g.add(drape);
+        });
+
+        const canopy = new THREE.Mesh(new THREE.SphereGeometry(2.7, 48, 18, 0, Math.PI * 2, 0, Math.PI / 3), ivoryMat);
+        canopy.position.y = 1.95;
+        canopy.castShadow = true;
+        canopy.receiveShadow = true;
+        g.add(canopy);
+
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(2.34, 0.04, 8, 64), goldMat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 3.3;
+        g.add(rim);
+
+        const havan = new THREE.Mesh(havanGeo, brassMat);
+        havan.position.y = 0.4;
+        havan.castShadow = true;
+        g.add(havan);
+
+        const fire = new THREE.Mesh(flameGeo, glowMat);
+        fire.position.y = 0.7;
+        g.add(fire);
+
+        const fireLight = new THREE.PointLight(0xff8c24, 1.6, 5, 2);
+        fireLight.position.set(0, 0.95, 0);
+        g.add(fireLight);
+        lightSources.push(fireLight);
+
+        const petals = new THREE.InstancedMesh(petalGeo, marigoldMat, 36);
+        for (let i = 0; i < 36; i++) {
+          const a = (i / 36) * Math.PI * 2;
+          const rr = 1.75 + (i % 3) * 0.12;
+          dummy.position.set(Math.cos(a) * rr, 0.46, Math.sin(a) * rr);
+          dummy.scale.setScalar(0.8 + (i % 4) * 0.1);
+          dummy.updateMatrix();
+          petals.setMatrixAt(i, dummy.matrix);
+        }
+        petals.castShadow = true;
+        g.add(petals);
+
+        return g;
+      }
+
+      function createTable(x, z) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.userData = { draggable: true, kind: 'table' };
+
+        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.8, 0.74, 40, 1, true), ivoryMat);
+        skirt.position.y = 0.37;
+        skirt.castShadow = true;
+        skirt.receiveShadow = true;
+        g.add(skirt);
+
+        const top = new THREE.Mesh(new THREE.CircleGeometry(0.8, 40), ivoryMat);
+        top.rotation.x = -Math.PI / 2;
+        top.position.y = 0.745;
+        top.receiveShadow = true;
+        g.add(top);
+
+        const runner = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.56, 40), goldMat);
+        runner.rotation.x = -Math.PI / 2;
+        runner.position.y = 0.75;
+        g.add(runner);
+
+        const vase = new THREE.Mesh(vaseGeo, brassMat);
+        vase.position.y = 0.75;
+        vase.castShadow = true;
+        g.add(vase);
+
+        const flowers = new THREE.InstancedMesh(petalGeo, marigoldMat, 14);
+        for (let i = 0; i < 14; i++) {
+          const a = (i / 14) * Math.PI * 2;
+          const rr = 0.25 + (i % 3) * 0.1;
+          dummy.position.set(Math.cos(a) * rr, 0.8 + (i % 2) * 0.06, Math.sin(a) * rr);
+          dummy.scale.setScalar(0.9 + (i % 4) * 0.1);
+          dummy.updateMatrix();
+          flowers.setMatrixAt(i, dummy.matrix);
+        }
+        flowers.castShadow = true;
+        g.add(flowers);
+        return g;
+      }
+
+      function createLantern(x, z, lit) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.userData = { draggable: true, kind: 'lights' };
+
+        const tower = new THREE.Mesh(lanternGeo, brassMat);
+        tower.castShadow = true;
+        g.add(tower);
+
+        const flame = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), glowMat);
+        flame.position.y = 1.98;
+        g.add(flame);
+
+        if (lit) {
+          const pl = new THREE.PointLight(0xffb84d, 1.5, 7, 2);
+          pl.position.y = 2.05;
+          g.add(pl);
+          lightSources.push(pl);
+        }
+        return g;
+      }
+
+      const state = {
+        counts: { chair: 24, table: 4, mandap: 1, lights: 2 },
+        prices: { chair: 20, table: 180, mandap: 2400, lights: 450 },
+        limits: { chair: [0, 80], table: [0, 12], mandap: [0, 3], lights: [0, 10] },
+        tier: 'evening',
+        mode: 'orbit',
+        autoSpin: !prefersReducedMotion
+      };
+
+      const tiers = {
+        evening: {
+          bg: 0x1e1c1a, fog: 0x1e1c1a, sunInt: 1.5, sunColor: 0xffd9a0, hemiInt: 0.6, flame: 1.7,
+          caption: 'Shaadi Night: Glowing brass lanterns, sacred havan fire, and floral mandap.'
+        },
+        golden: {
+          bg: 0x332018, fog: 0x332018, sunInt: 2.0, sunColor: 0xffad66, hemiInt: 0.8, flame: 1.2,
+          caption: 'Sangeet Dusk: Amber sunset wash with festive marigold warmth.'
+        },
+        daylight: {
+          bg: 0x453425, fog: 0x453425, sunInt: 2.4, sunColor: 0xfff5e4, hemiInt: 1.1, flame: 0.35,
+          caption: 'Haldi Morning: Bright courtyard daylight on saffron marigolds and ivory linen.'
+        }
+      };
+
+      function applyTier(name) {
+        state.tier = name;
+        const t = tiers[name];
+        scene.background.setHex(t.bg);
+        scene.fog.color.setHex(t.fog);
+        sunLight.intensity = t.sunInt;
+        sunLight.color.setHex(t.sunColor);
+        hemiLight.intensity = t.hemiInt;
+        lightSources.forEach(l => { l.intensity = t.flame; });
+        document.getElementById('tier-caption').textContent = t.caption;
+        document.querySelectorAll('[data-tier]').forEach(b => {
+          const active = b.dataset.tier === name;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function rebuildScene() {
+        if (itemGroup) scene.remove(itemGroup);
+        itemGroup = new THREE.Group();
+        scene.add(itemGroup);
+        draggableRoots = [];
+        lightSources = [];
+
+        for (let i = 0; i < state.counts.mandap; i++) {
+          const def = [i === 0 ? 0 : (i === 1 ? -4.5 : 4.5), i === 0 ? -3.4 : -2.6];
+          const pos = customOffsets.mandap[i] || def;
+          const m = createMandap(pos[0], pos[1]);
+          m.userData.index = i;
+          itemGroup.add(m);
+          draggableRoots.push(m);
+        }
+
+        const tablePositions = [];
+        for (let i = 0; i < state.counts.table; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const row = Math.floor(i / 2);
+          const def = [side * 3.4, -0.6 + row * 2.6];
+          const pos = customOffsets.table[i] || def;
+          const t = createTable(pos[0], pos[1]);
+          t.userData.index = i;
+          itemGroup.add(t);
+          draggableRoots.push(t);
+          tablePositions.push(pos);
+        }
+
+        const perTable = Math.ceil(state.counts.chair / Math.max(tablePositions.length, 1));
+        for (let i = 0; i < state.counts.chair; i++) {
+          let def;
+          let a;
+          if (tablePositions.length) {
+            const ti = Math.floor(i / perTable);
+            const [tx, tz] = tablePositions[ti];
+            a = ((i % perTable) / perTable) * Math.PI * 2;
+            def = [tx + Math.cos(a) * 1.15, tz + Math.sin(a) * 1.15];
+          } else {
+            a = (i / state.counts.chair) * Math.PI * 2;
+            def = [Math.cos(a) * 3.8, Math.sin(a) * 3.8 + 1.5];
+          }
+          const pos = customOffsets.chair[i] || def;
+          const c = createChair(pos[0], pos[1], -a + Math.PI / 2);
+          c.userData = { draggable: true, kind: 'chair', index: i };
+          itemGroup.add(c);
+          draggableRoots.push(c);
+        }
+
+        for (let i = 0; i < state.counts.lights; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const row = Math.floor(i / 2);
+          const def = [side * 1.5, -0.2 + row * 2.9];
+          const pos = customOffsets.lights[i] || def;
+          const l = createLantern(pos[0], pos[1], i < 4);
+          l.userData.index = i;
+          itemGroup.add(l);
+          draggableRoots.push(l);
+        }
+
+        applyTier(state.tier);
+      }
+
+      function updatePricing() {
+        let total = 0;
+        ['chair', 'table', 'mandap', 'lights'].forEach(k => {
+          document.getElementById(`qty-${k}`).textContent = state.counts[k];
+          total += state.counts[k] * state.prices[k];
+        });
+        const token = Math.round(total * 0.1);
+        const advance = Math.round(total * 0.5) - token;
+        const final = total - token - advance;
+        document.getElementById('total-display').textContent = `₹${total.toLocaleString('en-IN')}`;
+        document.getElementById('token-display').textContent = `₹${token.toLocaleString('en-IN')}`;
+        document.getElementById('advance-display').textContent = `₹${advance.toLocaleString('en-IN')}`;
+        document.getElementById('final-display').textContent = `₹${final.toLocaleString('en-IN')}`;
+      }
+
+      document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const delta = parseInt(btn.dataset.delta, 10);
+          const [min, max] = state.limits[id];
+          state.counts[id] = Math.min(max, Math.max(min, state.counts[id] + delta));
+          rebuildScene();
+          updatePricing();
+        });
+      });
+
+      document.getElementById('preview-gift-3d').addEventListener('click', () => {
+        state.counts.chair = selectedPkg.chair;
+        state.counts.table = selectedPkg.table;
+        state.counts.mandap = selectedPkg.mandap;
+        state.counts.lights = selectedPkg.lights;
+        customOffsets.mandap = []; customOffsets.table = []; customOffsets.lights = []; customOffsets.chair = [];
+        applyTier(selectedPkg.tier);
+        rebuildScene();
+        updatePricing();
+        document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('[data-tier]').forEach(btn => {
+        btn.addEventListener('click', () => applyTier(btn.dataset.tier));
+      });
+
+      const orbit = { theta: 0.72, phi: 0.92, radius: 13.5, target: new THREE.Vector3(0, 0.8, -0.6) };
+      const camPresets = {
+        overview: { theta: 0.72, phi: 0.92, radius: 13.5, target: [0, 0.8, -0.6] },
+        mandap: { theta: 0.2, phi: 1.05, radius: 7.2, target: [0, 1.2, -3.2] },
+        seating: { theta: 1.15, phi: 0.85, radius: 8.6, target: [0, 0.6, 2.0] }
+      };
+
+      document.querySelectorAll('[data-cam]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = camPresets[btn.dataset.cam];
+          orbit.theta = p.theta; orbit.phi = p.phi; orbit.radius = p.radius;
+          orbit.target.set(p.target[0], p.target[1], p.target[2]);
+        });
+      });
+
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-mode]').forEach(b => {
+            b.classList.remove('active'); b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+          state.mode = btn.dataset.mode;
+          stage.classList.toggle('mode-move', state.mode === 'move');
+          hint.textContent = state.mode === 'move' ? 'Drag any mandap, table, chair, or lantern' : 'Drag to rotate 360°';
+        });
+      });
+
+      document.getElementById('reset-layout').addEventListener('click', () => {
+        customOffsets.mandap = []; customOffsets.table = []; customOffsets.lights = []; customOffsets.chair = [];
+        rebuildScene();
+      });
+
+      const spinBtn = document.getElementById('toggle-spin');
+      spinBtn.addEventListener('click', () => {
+        state.autoSpin = !state.autoSpin;
+        spinBtn.textContent = state.autoSpin ? 'Pause rotation' : 'Resume rotation';
+      });
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+      let dragging = false, activeDragItem = null, prevX = 0, prevY = 0;
+
+      function getPointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        prevX = e.clientX; prevY = e.clientY;
+        if (state.mode === 'move') {
+          getPointer(e);
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(draggableRoots, true);
+          if (hits.length) {
+            let obj = hits[0].object;
+            while (obj && !obj.userData.draggable) obj = obj.parent;
+            if (obj) activeDragItem = obj;
+          }
+        }
+        dragging = true;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        if (state.mode === 'move' && activeDragItem) {
+          getPointer(e);
+          raycaster.setFromCamera(pointer, camera);
+          const pt = new THREE.Vector3();
+          if (raycaster.ray.intersectPlane(dragPlane, pt)) {
+            const x = Math.max(-9, Math.min(9, pt.x));
+            const z = Math.max(-9, Math.min(9, pt.z));
+            activeDragItem.position.set(x, 0, z);
+            customOffsets[activeDragItem.userData.kind][activeDragItem.userData.index] = [x, z];
+          }
+        } else if (state.mode === 'orbit') {
+          orbit.theta -= (e.clientX - prevX) * 0.007;
+          orbit.phi = Math.max(0.35, Math.min(1.42, orbit.phi - (e.clientY - prevY) * 0.007));
+        }
+        prevX = e.clientX; prevY = e.clientY;
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragging = false;
+        activeDragItem = null;
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        orbit.radius = Math.max(6, Math.min(20, orbit.radius + e.deltaY * 0.01));
+      }, { passive: false });
+
+      let studioVisible = true;
+      new IntersectionObserver(([entry]) => { studioVisible = entry.isIntersecting; }).observe(stage);
+
+      rebuildScene();
+      updatePricing();
+
+      function renderLoop(now) {
+        requestAnimationFrame(renderLoop);
+        if (!studioVisible) return;
+        if (state.autoSpin && !dragging) orbit.theta += 0.0018;
+        camera.position.x = orbit.target.x + orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta);
+        camera.position.y = orbit.target.y + orbit.radius * Math.cos(orbit.phi);
+        camera.position.z = orbit.target.z + orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta);
+        camera.lookAt(orbit.target);
+        const base = tiers[state.tier].flame;
+        lightSources.forEach((l, i) => {
+          l.intensity = base * (0.93 + 0.07 * Math.sin(now * 0.006 + i * 1.7));
+        });
+        renderer.render(scene, camera);
+      }
+      renderLoop(0);
+    }
+
+    initHero3D();
+    initStudio3D();
+  </script>
+</body>
+</html>

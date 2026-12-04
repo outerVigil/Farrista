@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farrista | The night catalogue, lit for your family</title>
+<meta name="description" content="Wedding courtyards lit after dark, catalogued with every item and rupee. Farrista sources, builds and itemises them for families living abroad." />
+<meta property="og:title" content="Farrista | The night catalogue, lit for your family" />
+<meta property="og:description" content="Four courtyards, every item priced, booked from the side." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0e0c0a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Farrista night catalogue","itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Haldi and Mehendi courtyard","offers":{"@type":"Offer","priceCurrency":"INR","price":"4240"}}},
+{"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Sangeet Night courtyard","offers":{"@type":"Offer","priceCurrency":"INR","price":"5630"}}},
+{"@type":"ListItem","position":3,"item":{"@type":"Service","name":"Royal Mandap courtyard","offers":{"@type":"Offer","priceCurrency":"INR","price":"9320"}}},
+{"@type":"ListItem","position":4,"item":{"@type":"Service","name":"Courtyard Lights","offers":{"@type":"Offer","priceCurrency":"INR","price":"3380"}}}
+]}
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom (lamp-black ground, candle gold, warm bone type, one vermilion signal) · shape: Horizontal Catalogue with a night hero · hero: full-bleed footage with the head low · nav: transparent, settles on scroll · footer: mast · signature: the horizontal rail of courtyards, each card lit by its own footage, and a side panel that drops the courtyard's light into the booking · fonts: Cormorant Garamond, Jost */
+/* critique: a night theme can become a moody void, so the rail keeps every card legible with a real price and a real title, the panel keeps the arithmetic on the same ground, and vermilion appears only on the book action. No invented numbers, quotes or logos. */
+
+:root {
+  --night: oklch(14% 0.01 55);
+  --night-2: oklch(19% 0.012 55);
+  --night-3: oklch(25% 0.014 55);
+  --bone: oklch(95% 0.012 85);
+  --bone-2: oklch(82% 0.014 82);
+  --muted: oklch(62% 0.016 78);
+  --rule: oklch(34% 0.016 60);
+  --gold: oklch(80% 0.12 78);
+  --gold-deep: oklch(70% 0.13 72);
+  --vermilion: oklch(60% 0.2 33);
+  --on-gold: oklch(18% 0.02 60);
+  --focus: oklch(80% 0.12 78);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 6.5rem;
+  --container: 84rem;
+  --radius: 4px;
+  --dur-short: 200ms; --dur-mid: 460ms; --dur-long: 900ms; --ease-out: cubic-bezier(.16,.84,.26,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--night); color: var(--bone-2); font-family: var(--font-body); font-size: 1.0625rem; font-weight: 300; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; color: var(--bone); line-height: 1.04; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; transition: none; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--bone); color: var(--night); padding: var(--space-sm) var(--space-md); z-index: 100; }
+.skip:focus { top: var(--space-md); }
+.num { font-variant-numeric: tabular-nums; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius); font: inherit; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn--gold { background: var(--gold); color: var(--on-gold); }
+.btn--gold:hover { background: var(--gold-deep); }
+.btn--vermilion { background: var(--vermilion); color: var(--bone); }
+.btn--vermilion:hover { background: oklch(52% 0.2 33); }
+.btn--ghost { border-color: var(--rule); color: var(--bone); }
+.btn--ghost:hover { border-color: var(--bone); }
+::selection { background: var(--gold); color: var(--on-gold); }
+
+/* nav: transparent, then settles */
+.nav { position: fixed; inset-inline: 0; top: 0; z-index: 50; transition: background-color var(--dur-mid) var(--ease-out), border-color var(--dur-mid) var(--ease-out); border-bottom: 1px solid transparent; }
+.nav.settled { background: var(--night); border-bottom-color: var(--rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4.5rem; }
+.wordmark { font-family: var(--font-display); font-size: 1.625rem; font-weight: 500; color: var(--bone); text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-right a:not(.btn) { font-size: 0.9375rem; text-decoration: none; color: var(--bone-2); }
+.nav-right a:not(.btn):hover { color: var(--bone); }
+@media (max-width: 54rem) { .nav-right a:not(.btn) { display: none; } }
+
+/* night hero */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; isolation: isolate; overflow: clip; }
+.hero-media { position: absolute; inset: 0; z-index: -2; }
+.hero-media video { width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(14% 0.01 55 / 0.3) 0%, oklch(14% 0.01 55 / 0.6) 50%, var(--night) 100%); }
+.hero-copy { padding-block: 0 clamp(4rem, 12vh, 7rem); }
+.hero h1 { font-size: clamp(2.75rem, 7vw, 6rem); max-width: 16ch; }
+.hero .lede { margin-top: var(--space-md); max-width: 34rem; font-size: 1.1875rem; color: var(--bone-2); }
+.hero .acts { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); }
+.fade-in { animation: rise var(--dur-long) var(--ease-out) both; }
+.fade-in.d { animation-delay: 180ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* rail */
+.rail-sec { padding-block: var(--space-2xl) var(--space-xl); }
+.rail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); }
+.rail-head h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); max-width: 16ch; }
+.rail-head p { max-width: 28rem; color: var(--bone-2); }
+.rail { margin-top: var(--space-xl); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(84%, 22rem), 26rem); gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-sm); scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+.rail-card { scroll-snap-align: start; background: var(--night-2); border: 1px solid var(--rule); border-radius: var(--radius); overflow: clip; display: flex; flex-direction: column; transition: border-color var(--dur-short) var(--ease-out); }
+.rail-card:hover { border-color: var(--gold); }
+.rail-card .media { aspect-ratio: 4 / 5; background: var(--night-3); overflow: clip; position: relative; }
+.rail-card .media video, .rail-card .media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-long) var(--ease-out); }
+.rail-card:hover .media video { transform: scale(1.04); }
+.rail-card .body { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-xs); flex: 1; }
+.rail-card .kind { font-size: 0.8125rem; letter-spacing: 0.06em; color: var(--gold); text-transform: none; }
+.rail-card h3 { font-size: 2rem; }
+.rail-card .blurb { font-size: 0.9375rem; color: var(--bone-2); }
+.rail-card .foot { margin-top: auto; padding-top: var(--space-sm); display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.rail-card .price { font-family: var(--font-display); font-size: 1.75rem; color: var(--bone); }
+.rail-card .btn { min-height: 2.75rem; padding: 0 var(--space-md); }
+
+/* how / close */
+.how { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.how h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); max-width: 20ch; }
+.how .cols { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.how .cols div { border-top: 1px solid var(--rule); padding-top: var(--space-md); }
+.how h3 { font-size: 1.625rem; }
+.how p { margin-top: var(--space-xs); color: var(--bone-2); }
+@media (max-width: 48rem) { .how .cols { grid-template-columns: minmax(0, 1fr); } }
+
+.close { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.close h2 { font-size: clamp(2.25rem, 5.5vw, 4.25rem); max-width: 18ch; }
+.close p { margin-top: var(--space-md); max-width: 34rem; color: var(--bone-2); }
+.close .acts { margin-top: var(--space-lg); }
+
+footer { padding-block: var(--space-xl); border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+footer a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* side panel, drops in from the right */
+.panel { margin: 0; padding: 0; border: 0; border-left: 1px solid var(--rule); width: min(540px, 100%); height: 100%; max-width: 100%; max-height: 100%; background: var(--night-2); color: var(--bone-2); position: fixed; top: 0; right: 0; left: auto; overflow-y: auto; overscroll-behavior: contain; }
+.panel[open] { animation: drop var(--dur-long) var(--ease-out); }
+@keyframes drop { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.panel::backdrop { background: oklch(10% 0.01 55 / 0.7); }
+.panel-inner { padding: var(--space-lg); display: grid; gap: var(--space-lg); }
+.panel-head { display: flex; justify-content: space-between; align-items: start; gap: var(--space-md); }
+.panel-head h2 { font-size: 2.25rem; }
+.panel-head .kind { font-size: 0.875rem; color: var(--gold); margin-top: 0.15rem; }
+.close-btn { min-height: 2.5rem; padding: 0 var(--space-md); border: 1px solid var(--rule); border-radius: var(--radius); background: none; color: var(--bone); font: inherit; cursor: pointer; }
+.close-btn:hover { border-color: var(--bone); }
+.pmedia { aspect-ratio: 16 / 11; background: var(--night-3); overflow: clip; border-radius: var(--radius); }
+.pmedia video, .pmedia img { width: 100%; height: 100%; object-fit: cover; }
+.pdesc { color: var(--bone-2); }
+.lines { width: 100%; border-collapse: collapse; }
+.lines th { text-align: left; font-size: 0.8125rem; font-weight: 400; color: var(--muted); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--rule); }
+.lines td { padding: var(--space-sm) 0; border-bottom: 1px solid var(--rule); color: var(--bone-2); font-variant-numeric: tabular-nums; }
+.lines .r { text-align: right; }
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--gold); padding-top: var(--space-md); }
+.total .big { font-family: var(--font-display); font-size: 2.75rem; color: var(--bone); line-height: 1; font-variant-numeric: tabular-nums; }
+.split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+.split div { padding: var(--space-sm); border: 1px solid var(--rule); border-radius: var(--radius); font-size: 0.8125rem; color: var(--muted); }
+.split b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--bone); font-variant-numeric: tabular-nums; }
+.panel .note { font-size: 0.8125rem; color: var(--muted); }
+@media (max-width: 36rem) { .split { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in, .panel[open] { animation: none; }
+  .rail-card .media video { transition: none; transform: none; }
+  * { transition-duration: 1ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#rail">Skip to the catalogue</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#">Farrista</a>
+    <div class="nav-right">
+      <a href="#rail">Courtyards</a>
+      <a href="#how">How it works</a>
+      <a class="btn btn--gold" href="#rail">Browse</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-media">
+      <video src="../assets/diya-floral-offering.mp4" poster="../assets/farrista-mandap-courtyard.jpg" muted loop playsinline preload="metadata" id="hero-video" aria-hidden="true"></video>
+    </div>
+    <div class="wrap hero-copy">
+      <h1 class="fade-in">A courtyard, lit after dark, for the family who cannot be there.</h1>
+      <p class="lede fade-in d">Four set-ups in the catalogue. Each one is built on site, itemised to the rupee and held with a token you can get back.</p>
+      <div class="acts fade-in d">
+        <a class="btn btn--gold" href="#rail">Browse the courtyards</a>
+        <a class="btn btn--ghost" href="#how">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rail-sec wrap" id="rail" aria-labelledby="rail-title">
+    <div class="rail-head">
+      <h2 id="rail-title">Four courtyards, lit and priced.</h2>
+      <p>Scroll the rail sideways. Open any courtyard to see its footage, every item and the total in the panel that drops in from the right.</p>
+    </div>
+    <div class="rail" id="grid" tabindex="0" aria-label="Courtyard catalogue, scroll horizontally"></div>
+    <noscript><p>The catalogue needs scripting. The four courtyards are Haldi and Mehendi at &#8377;4,240, Sangeet Night at &#8377;5,630, Royal Mandap at &#8377;9,320 and Courtyard Lights at &#8377;3,380.</p></noscript>
+  </section>
+
+  <section class="how wrap" id="how">
+    <h2>What happens after you choose.</h2>
+    <div class="cols">
+      <div><h3>Hold it</h3><p>Ten per cent holds the date. It comes back if you change your mind.</p></div>
+      <div><h3>Confirm it</h3><p>Forty per cent once the items are confirmed, so we can buy and hire.</p></div>
+      <div><h3>Check it</h3><p>Our coordinator counts the courtyard and checks the mandap before the last fifty per cent is due.</p></div>
+    </div>
+  </section>
+
+  <section class="close wrap">
+    <h2>Light it before anyone else does.</h2>
+    <p>Sample page. Nothing is charged and no date is held. The unit prices and the payment split are the real ones.</p>
+    <div class="acts"><a class="btn btn--vermilion" href="#rail">Browse the courtyards</a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Farrista. Sourcing and on-site setup. Prices in Indian rupees.</span>
+    <span>Footage from <a href="https://mixkit.co/free-stock-video/">Mixkit</a>, under the Mixkit free licence.</span>
+  </div>
+</footer>
+
+<dialog class="panel" id="panel" aria-labelledby="p-title">
+  <div class="panel-inner">
+    <div class="panel-head">
+      <div>
+        <h2 id="p-title">Courtyard</h2>
+        <p class="kind" id="p-kind"></p>
+      </div>
+      <button type="button" class="close-btn" id="p-close">Close</button>
+    </div>
+    <div class="pmedia" id="p-media"></div>
+    <p class="pdesc" id="p-desc"></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Item</th><th scope="col" class="r">Qty</th><th scope="col" class="r">Unit</th><th scope="col" class="r">Amount</th></tr></thead>
+      <tbody id="p-lines"></tbody>
+    </table>
+    <div class="total"><span>Total</span><span class="big" id="p-total">&#8377;0</span></div>
+    <div class="split" aria-label="Payment split">
+      <div>Token, 10%<b id="p-token">&#8377;0</b></div>
+      <div>Advance, 40%<b id="p-advance">&#8377;0</b></div>
+      <div>Final, 50%<b id="p-final">&#8377;0</b></div>
+    </div>
+    <button type="button" class="btn btn--gold" id="p-hold">Book this courtyard</button>
+    <p class="note">Sample only. Nothing is charged and no date is held.</p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var RUPEE = '₹';
+  var UNIT = { chair: 20, table: 180, mandap: 2400, lights: 450 };
+  var NAME = { chair: 'Banquet chairs', table: 'Draped tables', mandap: 'Floral mandap', lights: 'Diya lantern pillars' };
+  var KEYS = ['chair', 'table', 'mandap', 'lights'];
+
+  var PANDALS = [
+    { id: 'haldi', name: 'Haldi and Mehendi', kind: 'Morning courtyard', blurb: 'Bright and simple, for the morning ceremony.', desc: 'Light drapes over a single mandap, three draped tables for family and two lantern pillars at the entrance.', counts: { chair: 20, table: 3, mandap: 1, lights: 2 }, video: '../assets/decor-ceiling-drapes.mp4' },
+    { id: 'sangeet', name: 'Sangeet Night', kind: 'Evening courtyard', blurb: 'Room for guests, lanterns for the evening.', desc: 'Six draped tables, a mandap for the ceremony and three lantern pillars that come into their own after dark.', counts: { chair: 40, table: 6, mandap: 1, lights: 3 }, video: '../assets/diya-floral-offering.mp4' },
+    { id: 'royal', name: 'Royal Mandap', kind: 'Grand courtyard', blurb: 'Two mandaps and full seating for a large family.', desc: 'Two mandaps, eight draped tables and four lantern pillars, for a courtyard of guests and a full programme.', counts: { chair: 64, table: 8, mandap: 2, lights: 4 }, video: '../assets/wedding-table-decor-720.mp4' },
+    { id: 'lights', name: 'Courtyard Lights', kind: 'Night courtyard', blurb: 'Lanterns first, for a courtyard without a mandap.', desc: 'Six lantern pillars and two draped tables, for the light without the full set-up.', counts: { chair: 16, table: 2, mandap: 0, lights: 6 }, video: '../assets/hands-offering-diya.mp4' }
+  ];
+
+  function inr(n) { return RUPEE + Math.round(n).toLocaleString('en-IN'); }
+  function sum(c) { return KEYS.reduce(function (t, k) { return t + c[k] * UNIT[k]; }, 0); }
+
+  /* rail */
+  var grid = document.getElementById('grid');
+  grid.innerHTML = PANDALS.map(function (p) {
+    return '<article class="rail-card">' +
+      '<div class="media"><video src="' + p.video + '" muted loop playsinline preload="none" aria-hidden="true" data-play></video></div>' +
+      '<div class="body"><span class="kind">' + p.kind + '</span><h3>' + p.name + '</h3><p class="blurb">' + p.blurb + '</p>' +
+      '<div class="foot"><span class="price num">' + inr(sum(p.counts)) + '</span>' +
+      '<button type="button" class="btn btn--ghost" data-book="' + p.id + '" aria-haspopup="dialog">Book</button></div></div></article>';
+  }).join('');
+
+  /* footage plays for cards in view, desktop only */
+  if (!reduce && fine) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target.querySelector('video');
+        if (!v) return;
+        if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'metadata'; v.load(); } v.play().catch(function () {}); }
+        else { v.pause(); }
+      });
+    }, { root: grid, threshold: 0.5 });
+    [].forEach.call(grid.children, function (c) { io.observe(c); });
+  }
+
+  /* hero footage: desktop only, paused when off screen */
+  var hv = document.getElementById('hero-video');
+  if (hv && !reduce && fine) {
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) hv.play().catch(function () {}); else hv.pause();
+    }, { threshold: 0.2 }).observe(hv);
+  }
+
+  /* nav settles once the hero is passed */
+  var nav = document.getElementById('nav');
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      nav.classList.toggle('settled', window.scrollY > window.innerHeight * 0.7);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  /* side panel */
+  var panel = document.getElementById('panel');
+  var mediaEl = document.getElementById('p-media');
+  var lastFocus = null;
+
+  function fill(p) {
+    document.getElementById('p-title').textContent = p.name;
+    document.getElementById('p-kind').textContent = p.kind;
+    document.getElementById('p-desc').textContent = p.desc;
+    mediaEl.innerHTML = '<video src="' + p.video + '" muted loop playsinline preload="metadata" aria-hidden="true"></video>';
+    document.getElementById('p-lines').innerHTML = KEYS.filter(function (k) { return p.counts[k] > 0; }).map(function (k) {
+      return '<tr><td>' + NAME[k] + '</td><td class="r num">' + p.counts[k] + '</td><td class="r num">' + inr(UNIT[k]) +
+        '</td><td class="r num">' + inr(p.counts[k] * UNIT[k]) + '</td></tr>';
+    }).join('');
+    var t = sum(p.counts), token = Math.round(t * 0.1), adv = Math.round(t * 0.4);
+    document.getElementById('p-total').textContent = inr(t);
+    document.getElementById('p-token').textContent = inr(token);
+    document.getElementById('p-advance').textContent = inr(adv);
+    document.getElementById('p-final').textContent = inr(t - token - adv);
+    var hold = document.getElementById('p-hold');
+    hold.disabled = false;
+    hold.textContent = 'Book this courtyard';
+  }
+
+  function open(id, trigger) {
+    var p = PANDALS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    lastFocus = trigger || null;
+    fill(p);
+    if (panel.showModal) panel.showModal(); else panel.setAttribute('open', '');
+    var v = mediaEl.querySelector('video');
+    if (v && !reduce) v.play().catch(function () {});
+    document.getElementById('p-close').focus();
+  }
+  function close() {
+    var v = mediaEl.querySelector('video');
+    if (v) v.pause();
+    if (panel.close) panel.close(); else panel.removeAttribute('open');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-book]');
+    if (b) open(b.dataset.book, b);
+  });
+  document.getElementById('p-close').addEventListener('click', close);
+  panel.addEventListener('click', function (e) { if (e.target === panel) close(); });
+  panel.addEventListener('close', function () { var v = mediaEl.querySelector('video'); if (v) v.pause(); });
+  document.getElementById('p-hold').addEventListener('click', function () {
+    this.textContent = 'Sample: no date is held';
+    this.disabled = true;
+  });
+})();
+</script>
+</body>
+</html>

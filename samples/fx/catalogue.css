@@ -1,0 +1,45 @@
+/* Farrista catalogue add-on. Colours come from --fx-* variables that catalogue.js sets from the page's own palette. */
+
+.fx-cat { padding-block: clamp(3rem, 8vw, 5.5rem); background: var(--fx-bg); color: var(--fx-ink); border-top: 1px solid var(--fx-rule); }
+.fx-wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.fx-cat h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.08; letter-spacing: -0.015em; font-weight: 500; color: var(--fx-ink); max-width: 20ch; }
+.fx-lede { margin-top: 0.9rem; color: var(--fx-muted); max-width: 36rem; font-size: 1.02rem; }
+.fx-grid { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; }
+.fx-card { display: flex; flex-direction: column; border: 1px solid var(--fx-rule); border-radius: 6px; overflow: clip; background: var(--fx-bg); }
+.fx-media { aspect-ratio: 4 / 3; background: #000; overflow: clip; }
+.fx-media video, .fx-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fx-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+.fx-body h3 { font-size: 1.35rem; font-weight: 500; color: var(--fx-ink); line-height: 1.15; }
+.fx-body p { font-size: 0.92rem; color: var(--fx-muted); }
+.fx-foot { margin-top: auto; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.fx-price { font-size: 1.2rem; font-weight: 600; color: var(--fx-ink); font-variant-numeric: tabular-nums; }
+.fx-btn { min-height: 2.75rem; padding: 0 1rem; border-radius: 4px; border: 1px solid var(--fx-accent); background: var(--fx-accent); color: var(--fx-accent-ink); font: inherit; font-weight: 600; cursor: pointer; transition: filter 180ms ease; }
+.fx-btn:hover { filter: brightness(1.08); }
+.fx-btn:focus-visible, .fx-close:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 3px; }
+
+.fx-panel { margin: 0; padding: 0; border: 0; border-left: 1px solid var(--fx-rule); width: min(520px, 100%); height: 100%; max-height: 100%; max-width: 100%; position: fixed; top: 0; right: 0; left: auto; background: var(--fx-bg); color: var(--fx-ink); overflow-y: auto; overscroll-behavior: contain; box-shadow: -24px 0 50px -28px rgba(0, 0, 0, 0.45); }
+.fx-panel[open] { animation: fx-slide 360ms cubic-bezier(0.2, 0.8, 0.25, 1); }
+@keyframes fx-slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.fx-panel::backdrop { background: rgba(0, 0, 0, 0.45); }
+.fx-inner { padding: 1.5rem; display: grid; gap: 1.25rem; }
+.fx-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.fx-head h2 { font-size: 1.75rem; font-weight: 500; color: var(--fx-ink); line-height: 1.1; }
+.fx-kind { font-size: 0.85rem; color: var(--fx-muted); margin-top: 0.2rem; }
+.fx-close { min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--fx-rule); border-radius: 4px; background: none; color: var(--fx-ink); font: inherit; cursor: pointer; }
+.fx-close:hover { border-color: var(--fx-ink); }
+.fx-pmedia { aspect-ratio: 16 / 10; background: #000; border-radius: 6px; overflow: clip; }
+.fx-pmedia video, .fx-pmedia img { width: 100%; height: 100%; object-fit: cover; }
+.fx-desc { color: var(--fx-muted); font-size: 0.95rem; }
+.fx-lines { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.fx-lines th { text-align: left; font-weight: 600; font-size: 0.8rem; color: var(--fx-muted); padding-bottom: 0.4rem; border-bottom: 1px solid var(--fx-rule); }
+.fx-lines td { padding: 0.55rem 0; border-bottom: 1px solid var(--fx-rule); color: var(--fx-ink); font-variant-numeric: tabular-nums; }
+.fx-lines .r { text-align: right; }
+.fx-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--fx-accent); padding-top: 0.9rem; }
+.fx-total .big { font-size: 2rem; font-weight: 600; color: var(--fx-ink); font-variant-numeric: tabular-nums; }
+.fx-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; font-size: 0.8rem; color: var(--fx-muted); }
+.fx-split div { border: 1px solid var(--fx-rule); border-radius: 6px; padding: 0.6rem; }
+.fx-split b { display: block; font-size: 1.05rem; font-weight: 600; color: var(--fx-ink); font-variant-numeric: tabular-nums; margin-top: 0.15rem; }
+.fx-note { font-size: 0.8rem; color: var(--fx-muted); }
+.fx-hold { min-height: 3rem; }
+@media (max-width: 36rem) { .fx-split { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .fx-panel[open] { animation: none; } }

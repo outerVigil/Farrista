@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farrista | Pick a mood, see the courtyard</title>
+<meta name="description" content="A mood board of wedding courtyards. Choose the feeling you want, open a set-up to see its items and total, and book what fits your family." />
+<meta property="og:title" content="Farrista | Pick a mood, see the courtyard" />
+<meta property="og:description" content="Choose a mood, open the set-up, see every rupee." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#101418" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Farrista mood board","itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Haldi and Mehendi","offers":{"@type":"Offer","priceCurrency":"INR","price":"4240"}}},
+{"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Sangeet Night","offers":{"@type":"Offer","priceCurrency":"INR","price":"5630"}}},
+{"@type":"ListItem","position":3,"item":{"@type":"Service","name":"Royal Mandap","offers":{"@type":"Offer","priceCurrency":"INR","price":"9320"}}},
+{"@type":"ListItem","position":4,"item":{"@type":"Service","name":"Courtyard Lights","offers":{"@type":"Offer","priceCurrency":"INR","price":"3380"}}}
+]}
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: custom (graphite ground, cool bone type, one ember-orange signal, Familjen Grotesk over Figtree) · shape: Mood Board · hero: the board itself, with a mood switcher · nav: edge-aligned, one action · footer: mast · signature: a masonry board of real footage where a chosen mood enlarges its tile and the set-up's items unfold beside it · fonts: Familjen Grotesk, Figtree */
+/* critique: a mood board can become a collage with no information, so every tile is a real set-up with its price, and the enlarged tile shows the items rather than a decorative caption. No invented names, testimonials or numbers. */
+
+:root {
+  --graphite: oklch(18% 0.012 240);
+  --graphite-2: oklch(23% 0.014 240);
+  --graphite-3: oklch(29% 0.016 240);
+  --bone: oklch(96% 0.008 85);
+  --bone-2: oklch(82% 0.012 85);
+  --muted: oklch(64% 0.014 240);
+  --rule: oklch(34% 0.014 240);
+  --ember: oklch(68% 0.18 45);
+  --ember-deep: oklch(58% 0.18 42);
+  --on-ember: oklch(18% 0.02 40);
+  --focus: oklch(78% 0.14 45);
+  --font-display: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 6rem;
+  --container: 80rem;
+  --radius: 14px;
+  --dur-short: 180ms; --dur-mid: 420ms; --ease-out: cubic-bezier(.2,.8,.25,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--graphite); color: var(--bone-2); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--bone); line-height: 1.08; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--bone); color: var(--graphite); padding: var(--space-sm) var(--space-md); border-radius: 8px; z-index: 100; }
+.skip:focus { top: var(--space-md); }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 var(--space-lg); border-radius: 999px; border: 1px solid transparent; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn--ember { background: var(--ember); color: var(--on-ember); }
+.btn--ember:hover { background: var(--ember-deep); }
+.btn--ghost { border-color: var(--rule); color: var(--bone); background: none; }
+.btn--ghost:hover { border-color: var(--bone); }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4.25rem; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; color: var(--bone); text-decoration: none; }
+
+.top { padding-block: var(--space-lg) var(--space-lg); display: grid; gap: var(--space-md); }
+.top h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); max-width: 16ch; }
+.top p { max-width: 38rem; font-size: 1.0625rem; color: var(--bone-2); }
+.moods { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm); }
+.moods button { min-height: 2.75rem; padding: 0 var(--space-md); border-radius: 999px; border: 1px solid var(--rule); background: var(--graphite-2); color: var(--bone-2); font: inherit; font-size: 0.9375rem; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.moods button:hover { border-color: var(--bone-2); }
+.moods button[aria-pressed="true"] { background: var(--bone); color: var(--graphite); border-color: var(--bone); }
+
+/* board */
+.board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(9rem, auto); gap: var(--space-md); padding-block: var(--space-lg) var(--space-xl); }
+.tile { position: relative; border-radius: var(--radius); overflow: clip; background: var(--graphite-3); border: 0; padding: 0; cursor: pointer; text-align: left; color: var(--bone); transition: transform var(--dur-mid) var(--ease-out); grid-column: span 4; min-height: 16rem; isolation: isolate; }
+.tile:hover { transform: translateY(-3px); }
+.tile:nth-child(1) { grid-column: span 7; grid-row: span 2; min-height: 26rem; }
+.tile:nth-child(4) { grid-column: span 5; }
+.tile video, .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform var(--dur-mid) var(--ease-out); }
+.tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, oklch(18% 0.012 240 / 0.92)); }
+.tile:hover video { transform: scale(1.04); }
+.tile .label { position: absolute; left: var(--space-md); right: var(--space-md); bottom: var(--space-md); display: grid; gap: 0.2rem; }
+.tile .mood { font-size: 0.8125rem; color: var(--ember); font-weight: 600; }
+.tile h2 { font-size: clamp(1.375rem, 2.6vw, 2rem); }
+.tile .price { font-size: 0.9375rem; color: var(--bone-2); font-variant-numeric: tabular-nums; }
+.tile[hidden] { display: none; }
+.tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+/* the open set-up */
+.detail { border-top: 1px solid var(--rule); padding-block: var(--space-xl) var(--space-2xl); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+.detail[hidden] { display: none; }
+.detail .media { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: clip; background: #000; }
+.detail .media video, .detail .media img { width: 100%; height: 100%; object-fit: cover; }
+.detail h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.detail .blurb { margin-top: var(--space-sm); color: var(--bone-2); max-width: 32rem; }
+.items { list-style: none; margin-top: var(--space-lg); border-top: 1px solid var(--rule); }
+.items li { display: flex; justify-content: space-between; gap: var(--space-md); padding: 0.75rem 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.items li span:first-child { color: var(--bone); }
+.totalrow { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--space-md); }
+.totalrow b { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--bone); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-md); font-size: 0.8125rem; color: var(--muted); }
+.split div { border: 1px solid var(--rule); border-radius: 10px; padding: var(--space-sm); }
+.split b { display: block; color: var(--bone); font-size: 1.0625rem; font-variant-numeric: tabular-nums; margin-top: 0.15rem; }
+.detail .btn { margin-top: var(--space-lg); }
+.detail .note { font-size: 0.8125rem; color: var(--muted); margin-top: var(--space-sm); }
+.detail .close { margin-top: var(--space-md); background: none; border: 0; color: var(--bone-2); font: inherit; text-decoration: underline; cursor: pointer; padding: 0.5rem 0; }
+
+footer { border-top: 1px solid var(--rule); padding-block: var(--space-lg); font-size: 0.875rem; color: var(--muted); }
+
+@media (max-width: 52rem) {
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .tile, .tile:nth-child(1), .tile:nth-child(4) { grid-column: 1; grid-row: auto; min-height: 15rem; }
+  .detail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile, .tile video { transition: none; transform: none !important; } * { transition-duration: 1ms !important; } }
+</style>
+<link rel="stylesheet" href="fx/plan.css" />
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+
+<header class="wrap nav">
+  <a class="wordmark" href="#">Farrista</a>
+  <a class="btn btn--ghost" href="#board">Browse moods</a>
+</header>
+
+<main>
+  <section class="wrap top">
+    <h1>Start with a feeling. We build the courtyard.</h1>
+    <p>Each tile is a real set-up with its own footage and price. Filter by mood, open one, and see every item before you decide.</p>
+    <div class="moods" role="group" aria-label="Filter by mood">
+      <button type="button" data-mood="all" aria-pressed="true">All moods</button>
+      <button type="button" data-mood="morning" aria-pressed="false">Morning</button>
+      <button type="button" data-mood="evening" aria-pressed="false">Evening</button>
+      <button type="button" data-mood="grand" aria-pressed="false">Grand</button>
+    </div>
+  </section>
+
+  <section class="wrap board" id="board" aria-label="Mood board">
+    <button type="button" class="tile" data-id="sangeet" data-mood="evening">
+      <video src="../assets/diya-floral-offering.mp4" muted loop playsinline preload="none" aria-hidden="true" data-play></video>
+      <span class="label"><span class="mood">Evening</span><h2>Sangeet Night</h2><span class="price num">&#8377;5,630</span></span>
+    </button>
+    <button type="button" class="tile" data-id="haldi" data-mood="morning">
+      <video src="../assets/decor-ceiling-drapes.mp4" muted loop playsinline preload="none" aria-hidden="true" data-play></video>
+      <span class="label"><span class="mood">Morning</span><h2>Haldi and Mehendi</h2><span class="price num">&#8377;4,240</span></span>
+    </button>
+    <button type="button" class="tile" data-id="royal" data-mood="grand">
+      <img src="../assets/farrista-mandap-courtyard.jpg" alt="" aria-hidden="true" />
+      <span class="label"><span class="mood">Grand</span><h2>Royal Mandap</h2><span class="price num">&#8377;9,320</span></span>
+    </button>
+    <button type="button" class="tile" data-id="lights" data-mood="evening">
+      <video src="../assets/hands-offering-diya.mp4" muted loop playsinline preload="none" aria-hidden="true" data-play></video>
+      <span class="label"><span class="mood">Evening</span><h2>Courtyard Lights</h2><span class="price num">&#8377;3,380</span></span>
+    </button>
+  </section>
+
+  <section class="wrap detail" id="detail" hidden aria-live="polite">
+    <div>
+      <div class="media" id="d-media"></div>
+    </div>
+    <div>
+      <p class="mood" id="d-mood" style="color: var(--ember); font-weight: 600;"></p>
+      <h2 id="d-name"></h2>
+      <p class="blurb" id="d-blurb"></p>
+      <ul class="items" id="d-items"></ul>
+      <div class="totalrow"><span>Total</span><b id="d-total">&#8377;0</b></div>
+      <div class="split" aria-label="Payment split">
+        <div>Token, 10%<b id="d-tok">&#8377;0</b></div>
+        <div>Advance, 40%<b id="d-adv">&#8377;0</b></div>
+        <div>Final, 50%<b id="d-fin">&#8377;0</b></div>
+      </div>
+      <button type="button" class="btn btn--ember" id="d-hold">Hold this date</button>
+      <p class="note">Sample only. Nothing is charged and no date is held.</p>
+      <button type="button" class="close" id="d-close">Close this set-up</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Farrista. Prices in Indian rupees. Footage from Mixkit under its free licence.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var RUPEE = '₹';
+  var UNIT = { chair: 20, table: 180, mandap: 2400, lights: 450 };
+  var NAME = { chair: 'Banquet chairs', table: 'Draped tables', mandap: 'Floral mandap', lights: 'Diya lantern pillars' };
+  var KEYS = ['chair', 'table', 'mandap', 'lights'];
+  var SETUPS = {
+    haldi: { name: 'Haldi and Mehendi', mood: 'Morning', blurb: 'A bright, simple courtyard for the morning ceremony.', counts: { chair: 20, table: 3, mandap: 1, lights: 2 }, video: '../assets/decor-ceiling-drapes.mp4' },
+    sangeet: { name: 'Sangeet Night', mood: 'Evening', blurb: 'Room for guests, with lanterns for the evening.', counts: { chair: 40, table: 6, mandap: 1, lights: 3 }, video: '../assets/diya-floral-offering.mp4' },
+    royal: { name: 'Royal Mandap', mood: 'Grand', blurb: 'Two mandaps and full seating for a large family.', counts: { chair: 64, table: 8, mandap: 2, lights: 4 }, still: '../assets/farrista-mandap-courtyard.jpg' },
+    lights: { name: 'Courtyard Lights', mood: 'Evening', blurb: 'Lanterns first, for a courtyard without a mandap.', counts: { chair: 16, table: 2, mandap: 0, lights: 6 }, video: '../assets/hands-offering-diya.mp4' }
+  };
+  function inr(n) { return RUPEE + Math.round(n).toLocaleString('en-IN'); }
+  function sum(c) { return KEYS.reduce(function (t, k) { return t + c[k] * UNIT[k]; }, 0); }
+
+  /* moods */
+  var moodBtns = [].slice.call(document.querySelectorAll('[data-mood]')).filter(function (b) { return b.tagName === 'BUTTON' && b.closest('.moods'); });
+  var tiles = [].slice.call(document.querySelectorAll('.tile'));
+  moodBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      moodBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var m = b.dataset.mood;
+      tiles.forEach(function (t) { t.hidden = !(m === 'all' || t.dataset.mood === m); });
+    });
+  });
+
+  /* open a set-up */
+  var detail = document.getElementById('detail');
+  var media = document.getElementById('d-media');
+  var lastTile = null;
+  function open(tile) {
+    var s = SETUPS[tile.dataset.id];
+    lastTile = tile;
+    document.getElementById('d-mood').textContent = s.mood;
+    document.getElementById('d-name').textContent = s.name;
+    document.getElementById('d-blurb').textContent = s.blurb;
+    document.getElementById('d-items').innerHTML = KEYS.filter(function (k) { return s.counts[k] > 0; }).map(function (k) {
+      return '<li><span>' + s.counts[k] + ' &times; ' + NAME[k] + '</span><span class="num">' + inr(s.counts[k] * UNIT[k]) + '</span></li>';
+    }).join('');
+    var t = sum(s.counts), token = Math.round(t * 0.1), adv = Math.round(t * 0.4);
+    document.getElementById('d-total').textContent = inr(t);
+    document.getElementById('d-tok').textContent = inr(token);
+    document.getElementById('d-adv').textContent = inr(adv);
+    document.getElementById('d-fin').textContent = inr(t - token - adv);
+    if (s.video) {
+      media.innerHTML = '<video src="' + s.video + '" muted loop playsinline preload="metadata" aria-hidden="true"></video>';
+      var v = media.querySelector('video');
+      if (!reduce) v.play().catch(function () {});
+    } else {
+      media.innerHTML = '<img src="' + s.still + '" alt="' + s.name + ' courtyard" />';
+    }
+    var hold = document.getElementById('d-hold');
+    hold.disabled = false;
+    hold.textContent = 'Hold this date';
+    detail.hidden = false;
+    detail.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    document.getElementById('d-close').focus({ preventScroll: true });
+  }
+  function close() {
+    var v = media.querySelector('video');
+    if (v) v.pause();
+    detail.hidden = true;
+    if (lastTile) lastTile.focus();
+  }
+
+  tiles.forEach(function (t) {
+    t.addEventListener('click', function () { open(t); });
+  });
+  document.getElementById('d-close').addEventListener('click', close);
+  document.getElementById('d-hold').addEventListener('click', function () {
+    this.textContent = 'Sample: no date is held';
+    this.disabled = true;
+  });
+
+  /* tile footage plays on hover, desktop only */
+  if (!reduce && fine) {
+    tiles.forEach(function (t) {
+      var v = t.querySelector('video');
+      if (!v) return;
+      t.addEventListener('pointerenter', function () {
+        if (v.preload === 'none') { v.preload = 'metadata'; v.load(); }
+        v.play().catch(function () {});
+      });
+      t.addEventListener('pointerleave', function () { v.pause(); });
+    });
+  }
+})();
+</script>
+<script src="fx/plan.js" defer data-bg="#171a1e" data-ink="#f2efe9" data-muted="#a9aeb5" data-accent="#ff7a2e" data-accent-ink="#181410" data-rule="#2e333a" data-heading="Build the courtyard, or pick a set-up."></script>
+</body>
+</html>

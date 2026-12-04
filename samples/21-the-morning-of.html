@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farrista | The courtyard goes up in one morning</title>
+<meta name="description" content="Hour by hour on the morning of the ceremony: the crew arrives, the mandap goes up, the tables are draped and the lamps are lit. Farrista sources and builds Indian wedding decor on site, itemised to the rupee." />
+<meta property="og:title" content="Farrista | The courtyard goes up in one morning" />
+<meta property="og:description" content="Watch the morning of the ceremony, hour by hour, and see what each part costs." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="../assets/farrista-mandap-courtyard.jpg" />
+<meta name="theme-color" content="#0c0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Indian wedding decor, sourced and set up on site","serviceType":"Wedding decor sourcing and on-site setup","provider":{"@type":"Organization","name":"Farrista"},"areaServed":"Worldwide","offers":[{"@type":"Offer","name":"Haldi and Mehendi","priceCurrency":"INR","price":"4240"},{"@type":"Offer","name":"Sangeet Night","priceCurrency":"INR","price":"5630"},{"@type":"Offer","name":"Royal Mandap","priceCurrency":"INR","price":"9320"},{"@type":"Offer","name":"Courtyard Lights","priceCurrency":"INR","price":"3380"}]}
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom (charcoal dark, firelight amber, bone type, Fraunces over Work Sans) · shape: Pinned Sequence · hero: one line over the pre-dawn courtyard, the hour stamped beside it · nav: edge-aligned, a wordmark and one action · footer: mast · signature: a pinned film that crossfades hour by hour while a crew checklist ticks itself off beside it · fonts: Fraunces, Work Sans */
+/* critique: a scroll film can become five slides with no content, so each hour carries a real part of the set-up and the checklist ticks real items. The sequence ends on the itemised plan, not on a mood. Reduced motion shows every hour at once with no pinning. No invented names, quotes, metrics or logos. */
+
+:root {
+  --ink-0: oklch(13% 0.008 60);
+  --ink-1: oklch(17% 0.01 55);
+  --ink-2: oklch(23% 0.012 55);
+  --bone: oklch(96% 0.008 85);
+  --bone-2: oklch(80% 0.012 80);
+  --muted: oklch(62% 0.014 65);
+  --amber: oklch(78% 0.14 65);
+  --amber-deep: oklch(68% 0.14 58);
+  --on-amber: oklch(18% 0.02 50);
+  --rule: oklch(100% 0 0 / 0.14);
+  --focus: oklch(82% 0.14 68);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 6rem;
+  --container: 80rem;
+  --radius: 12px;
+  --dur-short: 220ms; --dur-mid: 700ms; --ease-out: cubic-bezier(.2,.8,.25,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink-0); color: var(--bone-2); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; color: var(--bone); line-height: 1.06; letter-spacing: -0.015em; overflow-wrap: break-word; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--bone); color: var(--ink-0); padding: var(--space-sm) var(--space-md); border-radius: 6px; z-index: 200; }
+.skip:focus { top: var(--space-md); }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 var(--space-lg); border-radius: 999px; border: 1px solid transparent; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.btn--amber { background: var(--amber); color: var(--on-amber); }
+.btn--amber:hover { background: var(--amber-deep); }
+.btn--ghost { border-color: var(--rule); color: var(--bone); }
+.btn--ghost:hover { border-color: var(--bone); }
+
+.nav { position: absolute; inset-inline: 0; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4.5rem; }
+.wordmark { font-family: var(--font-display); font-weight: 500; font-size: 1.375rem; color: var(--bone); text-decoration: none; }
+
+/* hero */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: center; overflow: hidden; isolation: isolate; padding-block: 6rem var(--space-xl); }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, oklch(13% 0.008 60 / 0.95) 10%, oklch(13% 0.008 60 / 0.6) 70%); }
+.stamp { display: inline-flex; align-items: center; gap: var(--space-sm); font-size: 0.875rem; color: var(--amber); }
+.stamp .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--amber); animation: pulse 2.4s var(--ease-out) infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.72); } }
+.hero h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); max-width: 15ch; margin-top: var(--space-md); }
+.hero .lede { margin-top: var(--space-md); max-width: 34rem; font-size: 1.0625rem; color: var(--bone-2); }
+.hero .acts { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.hero .fade-up { animation: up 760ms var(--ease-out) both; }
+.hero .fade-up:nth-child(2) { animation-delay: 110ms; }
+.hero .fade-up:nth-child(3) { animation-delay: 210ms; }
+.hero .fade-up:nth-child(4) { animation-delay: 310ms; }
+@keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* the pinned film */
+.film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: var(--space-2xl); }
+.stage { grid-column: 2; grid-row: 1; position: sticky; top: 0; align-self: start; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-md); padding-block: clamp(1.5rem, 5vh, 3rem); }
+.frame { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--ink-1); min-height: 0; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 760ms var(--ease-out); }
+.layer.on { opacity: 1; }
+.frame .hour { position: absolute; left: var(--space-md); top: var(--space-md); z-index: 2; font-family: var(--font-display); font-size: clamp(1.75rem, 3.4vw, 2.75rem); color: var(--bone); font-variant-numeric: tabular-nums; text-shadow: 0 2px 20px oklch(0% 0 0 / 0.8); }
+
+/* the crew checklist */
+.ticks { list-style: none; display: grid; gap: 0.35rem; }
+.ticks li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); align-items: center; gap: var(--space-sm); font-size: 0.9375rem; color: var(--muted); transition: color var(--dur-short) var(--ease-out); }
+.ticks li.done { color: var(--bone); }
+.ticks .box { width: 1.25rem; height: 1.25rem; border: 1px solid var(--rule); border-radius: 4px; display: grid; place-items: center; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.ticks li.done .box { background: var(--amber); border-color: var(--amber); }
+.ticks .box svg { width: 0.8rem; height: 0.8rem; }
+.ticks .box path { stroke: var(--on-amber); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 360ms var(--ease-out); }
+.ticks li.done .box path { stroke-dashoffset: 0; }
+
+/* the hours */
+.chapters { grid-column: 1; grid-row: 1; }
+.chapter { min-height: 86svh; display: grid; align-content: center; padding-block: var(--space-lg); opacity: 0.32; transition: opacity 520ms var(--ease-out); border-left: 2px solid var(--rule); padding-left: clamp(1.25rem, 3vw, 2.25rem); margin-left: 0.25rem; }
+.chapter.live { opacity: 1; border-left-color: var(--amber); }
+.chapter .at { font-size: 0.875rem; color: var(--amber); font-variant-numeric: tabular-nums; }
+.chapter h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); margin-top: var(--space-xs); max-width: 16ch; }
+.chapter p { margin-top: var(--space-md); max-width: 34rem; color: var(--bone-2); }
+.chapter .cost { margin-top: var(--space-md); font-size: 0.9375rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chapter .cost b { color: var(--bone); font-weight: 600; }
+
+/* close */
+.wake { text-align: center; padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.wake h2 { font-size: clamp(2.25rem, 5.5vw, 4rem); max-width: 18ch; margin-inline: auto; }
+.wake p { margin-top: var(--space-md); color: var(--bone-2); max-width: 34rem; margin-inline: auto; }
+.wake .btn { margin-top: var(--space-lg); }
+
+footer { border-top: 1px solid var(--rule); padding-block: var(--space-lg) var(--space-xl); font-size: 0.875rem; color: var(--muted); }
+
+@media (max-width: 56rem) {
+  .film { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-column: 1; grid-row: 1; height: auto; padding-block: var(--space-sm); }
+  .frame { aspect-ratio: 16 / 10; }
+  .chapters { grid-column: 1; grid-row: 2; }
+  .chapter { min-height: 0; padding-block: var(--space-xl); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero .fade-up, .stamp .dot { animation: none; }
+  .stage { position: static; height: auto; }
+  .frame { aspect-ratio: 16 / 10; }
+  .chapter { opacity: 1; min-height: 0; padding-block: var(--space-lg); transition: none; }
+  .layer { transition: none; }
+  .ticks li, .ticks .box, .ticks .box path { transition: none; }
+}
+</style>
+<link rel="stylesheet" href="fx/plan.css" />
+</head>
+<body>
+<a class="skip" href="#build">Skip to the plan</a>
+
+<main>
+  <section class="hero">
+    <video src="../assets/candles-in-dark.mp4" poster="../assets/farrista-mandap-courtyard.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="wrap">
+      <header class="nav wrap">
+        <a class="wordmark" href="#">Farrista</a>
+        <a class="btn btn--ghost" href="#build">See the plan</a>
+      </header>
+      <p class="stamp fade-up"><span class="dot" aria-hidden="true"></span> Five in the morning, the day of the ceremony</p>
+      <h1 class="fade-up">The courtyard goes up in one morning.</h1>
+      <p class="lede fade-up">Our crew is in the lane before dawn, with the mandap on the roof of a van. Here is that morning, hour by hour, and what each part of it costs.</p>
+      <p class="acts fade-up">
+        <a class="btn btn--amber" href="#film">Watch the morning</a>
+        <a class="btn btn--ghost" href="#build">Build your plan</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap film" id="film" aria-label="The morning, hour by hour">
+    <div class="stage">
+      <div class="frame">
+        <p class="hour num" id="hour">05:00</p>
+        <video class="layer on" id="layer-a" src="../assets/candles-in-dark.mp4" poster="../assets/farrista-mandap-courtyard.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <video class="layer" id="layer-b" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <ul class="ticks" id="ticks" aria-label="Crew checklist">
+        <li data-i="0"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" /></svg></span><span>Crew on site</span></li>
+        <li data-i="1"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" /></svg></span><span>Mandap raised</span></li>
+        <li data-i="2"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" /></svg></span><span>Tables draped, chairs set</span></li>
+        <li data-i="3"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" /></svg></span><span>Flowers in place</span></li>
+        <li data-i="4"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" /></svg></span><span>Lamps lit, courtyard checked</span></li>
+      </ul>
+    </div>
+
+    <div class="chapters">
+      <article class="chapter live" data-i="0" data-hour="05:00" data-clip="../assets/candles-in-dark.mp4">
+        <p class="at">05:00</p>
+        <h2>A van turns into the lane.</h2>
+        <p>The courtyard is still dark. Everything on the van was bought or hired under our own account, at the rate we could get.</p>
+        <p class="cost">Nothing is charged yet. The <b>10% token</b> you paid holds the date.</p>
+      </article>
+
+      <article class="chapter" data-i="1" data-hour="07:00" data-clip="../assets/decor-ceiling-drapes.mp4">
+        <p class="at">07:00</p>
+        <h2>The mandap goes up first.</h2>
+        <p>Four posts, the canopy, then the drapes. It is the one thing that cannot be rushed, so it is the one thing we start with.</p>
+        <p class="cost">Floral mandap, <b>&#8377;2,400</b> each.</p>
+      </article>
+
+      <article class="chapter" data-i="2" data-hour="09:00" data-clip="../assets/wedding-table-decor-720.mp4">
+        <p class="at">09:00</p>
+        <h2>Tables draped, chairs counted.</h2>
+        <p>Every chair is counted against your plan as it comes off the van. If the number is short, you hear it from us before you hear it from anyone else.</p>
+        <p class="cost">Draped tables <b>&#8377;180</b> each, banquet chairs <b>&#8377;20</b> each.</p>
+      </article>
+
+      <article class="chapter" data-i="3" data-hour="11:00" data-clip="../assets/white-bouquet.mp4">
+        <p class="at">11:00</p>
+        <h2>The flowers arrive last.</h2>
+        <p>Late on purpose. Flowers set early wilt by the evening, and you are paying for them to be at their best when the guests walk in.</p>
+        <p class="cost">Included in the mandap and table lines. No separate charge.</p>
+      </article>
+
+      <article class="chapter" data-i="4" data-hour="18:00" data-clip="../assets/candles-being-lit.mp4">
+        <p class="at">18:00</p>
+        <h2>Then the lamps are lit.</h2>
+        <p>A coordinator walks the courtyard with your breakdown in hand and checks it line by line. Only then is the final payment due.</p>
+        <p class="cost">Diya lantern pillars, <b>&#8377;450</b> each. Final <b>50%</b> after the check.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap wake">
+    <h2>One morning, and it is standing.</h2>
+    <p>Choose a package or set the quantities yourself. The same unit prices either way, with the courtyard previewed in 3D before anyone loads a van.</p>
+    <a class="btn btn--amber" href="#build">Build your plan</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Farrista. Prices in Indian rupees. Sample page: nothing is charged and no date is held. Footage from Mixkit under its free licence.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var chapters = [].slice.call(document.querySelectorAll('.chapter'));
+  var ticks = [].slice.call(document.querySelectorAll('#ticks li'));
+  var hourEl = document.getElementById('hour');
+  var layers = [document.getElementById('layer-a'), document.getElementById('layer-b')];
+  var cur = 0;
+  var active = -1;
+
+  function showClip(src) {
+    if (layers[cur].getAttribute('src') === src) return;
+    var next = layers[1 - cur];
+    next.setAttribute('src', src);
+    next.load();
+    if (!reduce && fine) next.play().catch(function () {});
+    next.classList.add('on');
+    layers[cur].classList.remove('on');
+    cur = 1 - cur;
+  }
+
+  function activate(i) {
+    if (i === active) return;
+    active = i;
+    chapters.forEach(function (c, n) { c.classList.toggle('live', n === i); });
+    ticks.forEach(function (t, n) { t.classList.toggle('done', n <= i); });
+    hourEl.textContent = chapters[i].dataset.hour;
+    showClip(chapters[i].dataset.clip);
+  }
+
+  if (reduce) {
+    /* no pinning: every hour is shown at once, and the checklist is complete */
+    chapters.forEach(function (c) { c.classList.add('live'); });
+    ticks.forEach(function (t) { t.classList.add('done'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) activate(chapters.indexOf(e.target));
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    chapters.forEach(function (c) { io.observe(c); });
+    activate(0);
+  }
+
+  /* footage runs only while on screen, and never on a coarse pointer */
+  if (!reduce && fine) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (v.preload === 'none') { v.preload = 'metadata'; v.load(); }
+          v.play().catch(function () {});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.15 });
+    [].forEach.call(document.querySelectorAll('video'), function (v) { vio.observe(v); });
+  }
+})();
+</script>
+<script src="fx/plan.js" defer data-bg="#100d0c" data-ink="#f4efe7" data-muted="#9b938a" data-accent="#e9a53f" data-accent-ink="#1c1510" data-rule="#2e2823" data-heading="Build your plan, or choose a package."></script>
+</body>
+</html>

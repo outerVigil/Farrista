@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farrista | Celebrate a wedding from abroad</title>
+  <meta name="description" content="Gift a wedding ceremony to family in India. We set up the decor on site, and you preview the courtyard in 3D before the final payment." />
+  <meta property="og:title" content="Farrista | Celebrate a wedding from abroad" />
+  <meta property="og:description" content="Preview the courtyard in 3D. Pay in three clear steps." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#15162e" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Celebrate a wedding from abroad",
+    "description": "Gift a wedding ceremony in India and preview the decor in 3D before the final payment.",
+    "about": { "@type": "Service", "name": "Indian wedding ceremony decor", "provider": { "@type": "Organization", "name": "Farrista" } }
+  }
+  </script>
+  <style>
+    :root {
+      --night: #15162e;
+      --dusk: #1f2146;
+      --bone: #efe8da;
+      --soft: #d8d1e3;
+      --marigold: #e8ad3c;
+      --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
+      --text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--night); color: var(--bone); font: 17px/1.6 var(--text); min-height: 100vh; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--marigold); outline-offset: 4px; }
+    .skip { position: absolute; left: 12px; top: -48px; background: var(--bone); color: var(--night); padding: 10px 14px; border-radius: 6px; z-index: 10; }
+    .skip:focus { top: 12px; }
+
+    .scene { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 0 clamp(20px, 5vw, 64px); position: relative; overflow: hidden; }
+    .scene::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, var(--night) 0%, var(--dusk) 70%, #2b2350 100%);
+      z-index: -2;
+    }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; gap: 16px; }
+    .mark { font-family: var(--display); font-size: 22px; text-decoration: none; }
+    nav a.link { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+
+    .copy { align-self: center; max-width: 52rem; padding: 40px 0; }
+    h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 8.4vw, 104px); line-height: 0.98; letter-spacing: -0.015em; }
+    .lede { margin-top: 24px; color: var(--soft); font-size: clamp(17px, 2vw, 20px); max-width: 34rem; }
+    .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 4px; background: var(--marigold); color: var(--night); font-weight: 650; text-decoration: none; }
+    .cta:hover { background: #f0bb52; }
+    .actions .note { color: var(--soft); font-size: 15px; }
+
+    .flame-line {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--marigold) 30%, var(--marigold) 70%, transparent);
+      transform-origin: center;
+      animation: draw 1.6s cubic-bezier(.2,.7,.2,1) 0.2s both;
+    }
+    @keyframes draw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; padding: 28px 0 40px; }
+    .steps li { border-top: 1px solid rgba(239, 232, 218, 0.22); padding-top: 18px; }
+    .steps strong { display: block; font-family: var(--display); font-weight: 500; font-size: 22px; margin-bottom: 6px; }
+    .steps span { color: var(--soft); font-size: 15px; }
+
+    @media (prefers-reduced-motion: reduce) { .flame-line { animation: none; } }
+  </style>
+<link rel="stylesheet" href="fx/catalogue.css" />
+</head>
+<body>
+  <a class="skip" href="#plan">Skip to start</a>
+  <div class="scene">
+    <nav aria-label="Main">
+      <a class="mark" href="#">Farrista</a>
+      <a class="link" href="#steps">How it works</a>
+    </nav>
+
+    <main class="copy">
+      <h1>Celebrate your family's wedding from abroad.</h1>
+      <p class="lede">We set up the decor on site in India. You see the courtyard in 3D before you pay the final part.</p>
+      <div class="actions">
+        <a class="cta" id="plan" href="#">Start your plan</a>
+        <span class="note">Fixed rupee prices. No hidden add-ons.</span>
+      </div>
+    </main>
+
+    <div>
+      <ol class="steps" id="steps">
+        <li><strong>Choose</strong><span>Pick the ceremony and add a blessing for the couple.</span></li>
+        <li><strong>Preview</strong><span>Walk through the courtyard in 3D on your phone.</span></li>
+        <li><strong>Hold the date</strong><span>Pay a 10% refundable token. The rest follows in two clear payments.</span></li>
+      </ol>
+    </div>
+    <div class="flame-line" aria-hidden="true"></div>
+  </div>
+<script src="fx/catalogue.js" defer data-bg="#15162e" data-ink="#efe8da" data-muted="#cbc4da" data-accent="#e8ad3c" data-accent-ink="#15162e" data-rule="rgba(239,232,218,0.22)"></script>
+</body>
+</html>

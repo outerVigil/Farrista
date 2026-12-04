@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farrista | Place the courtyard yourself</title>
+<meta name="description" content="Build your family's wedding courtyard in 3D, move every chair, and watch the price follow. Farrista sources the decor and sets it up on site in India." />
+<meta property="og:title" content="Farrista | Place the courtyard yourself" />
+<meta property="og:description" content="Build the courtyard in 3D. Every item priced as you place it." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#14110e" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Indian wedding decor, sourced and set up on site","provider":{"@type":"Organization","name":"Farrista"},"areaServed":"Worldwide","offers":[{"@type":"Offer","name":"Haldi and Mehendi","priceCurrency":"INR","price":"4240"},{"@type":"Offer","name":"Sangeet Night","priceCurrency":"INR","price":"5630"},{"@type":"Offer","name":"Royal Mandap","priceCurrency":"INR","price":"9320"},{"@type":"Offer","name":"Courtyard Lights","priceCurrency":"INR","price":"3380"}]}
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom (night-courtyard brown-black, brass, marigold signal, warm bone type) · shape: Workbench · hero: the courtyard itself, built live, with the head beside it · nav: edge-aligned with one action · footer: mast · signature: the courtyard assembles piece by piece on load and every chair turns to face its table, so adding an item is something you watch happen rather than read about · fonts: Bricolage Grotesque, DM Sans */
+/* critique: a 3D page becomes a toy with a price list bolted on, so the scene and the ledger share one state and the ledger is readable with scripting off; the camera moves only on request plus one slow idle orbit that reduced motion removes, and the controls are native buttons with real labels rather than canvas-only hit areas. No invented numbers, quotes or logos. */
+
+:root {
+  --night: oklch(16% 0.012 60);
+  --night-2: oklch(20% 0.014 58);
+  --night-3: oklch(25% 0.016 56);
+  --bone: oklch(95% 0.012 85);
+  --bone-2: oklch(84% 0.014 82);
+  --muted: oklch(64% 0.016 78);
+  --rule: oklch(33% 0.016 60);
+  --rule-strong: oklch(45% 0.02 62);
+  --marigold: oklch(76% 0.15 72);
+  --marigold-deep: oklch(66% 0.15 68);
+  --on-marigold: oklch(18% 0.02 60);
+  --sindoor: oklch(56% 0.19 25);
+  --focus: oklch(76% 0.15 72);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 6rem;
+  --measure: 32rem; --container: 84rem;
+  --radius: 3px;
+  --dur-short: 180ms; --dur-mid: 460ms; --dur-long: 820ms;
+  --ease-out: cubic-bezier(.2,.8,.25,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--night); color: var(--bone-2); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+img, video, canvas { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; color: var(--bone); line-height: 1.02; letter-spacing: -0.025em; overflow-wrap: break-word; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.label { font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--bone); color: var(--night); padding: var(--space-sm) var(--space-md); z-index: 60; border-radius: var(--radius); }
+.skip:focus { top: var(--space-md); }
+.num { font-variant-numeric: tabular-nums; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius); font: inherit; font-size: 0.9375rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn--primary { background: var(--marigold); color: var(--on-marigold); font-weight: 500; }
+.btn--primary:hover { background: var(--marigold-deep); }
+.btn--quiet { border-color: var(--rule-strong); color: var(--bone); }
+.btn--quiet:hover { border-color: var(--bone); background: var(--night-2); }
+.btn--sm { min-height: 2.5rem; padding: 0 var(--space-md); font-size: 0.875rem; }
+::selection { background: var(--marigold); color: var(--on-marigold); }
+
+/* nav */
+.nav { border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 40; background: var(--night); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4.25rem; }
+.wordmark { font-family: var(--font-display); font-weight: 800; font-size: 1.375rem; letter-spacing: -0.03em; color: var(--bone); text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-right a:not(.btn) { font-size: 0.9375rem; text-decoration: none; color: var(--bone-2); }
+.nav-right a:not(.btn):hover { color: var(--bone); }
+@media (max-width: 54rem) { .nav-right a:not(.btn) { display: none; } }
+
+/* workbench */
+.bench { padding-block: clamp(2rem, 5vh, 3.5rem) var(--space-2xl); }
+.bench .grid { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: start; }
+.bench h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); max-width: 18ch; }
+.bench .lede { margin-top: var(--space-md); max-width: var(--measure); }
+.bench .acts { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); }
+
+.controls { margin-top: var(--space-xl); }
+.controls h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.plan-pick { margin-top: var(--space-sm); display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.plan-pick button { min-height: 2.5rem; padding: 0 var(--space-sm); border: 1px solid var(--rule); background: none; color: var(--bone-2); font: inherit; font-size: 0.875rem; border-radius: var(--radius); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.plan-pick button[aria-pressed="true"] { background: var(--bone); color: var(--night); border-color: var(--bone); }
+
+.items { margin-top: var(--space-lg); border-top: 1px solid var(--rule); }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem var(--space-md); align-items: center; padding-block: var(--space-md); border-bottom: 1px solid var(--rule); }
+.item .nm { color: var(--bone); font-weight: 500; }
+.item .unit { grid-column: 1; font-size: 0.8125rem; color: var(--muted); }
+.item .amt { grid-column: 2; grid-row: 2; text-align: right; color: var(--bone); font-weight: 500; }
+.stepper { display: inline-flex; align-items: center; gap: var(--space-xs); grid-row: 1; grid-column: 2; }
+.stepper button { width: 2.375rem; height: 2.375rem; border: 1px solid var(--rule-strong); background: none; color: var(--bone); font: inherit; font-size: 1.0625rem; border-radius: var(--radius); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.stepper button:hover { background: var(--night-3); border-color: var(--bone); }
+.stepper output { min-width: 2.25rem; text-align: center; color: var(--bone); font-weight: 500; }
+
+.running { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 2px solid var(--marigold); display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+.running .big { font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; color: var(--bone); letter-spacing: -0.035em; }
+
+/* stage */
+.stage-col { position: sticky; top: 5.5rem; }
+.stage { position: relative; aspect-ratio: 16 / 11; background: var(--night-2); border: 1px solid var(--rule); border-radius: var(--radius); overflow: clip; }
+#scene { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+#scene:active { cursor: grabbing; }
+.stage.moving #scene { cursor: move; }
+.fallback { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); text-align: center; padding: var(--space-lg); color: var(--muted); }
+.stage.no-webgl .fallback { display: flex; }
+.stage.no-webgl #scene { display: none; }
+.stage-bar { margin-top: var(--space-sm); display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; justify-content: space-between; }
+.views { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.views button { min-height: 2.5rem; padding: 0 var(--space-sm); border: 1px solid var(--rule); background: none; color: var(--bone-2); font: inherit; font-size: 0.875rem; border-radius: var(--radius); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.views button[aria-pressed="true"] { background: var(--night-3); color: var(--bone); border-color: var(--rule-strong); }
+.hint { font-size: 0.8125rem; color: var(--muted); }
+@media (max-width: 62rem) {
+  .bench .grid { grid-template-columns: minmax(0, 1fr); }
+  .stage-col { position: static; order: -1; }
+}
+
+/* ledger */
+.ledger { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); background: var(--night-2); }
+.ledger h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); max-width: 20ch; }
+.ledger .say { margin-top: var(--space-md); max-width: var(--measure); }
+table { width: 100%; border-collapse: collapse; margin-top: var(--space-xl); }
+caption { text-align: left; caption-side: bottom; padding-top: var(--space-md); font-size: 0.875rem; color: var(--muted); }
+th { text-align: left; font-size: 0.8125rem; font-weight: 500; color: var(--muted); padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: 1px solid var(--rule-strong); }
+td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 1px solid var(--rule); }
+th.r, td.r { text-align: right; padding-right: 0; }
+td.what { color: var(--bone); font-weight: 500; }
+tfoot td { border-bottom: 0; padding-top: var(--space-lg); color: var(--bone); }
+tfoot .grand { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.035em; line-height: 1; }
+
+.splits { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), minmax(0, 1fr))); gap: 0; border-top: 1px solid var(--rule-strong); }
+.splits div { padding: var(--space-lg) var(--space-lg) var(--space-md) 0; }
+.splits div + div { border-left: 1px solid var(--rule); padding-left: var(--space-lg); }
+.splits .amt { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.375rem); color: var(--bone); letter-spacing: -0.03em; line-height: 1; }
+.splits .pct { margin-top: var(--space-xs); color: var(--marigold); font-size: 0.9375rem; font-weight: 500; }
+.splits .when { margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 46rem) { .splits div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); } }
+
+/* close */
+.close { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.close h2 { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 22ch; }
+.close p { margin-top: var(--space-md); max-width: var(--measure); }
+.close .actions { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); }
+
+footer { padding-block: var(--space-xl); border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 1ms !important; }
+}
+</style>
+<link rel="stylesheet" href="fx/catalogue.css" />
+</head>
+<body>
+<a class="skip" href="#ledger">Skip to the itemised ledger</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#">Farrista</a>
+    <div class="nav-right">
+      <a href="#bench">The courtyard</a>
+      <a href="#ledger">The ledger</a>
+      <a class="btn btn--primary" href="#ledger">See what it costs</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="bench" id="bench">
+    <div class="wrap grid">
+      <div>
+        <h1>Place the courtyard yourself, from wherever you are.</h1>
+        <p class="lede">Add a mandap, pull the chairs around a table, and watch the figure change as you go. We build whatever you leave on the screen.</p>
+        <div class="acts">
+          <a class="btn btn--primary" href="#ledger">See what it costs</a>
+        </div>
+
+        <div class="controls">
+          <h2>Start from a plan</h2>
+          <div class="plan-pick" id="plan-pick" role="group" aria-label="Start from a plan">
+            <button type="button" data-plan="haldi" aria-pressed="false">Haldi and Mehendi</button>
+            <button type="button" data-plan="sangeet" aria-pressed="true">Sangeet Night</button>
+            <button type="button" data-plan="royal" aria-pressed="false">Royal Mandap</button>
+            <button type="button" data-plan="lights" aria-pressed="false">Courtyard Lights</button>
+          </div>
+
+          <div class="items" id="items">
+            <div class="item">
+              <span class="nm">Banquet chairs</span>
+              <span class="stepper">
+                <button type="button" data-k="chair" data-d="-1" aria-label="One fewer banquet chair">&#8722;</button>
+                <output class="num" id="q-chair">40</output>
+                <button type="button" data-k="chair" data-d="1" aria-label="One more banquet chair">+</button>
+              </span>
+              <span class="unit num">&#8377;20 each</span>
+              <span class="amt num" id="a-chair">&#8377;800</span>
+            </div>
+            <div class="item">
+              <span class="nm">Draped tables</span>
+              <span class="stepper">
+                <button type="button" data-k="table" data-d="-1" aria-label="One fewer draped table">&#8722;</button>
+                <output class="num" id="q-table">6</output>
+                <button type="button" data-k="table" data-d="1" aria-label="One more draped table">+</button>
+              </span>
+              <span class="unit num">&#8377;180 each</span>
+              <span class="amt num" id="a-table">&#8377;1,080</span>
+            </div>
+            <div class="item">
+              <span class="nm">Floral mandap</span>
+              <span class="stepper">
+                <button type="button" data-k="mandap" data-d="-1" aria-label="One fewer floral mandap">&#8722;</button>
+                <output class="num" id="q-mandap">1</output>
+                <button type="button" data-k="mandap" data-d="1" aria-label="One more floral mandap">+</button>
+              </span>
+              <span class="unit num">&#8377;2,400 each</span>
+              <span class="amt num" id="a-mandap">&#8377;2,400</span>
+            </div>
+            <div class="item">
+              <span class="nm">Diya lantern pillars</span>
+              <span class="stepper">
+                <button type="button" data-k="lights" data-d="-1" aria-label="One fewer diya lantern pillar">&#8722;</button>
+                <output class="num" id="q-lights">3</output>
+                <button type="button" data-k="lights" data-d="1" aria-label="One more diya lantern pillar">+</button>
+              </span>
+              <span class="unit num">&#8377;450 each</span>
+              <span class="amt num" id="a-lights">&#8377;1,350</span>
+            </div>
+          </div>
+
+          <div class="running">
+            <span class="label">Running total</span>
+            <span class="big num" id="running" aria-live="polite">&#8377;5,630</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-col">
+        <figure class="stage" id="stage">
+          <canvas id="scene" role="img" aria-label="Three-dimensional view of your courtyard plan"></canvas>
+          <figcaption class="fallback">
+            <span>This view needs a browser with WebGL.</span>
+            <span class="hint">The ledger below lists the same plan in full.</span>
+          </figcaption>
+        </figure>
+        <div class="stage-bar">
+          <div class="views" role="group" aria-label="Camera and drag mode">
+            <button type="button" data-view="overview" aria-pressed="true">Whole courtyard</button>
+            <button type="button" data-view="mandap" aria-pressed="false">Mandap</button>
+            <button type="button" data-view="seating" aria-pressed="false">Seating</button>
+            <button type="button" id="mode" aria-pressed="false">Move items</button>
+            <button type="button" id="spin" aria-pressed="false">Pause rotation</button>
+          </div>
+          <p class="hint" id="hint">Drag to turn the courtyard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ledger" id="ledger">
+    <div class="wrap">
+      <h2>The same courtyard, written down.</h2>
+      <p class="say">Whatever is standing on the screen above appears here, with its quantity and its unit price. Nothing is added to this figure later.</p>
+
+      <table>
+        <caption>Quantities follow the courtyard above. Prices in Indian rupees.</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col" class="r">Unit price</th><th scope="col" class="r">Quantity</th><th scope="col" class="r">Amount</th></tr>
+        </thead>
+        <tbody id="ledger-body">
+          <tr><td class="what">Banquet chairs</td><td class="r num">&#8377;20</td><td class="r num">40</td><td class="r num">&#8377;800</td></tr>
+          <tr><td class="what">Draped tables</td><td class="r num">&#8377;180</td><td class="r num">6</td><td class="r num">&#8377;1,080</td></tr>
+          <tr><td class="what">Floral mandap</td><td class="r num">&#8377;2,400</td><td class="r num">1</td><td class="r num">&#8377;2,400</td></tr>
+          <tr><td class="what">Diya lantern pillars</td><td class="r num">&#8377;450</td><td class="r num">3</td><td class="r num">&#8377;1,350</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">Total</td><td class="r"><span class="grand num" id="grand" aria-live="polite">&#8377;5,630</span></td></tr>
+        </tfoot>
+      </table>
+
+      <div class="splits">
+        <div><p class="amt num" id="s-token">&#8377;563</p><p class="pct">10 per cent</p><p class="when">Holds the date. Refundable.</p></div>
+        <div><p class="amt num" id="s-advance">&#8377;2,252</p><p class="pct">40 per cent</p><p class="when">Due once you confirm the plan.</p></div>
+        <div><p class="amt num" id="s-final">&#8377;2,815</p><p class="pct">50 per cent</p><p class="when">Due after our coordinator counts the courtyard against this page.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close wrap">
+    <h2>You placed it. We will go and build it.</h2>
+    <p>This is a sample page. Nothing is charged and no date is held. The unit prices and the payment split are the real ones.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#bench">Back to the courtyard</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Farrista. Sourcing and on-site setup. Prices in Indian rupees.</span>
+    <span>Courtyard rendered in the browser. No footage on this page.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia('(pointer: coarse)').matches;
+  var RUPEE = '₹';
+
+  var UNIT = { chair: 20, table: 180, mandap: 2400, lights: 450 };
+  var NAME = { chair: 'Banquet chairs', table: 'Draped tables', mandap: 'Floral mandap', lights: 'Diya lantern pillars' };
+  var LIMIT = { chair: [0, 96], table: [0, 12], mandap: [0, 3], lights: [0, 12] };
+  var KEYS = ['chair', 'table', 'mandap', 'lights'];
+  var PLANS = {
+    haldi: { chair: 20, table: 3, mandap: 1, lights: 2 },
+    sangeet: { chair: 40, table: 6, mandap: 1, lights: 3 },
+    royal: { chair: 64, table: 8, mandap: 2, lights: 4 },
+    lights: { chair: 16, table: 2, mandap: 0, lights: 6 }
+  };
+  var counts = { chair: 40, table: 6, mandap: 1, lights: 3 };
+  var studio = null;
+  var spinning = !reduce;
+
+  function inr(n) { return RUPEE + Math.round(n).toLocaleString('en-IN'); }
+  function total() { return KEYS.reduce(function (t, k) { return t + counts[k] * UNIT[k]; }, 0); }
+
+  /* ---------- numbers ---------- */
+  function paint() {
+    KEYS.forEach(function (k) {
+      document.getElementById('q-' + k).textContent = counts[k];
+      document.getElementById('a-' + k).textContent = inr(counts[k] * UNIT[k]);
+    });
+    var t = total(), token = Math.round(t * 0.1), adv = Math.round(t * 0.4);
+    document.getElementById('running').textContent = inr(t);
+    document.getElementById('grand').textContent = inr(t);
+    document.getElementById('s-token').textContent = inr(token);
+    document.getElementById('s-advance').textContent = inr(adv);
+    document.getElementById('s-final').textContent = inr(t - token - adv);
+    document.getElementById('ledger-body').innerHTML = KEYS.map(function (k) {
+      return '<tr><td class="what">' + NAME[k] + '</td><td class="r num">' + inr(UNIT[k]) +
+        '</td><td class="r num">' + counts[k] + '</td><td class="r num">' + inr(counts[k] * UNIT[k]) + '</td></tr>';
+    }).join('');
+  }
+
+  document.getElementById('items').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (!b) return;
+    var k = b.dataset.k, lim = LIMIT[k];
+    var next = Math.max(lim[0], Math.min(lim[1], counts[k] + parseInt(b.dataset.d, 10)));
+    if (next === counts[k]) return;
+    counts[k] = next;
+    marks(null);
+    paint();
+    if (studio) studio.rebuild(counts);
+  });
+
+  var pick = document.getElementById('plan-pick');
+  function marks(id) {
+    [].forEach.call(pick.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.plan === id)); });
+  }
+  pick.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-plan]');
+    if (!b) return;
+    var p = PLANS[b.dataset.plan];
+    KEYS.forEach(function (k) { counts[k] = p[k]; });
+    marks(b.dataset.plan);
+    paint();
+    if (studio) studio.rebuild(counts);
+  });
+
+  /* ---------- the courtyard ---------- */
+  var stage = document.getElementById('stage');
+  var canvas = document.getElementById('scene');
+
+  function build() {
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !coarse });
+    renderer.setPixelRatio(coarse ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1d1813);
+    scene.fog = new THREE.Fog(0x1d1813, 22, 42);
+    var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 120);
+
+    /* light: a warm evening courtyard */
+    scene.add(new THREE.HemisphereLight(0xffd9a8, 0x2a1f16, 0.55));
+    var key = new THREE.DirectionalLight(0xffcf96, 1.5);
+    key.position.set(8, 15, 6);
+    key.castShadow = true;
+    key.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
+    Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 56 });
+    key.shadow.camera.updateProjectionMatrix();
+    key.shadow.bias = -0.0005;
+    key.shadow.normalBias = 0.03;
+    scene.add(key);
+    var rim = new THREE.DirectionalLight(0xff9d52, 0.5);
+    rim.position.set(-9, 5, -8);
+    scene.add(rim);
+
+    /* materials */
+    var M = {
+      ground: new THREE.MeshStandardMaterial({ color: 0x4b3b2c, roughness: 0.96 }),
+      runner: new THREE.MeshStandardMaterial({ color: 0x8d2030, roughness: 0.88 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc08c3c, roughness: 0.34, metalness: 0.78 }),
+      gold: new THREE.MeshStandardMaterial({ color: 0xdcae57, roughness: 0.3, metalness: 0.7 }),
+      ivory: new THREE.MeshStandardMaterial({ color: 0xf2e9d8, roughness: 0.88, side: THREE.DoubleSide }),
+      marble: new THREE.MeshStandardMaterial({ color: 0xeee6d7, roughness: 0.34 }),
+      cloth: new THREE.MeshStandardMaterial({ color: 0x9b2a3a, roughness: 0.9, side: THREE.DoubleSide }),
+      flower: new THREE.MeshStandardMaterial({ color: 0xe8871b, roughness: 0.6 }),
+      leaf: new THREE.MeshStandardMaterial({ color: 0x3a5230, roughness: 0.92 }),
+      glow: new THREE.MeshStandardMaterial({ color: 0xffd98a, emissive: 0xffae45, emissiveIntensity: 1.7, roughness: 0.4 })
+    };
+
+    /* geometry, shared */
+    var G = {
+      seat: new THREE.BoxGeometry(0.4, 0.03, 0.4),
+      cushion: new THREE.BoxGeometry(0.33, 0.04, 0.33),
+      back: new THREE.BoxGeometry(0.33, 0.44, 0.022),
+      slat: new THREE.BoxGeometry(0.33, 0.02, 0.022),
+      leg: new THREE.CylinderGeometry(0.015, 0.021, 0.45, 8),
+      tableTop: new THREE.CylinderGeometry(0.82, 0.82, 0.03, 36),
+      tableSkirt: new THREE.CylinderGeometry(0.8, 0.84, 0.72, 36, 1, true),
+      ring: new THREE.TorusGeometry(0.5, 0.025, 8, 36),
+      dais: new THREE.BoxGeometry(4, 0.36, 4),
+      daisTrim: new THREE.BoxGeometry(4.1, 0.05, 4.1),
+      pillar: new THREE.CylinderGeometry(0.075, 0.105, 2.85, 14),
+      canopy: new THREE.SphereGeometry(2.72, 36, 14, 0, Math.PI * 2, 0, Math.PI / 3.1),
+      rim: new THREE.TorusGeometry(2.3, 0.04, 8, 48),
+      drape: new THREE.PlaneGeometry(2.9, 1.5, 12, 1),
+      bowl: new THREE.CylinderGeometry(0.34, 0.22, 0.22, 20),
+      flame: new THREE.ConeGeometry(0.11, 0.3, 10),
+      lantern: new THREE.CylinderGeometry(0.07, 0.13, 1.76, 14),
+      lanternCap: new THREE.SphereGeometry(0.175, 14, 10),
+      petal: new THREE.SphereGeometry(0.065, 8, 6),
+      bush: new THREE.IcosahedronGeometry(1, 1)
+    };
+    /* a gentle fold across each drape */
+    (function (g) {
+      var p = g.attributes.position;
+      for (var i = 0; i < p.count; i++) {
+        p.setZ(i, Math.sin((p.getX(i) + 1.45) * Math.PI * 3.2) * 0.075);
+      }
+      g.computeVertexNormals();
+    })(G.drape);
+
+    var dummy = new THREE.Object3D();
+
+    /* ground, aisle, hedge */
+    var ground = new THREE.Mesh(new THREE.CircleGeometry(21, 64), M.ground);
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    var aisle = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 12), M.runner);
+    aisle.rotation.x = -Math.PI / 2;
+    aisle.position.set(0, 0.012, 2.4);
+    aisle.receiveShadow = true;
+    scene.add(aisle);
+    [-1.26, 1.26].forEach(function (x) {
+      var edge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.012, 12), M.gold);
+      edge.position.set(x, 0.02, 2.4);
+      scene.add(edge);
+    });
+
+    for (var h = 0; h < 34; h++) {
+      var a = (h / 34) * Math.PI * 2;
+      var s = 1.25 + (h % 4) * 0.2;
+      var bush = new THREE.Mesh(G.bush, M.leaf);
+      bush.scale.set(s, s * 0.8, s);
+      bush.position.set(Math.cos(a) * (15 + (h % 3) * 0.6), s * 0.55, Math.sin(a) * (15 + (h % 3) * 0.6));
+      bush.castShadow = true;
+      scene.add(bush);
+    }
+
+    /* builders */
+    function chair(x, z, yaw) {
+      var g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.rotation.y = yaw;
+      var seat = new THREE.Mesh(G.seat, M.gold); seat.position.y = 0.45; seat.castShadow = true; g.add(seat);
+      var cu = new THREE.Mesh(G.cushion, M.ivory); cu.position.y = 0.482; cu.castShadow = true; g.add(cu);
+      var back = new THREE.Mesh(G.back, M.gold); back.position.set(0, 0.68, -0.2); back.castShadow = true; g.add(back);
+      [0.56, 0.74, 0.88].forEach(function (y) {
+        var sl = new THREE.Mesh(G.slat, M.ivory); sl.position.set(0, y, -0.186); g.add(sl);
+      });
+      [[-0.165, -0.165], [0.165, -0.165], [-0.165, 0.165], [0.165, 0.165]].forEach(function (p) {
+        var l = new THREE.Mesh(G.leg, M.gold); l.position.set(p[0], 0.225, p[1]); l.castShadow = true; g.add(l);
+      });
+      return g;
+    }
+
+    function table(x, z) {
+      var g = new THREE.Group();
+      g.position.set(x, 0, z);
+      var skirt = new THREE.Mesh(G.tableSkirt, M.ivory); skirt.position.y = 0.36; skirt.castShadow = true; skirt.receiveShadow = true; g.add(skirt);
+      var top = new THREE.Mesh(G.tableTop, M.ivory); top.position.y = 0.735; top.castShadow = true; top.receiveShadow = true; g.add(top);
+      var ring = new THREE.Mesh(G.ring, M.gold); ring.rotation.x = Math.PI / 2; ring.position.y = 0.755; g.add(ring);
+      var posy = new THREE.InstancedMesh(G.petal, M.flower, 16);
+      for (var i = 0; i < 16; i++) {
+        var a = (i / 16) * Math.PI * 2;
+        var r = 0.17 + (i % 3) * 0.07;
+        dummy.position.set(Math.cos(a) * r, 0.8 + (i % 3) * 0.05, Math.sin(a) * r);
+        dummy.scale.setScalar(0.85 + (i % 4) * 0.12);
+        dummy.updateMatrix();
+        posy.setMatrixAt(i, dummy.matrix);
+      }
+      posy.castShadow = true;
+      g.add(posy);
+      return g;
+    }
+
+    function mandap(x, z) {
+      var g = new THREE.Group();
+      g.position.set(x, 0, z);
+      var base = new THREE.Mesh(G.dais, M.marble); base.position.y = 0.18; base.castShadow = true; base.receiveShadow = true; g.add(base);
+      var trim = new THREE.Mesh(G.daisTrim, M.gold); trim.position.y = 0.025; g.add(trim);
+      var corners = [[-1.48, -1.48], [1.48, -1.48], [1.48, 1.48], [-1.48, 1.48]];
+      corners.forEach(function (c) {
+        var p = new THREE.Mesh(G.pillar, M.gold); p.position.set(c[0], 1.78, c[1]); p.castShadow = true; g.add(p);
+      });
+      for (var i = 0; i < 4; i++) {
+        var A = corners[i], B = corners[(i + 1) % 4];
+        var curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(A[0], 2.9, A[1]),
+          new THREE.Vector3((A[0] + B[0]) / 2, 2.3, (A[1] + B[1]) / 2),
+          new THREE.Vector3(B[0], 2.9, B[1])
+        ]);
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.04, 6, false), M.flower));
+      }
+      [[0, -1.48, 0], [1.48, 0, Math.PI / 2], [0, 1.48, 0], [-1.48, 0, Math.PI / 2]].forEach(function (d) {
+        var dr = new THREE.Mesh(G.drape, M.cloth);
+        dr.position.set(d[0], 2.15, d[1]);
+        dr.rotation.y = d[2];
+        dr.castShadow = true;
+        g.add(dr);
+      });
+      var roof = new THREE.Mesh(G.canopy, M.ivory); roof.position.y = 1.9; roof.castShadow = true; roof.receiveShadow = true; g.add(roof);
+      var rimM = new THREE.Mesh(G.rim, M.gold); rimM.rotation.x = Math.PI / 2; rimM.position.y = 3.22; g.add(rimM);
+      var bowl = new THREE.Mesh(G.bowl, M.brass); bowl.position.y = 0.46; bowl.castShadow = true; g.add(bowl);
+      var fire = new THREE.Mesh(G.flame, M.glow); fire.position.y = 0.72; g.add(fire);
+      var fl = new THREE.PointLight(0xff8a2a, 2.2, 6.5, 2); fl.position.set(0, 0.95, 0); g.add(fl);
+      var ring = new THREE.InstancedMesh(G.petal, M.flower, 40);
+      for (var j = 0; j < 40; j++) {
+        var ang = (j / 40) * Math.PI * 2;
+        var rr = 1.72 + (j % 3) * 0.1;
+        dummy.position.set(Math.cos(ang) * rr, 0.4, Math.sin(ang) * rr);
+        dummy.scale.setScalar(0.8 + (j % 4) * 0.1);
+        dummy.updateMatrix();
+        ring.setMatrixAt(j, dummy.matrix);
+      }
+      g.add(ring);
+      return g;
+    }
+
+    function lantern(x, z) {
+      var g = new THREE.Group();
+      g.position.set(x, 0, z);
+      var body = new THREE.Mesh(G.lantern, M.brass); body.position.y = 0.88; body.castShadow = true; g.add(body);
+      var cap = new THREE.Mesh(G.lanternCap, M.glow); cap.position.y = 1.92; g.add(cap);
+      var pl = new THREE.PointLight(0xffb45c, 1.7, 7.5, 2); pl.position.y = 1.98; g.add(pl);
+      return g;
+    }
+
+    /* layout */
+    var group = new THREE.Group();
+    scene.add(group);
+    var born = [];
+
+    function rebuild(c) {
+      for (var i = group.children.length - 1; i >= 0; i--) group.remove(group.children[i]);
+      born = [];
+
+      var mandapSpots = [[0, -3.6], [-5.2, -2.4], [5.2, -2.4]];
+      for (var m = 0; m < c.mandap; m++) {
+        var mg = mandap(mandapSpots[m][0], mandapSpots[m][1]);
+        group.add(mg); born.push(mg);
+      }
+
+      var tables = [];
+      for (var t = 0; t < c.table; t++) {
+        var side = t % 2 === 0 ? -1 : 1;
+        var row = Math.floor(t / 2);
+        var pos = [side * 3.5, -0.2 + row * 2.7];
+        tables.push(pos);
+        var tg = table(pos[0], pos[1]);
+        group.add(tg); born.push(tg);
+      }
+
+      var per = Math.ceil(c.chair / Math.max(tables.length, 1));
+      for (var i2 = 0; i2 < c.chair; i2++) {
+        var cg;
+        if (tables.length) {
+          var tp = tables[Math.floor(i2 / per)];
+          var a2 = ((i2 % per) / per) * Math.PI * 2;
+          /* the chair sits at angle a2 from its table; its back is the far side
+             (local -z) and the sitter faces local +z, so this yaw turns the seat
+             toward the table centre. */
+          cg = chair(tp[0] + Math.cos(a2) * 1.2, tp[1] + Math.sin(a2) * 1.2, -a2 - Math.PI / 2);
+        } else {
+          var a3 = (i2 / Math.max(c.chair, 1)) * Math.PI * 2;
+          cg = chair(Math.cos(a3) * 4.2, Math.sin(a3) * 4.2 + 1.4, -a3 - Math.PI / 2);
+        }
+        group.add(cg); born.push(cg);
+      }
+
+      for (var l = 0; l < c.lights; l++) {
+        var sideL = l % 2 === 0 ? -1 : 1;
+        var rowL = Math.floor(l / 2);
+        var lg = lantern(sideL * 1.62, -0.6 + rowL * 2.9);
+        group.add(lg); born.push(lg);
+      }
+
+      /* the courtyard assembles, piece by piece */
+      if (reduce) {
+        born.forEach(function (o) { o.scale.setScalar(1); o.userData.grown = 1; });
+      } else {
+        born.forEach(function (o, i) {
+          o.scale.setScalar(0.001);
+          o.userData.grown = 0;
+          o.userData.at = performance.now() + i * 26;
+        });
+      }
+    }
+
+    /* camera */
+    var VIEWS = {
+      overview: { theta: 0.78, phi: 0.95, radius: 15.5, target: [0, 1, -0.4] },
+      mandap: { theta: 0.12, phi: 1.04, radius: 8.2, target: [0, 1.5, -3.4] },
+      seating: { theta: 1.22, phi: 0.86, radius: 9.4, target: [0, 0.7, 1.8] }
+    };
+    var cam = { theta: 0.78, phi: 0.95, radius: 15.5, target: new THREE.Vector3(0, 1, -0.4) };
+    var want = { theta: 0.78, phi: 0.95, radius: 15.5, target: new THREE.Vector3(0, 1, -0.4) };
+
+    function view(name) {
+      var v = VIEWS[name];
+      want.theta = v.theta; want.phi = v.phi; want.radius = v.radius;
+      want.target.set(v.target[0], v.target[1], v.target[2]);
+    }
+
+    /* interaction */
+    var moving = false, dragging = false, px = 0, py = 0, held = null;
+    var ray = new THREE.Raycaster();
+    var ptr = new THREE.Vector2();
+    var floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    var hitPoint = new THREE.Vector3();
+
+    function toPointer(e) {
+      var r = canvas.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    }
+
+    canvas.addEventListener('pointerdown', function (e) {
+      px = e.clientX; py = e.clientY; dragging = true;
+      canvas.setPointerCapture(e.pointerId);
+      if (!moving) return;
+      toPointer(e);
+      ray.setFromCamera(ptr, camera);
+      var hits = ray.intersectObjects(group.children, true);
+      if (hits.length) {
+        var o = hits[0].object;
+        while (o && o.parent !== group) o = o.parent;
+        held = o || null;
+      }
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      if (moving && held) {
+        toPointer(e);
+        ray.setFromCamera(ptr, camera);
+        if (ray.ray.intersectPlane(floor, hitPoint)) {
+          held.position.x = Math.max(-11, Math.min(11, hitPoint.x));
+          held.position.z = Math.max(-11, Math.min(11, hitPoint.z));
+        }
+      } else {
+        want.theta += (e.clientX - px) * 0.008;
+        want.phi = Math.max(0.3, Math.min(1.4, want.phi - (e.clientY - py) * 0.006));
+        cam.theta = want.theta; cam.phi = want.phi;
+      }
+      px = e.clientX; py = e.clientY;
+    });
+    function release() { dragging = false; held = null; }
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+    canvas.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      want.radius = Math.max(6, Math.min(24, want.radius + e.deltaY * 0.012));
+    }, { passive: false });
+
+    var viewBtns = [].slice.call(document.querySelectorAll('[data-view]'));
+    viewBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        viewBtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        view(b.dataset.view);
+      });
+    });
+    var modeBtn = document.getElementById('mode');
+    var hint = document.getElementById('hint');
+    modeBtn.addEventListener('click', function () {
+      moving = !moving;
+      modeBtn.setAttribute('aria-pressed', String(moving));
+      stage.classList.toggle('moving', moving);
+      hint.textContent = moving ? 'Drag any item to move it.' : 'Drag to turn the courtyard.';
+    });
+
+    /* size and loop */
+    function resize() {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+
+    var visible = true;
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(canvas);
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+
+      if (!reduce) {
+        for (var i = 0; i < born.length; i++) {
+          var o = born[i];
+          if (o.userData.grown >= 1) continue;
+          var p = Math.min(1, Math.max(0, (now - o.userData.at) / 420));
+          var eased = 1 - Math.pow(1 - p, 3);
+          o.userData.grown = p;
+          o.scale.setScalar(0.001 + eased * 0.999);
+        }
+        if (!dragging && spinning) want.theta += 0.0013;
+      }
+
+      cam.theta += (want.theta - cam.theta) * 0.08;
+      cam.phi += (want.phi - cam.phi) * 0.08;
+      cam.radius += (want.radius - cam.radius) * 0.08;
+      cam.target.lerp(want.target, 0.08);
+
+      var sp = Math.sin(cam.phi), cp = Math.cos(cam.phi);
+      camera.position.set(
+        cam.target.x + cam.radius * sp * Math.cos(cam.theta),
+        cam.target.y + cam.radius * cp,
+        cam.target.z + cam.radius * sp * Math.sin(cam.theta)
+      );
+      camera.lookAt(cam.target);
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+
+    return { rebuild: rebuild };
+  }
+
+  if (typeof THREE === 'undefined') {
+    stage.classList.add('no-webgl');
+  } else {
+    try {
+      studio = build();
+      studio.rebuild(counts);
+    } catch (err) {
+      stage.classList.add('no-webgl');
+    }
+  }
+
+  var spinBtn = document.getElementById('spin');
+  function syncSpin() {
+    spinBtn.textContent = spinning ? 'Pause rotation' : 'Resume rotation';
+    spinBtn.setAttribute('aria-pressed', String(!spinning));
+  }
+  spinBtn.addEventListener('click', function () {
+    spinning = !spinning;
+    syncSpin();
+  });
+  syncSpin();
+
+  paint();
+})();
+</script>
+<script src="fx/catalogue.js" defer data-bg="#14110e" data-ink="#f5efe3" data-muted="#a09a90" data-accent="#e8b04f" data-accent-ink="#1f1a14" data-rule="#3d3530"></script>
+</body>
+</html>

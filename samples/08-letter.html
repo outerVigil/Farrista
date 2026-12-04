@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farrista | A letter to whoever cannot come home</title>
+<meta name="description" content="A wedding in the family and a flight you cannot take. Farrista sources the decor, builds it in the courtyard, and itemises every rupee before you pay." />
+<meta property="og:title" content="Farrista | A letter to whoever cannot come home" />
+<meta property="og:description" content="We stand in the courtyard so you can watch from wherever you are." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#f7f1e6" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Indian wedding decor, sourced and set up on site","provider":{"@type":"Organization","name":"Farrista"},"areaServed":"Worldwide","offers":[{"@type":"Offer","name":"Haldi and Mehendi","priceCurrency":"INR","price":"4240"},{"@type":"Offer","name":"Sangeet Night","priceCurrency":"INR","price":"5630"},{"@type":"Offer","name":"Royal Mandap","priceCurrency":"INR","price":"9320"},{"@type":"Offer","name":"Courtyard Lights","priceCurrency":"INR","price":"3380"}]}
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: editorial · theme: custom (lamp-lit ivory paper, walnut ink, one sindoor red, a single brass hairline) · shape: Letter · hero: the salutation set as the page's largest line · nav: edge-aligned, wordmark and one action · footer: letter close with the ledger's own total · signature: the itemised bill typeset as a real bill, ruled and tabular, with the three payments drawn from it · fonts: Instrument Serif, Newsreader */
+/* critique: a letter page fails by becoming a wall of sentiment, so the prose is cut to short paragraphs on a 32rem measure and the emotional claim is immediately followed by the ledger that proves it; the letter is in Farrista's own voice, never a customer's, because no customer has given us words to quote. No invented numbers, quotes or logos anywhere on this page. */
+
+:root {
+  --paper: oklch(96.5% 0.014 85);
+  --paper-2: oklch(93.5% 0.018 82);
+  --paper-3: oklch(90% 0.022 80);
+  --ink: oklch(24% 0.022 55);
+  --ink-2: oklch(38% 0.02 55);
+  --muted: oklch(52% 0.018 58);
+  --rule: oklch(80% 0.022 75);
+  --rule-strong: oklch(62% 0.03 70);
+  --accent: oklch(47% 0.17 25);
+  --accent-text: oklch(44% 0.17 25);
+  --brass: oklch(66% 0.09 80);
+  --focus: oklch(47% 0.17 25);
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Newsreader", Georgia, serif;
+  --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 6rem;
+  --measure: 32rem; --container: 70rem;
+  --radius: 0;
+  --dur-short: 200ms; --dur-mid: 520ms; --dur-long: 900ms;
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink-2); font-family: var(--font-body); font-size: 1.1875rem; line-height: 1.72; font-weight: 400; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; color: var(--ink); line-height: 1.04; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.sheet { max-width: var(--measure); }
+.label { font-size: 0.875rem; font-weight: 500; color: var(--muted); font-family: var(--font-body); }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--ink); color: var(--paper); padding: var(--space-sm) var(--space-md); z-index: 60; }
+.skip:focus { top: var(--space-md); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius); font: inherit; font-size: 1rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn--primary { background: var(--accent); color: var(--paper); }
+.btn--primary:hover { background: var(--ink); }
+.btn--secondary { border-color: var(--rule-strong); color: var(--ink); }
+.btn--secondary:hover { border-color: var(--ink); background: var(--paper-2); }
+::selection { background: var(--accent); color: var(--paper); }
+
+/* nav */
+.nav { border-bottom: 1px solid var(--rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4.5rem; }
+.wordmark { font-family: var(--font-display); font-size: 1.75rem; text-decoration: none; color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-right a:not(.btn) { font-size: 0.9375rem; text-decoration: none; color: var(--muted); }
+.nav-right a:not(.btn):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
+@media (max-width: 52rem) { .nav-right a:not(.btn) { display: none; } }
+
+/* hero: the salutation */
+.hero { padding-block: clamp(3rem, 9vh, 6rem) clamp(2rem, 5vh, 3.5rem); }
+.hero h1 { font-size: clamp(2.75rem, 7.2vw, 5.75rem); max-width: 26ch; }
+.hero h1 em { font-style: italic; }
+.hero-lede { margin-top: var(--space-lg); max-width: var(--measure); font-size: 1.25rem; color: var(--ink-2); }
+.hero-actions { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+.hero-actions .note { font-size: 0.9375rem; color: var(--muted); }
+.hairline { margin-top: var(--space-xl); height: 1px; background: var(--brass); transform-origin: left center; animation: draw var(--dur-long) var(--ease-out) 240ms both; }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* the letter body */
+.letter { padding-block: var(--space-xl) var(--space-2xl); }
+.letter .sheet p + p { margin-top: var(--space-md); }
+.letter .sheet p { font-size: 1.1875rem; }
+.pull { margin-block: var(--space-xl); font-family: var(--font-display); font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.15; color: var(--ink); max-width: 30ch; }
+.sign { margin-top: var(--space-xl); }
+.sign .who { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); }
+.sign .what { font-size: 0.9375rem; color: var(--muted); }
+
+/* inset photograph */
+.inset { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.inset figure { margin: 0; }
+.inset video, .inset img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(0.82) contrast(1.04); }
+.inset figcaption { margin-top: var(--space-sm); font-size: 0.875rem; color: var(--muted); }
+.inset h2 { font-size: clamp(1.75rem, 3.8vw, 2.75rem); max-width: 20ch; }
+.inset p { margin-top: var(--space-md); max-width: 30rem; }
+@media (max-width: 48rem) { .inset { grid-template-columns: minmax(0, 1fr); } }
+
+/* promise rows */
+.rows { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.rows h2 { font-size: clamp(1.75rem, 4vw, 3rem); max-width: 22ch; }
+.rows dl { margin-top: var(--space-xl); border-top: 1px solid var(--rule); }
+.rows div.row { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: var(--space-sm) var(--space-xl); padding-block: var(--space-lg); border-bottom: 1px solid var(--rule); }
+.rows dt { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); }
+.rows dd { color: var(--ink-2); max-width: 42ch; }
+@media (max-width: 44rem) { .rows div.row { grid-template-columns: minmax(0, 1fr); } }
+
+/* the bill */
+.bill { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.bill h2 { font-size: clamp(1.75rem, 4vw, 3rem); max-width: 20ch; }
+.bill .say { margin-top: var(--space-md); max-width: var(--measure); }
+.bill-sheet { margin-top: var(--space-xl); background: var(--paper-2); padding: clamp(1.25rem, 3.5vw, 2.5rem); }
+.pick { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+.pick button { min-height: 2.75rem; padding: 0 var(--space-md); border: 1px solid var(--rule-strong); background: none; color: var(--ink-2); font: inherit; font-size: 0.9375rem; border-radius: var(--radius); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.pick button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; caption-side: bottom; padding-top: var(--space-md); font-size: 0.875rem; color: var(--muted); }
+th { text-align: left; font-size: 0.875rem; font-weight: 500; color: var(--muted); padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: 1px solid var(--rule-strong); }
+td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+th.n, td.n { text-align: right; padding-right: 0; }
+td.what { color: var(--ink); }
+tfoot td { border-bottom: 0; padding-top: var(--space-lg); font-size: 1.25rem; color: var(--ink); }
+tfoot .grand { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); line-height: 1; }
+.pays { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), minmax(0, 1fr))); gap: 0; border-top: 1px solid var(--rule-strong); }
+.pays div { padding: var(--space-lg) var(--space-lg) var(--space-md) 0; }
+.pays div + div { border-left: 1px solid var(--rule); padding-left: var(--space-lg); }
+.pays .amt { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.5rem); color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.pays .when { margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 44rem) { .pays div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); } }
+
+/* close */
+.close-band { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); background: var(--paper-2); }
+.close-band h2 { font-size: clamp(2rem, 5vw, 3.5rem); max-width: 24ch; }
+.close-band p { margin-top: var(--space-md); max-width: var(--measure); }
+.close-band .actions { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); }
+
+footer { padding-block: var(--space-xl); border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: space-between; }
+footer a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* reveal */
+.rise { opacity: 0; transform: translateY(1.25rem); transition: opacity var(--dur-mid) var(--ease-out), transform var(--dur-mid) var(--ease-out); }
+.rise.seen { opacity: 1; transform: none; }
+.stagger > * { opacity: 0; transform: translateY(0.75rem); animation: up var(--dur-mid) var(--ease-out) both; }
+.stagger > *:nth-child(1) { animation-delay: 80ms; }
+.stagger > *:nth-child(2) { animation-delay: 200ms; }
+.stagger > *:nth-child(3) { animation-delay: 320ms; }
+@keyframes up { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hairline { animation: none; }
+  .stagger > * { animation: none; opacity: 1; transform: none; }
+  .rise { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 1ms !important; }
+}
+</style>
+<link rel="stylesheet" href="fx/catalogue.css" />
+</head>
+<body>
+<a class="skip" href="#bill">Skip to the itemised bill</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#">Farrista</a>
+    <div class="nav-right">
+      <a href="#what">What we handle</a>
+      <a href="#bill">The bill</a>
+      <a class="btn btn--primary" href="#bill">Price my plan</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="stagger">
+      <h1>There is a wedding at home, and you are not going to make it.</h1>
+      <p class="hero-lede">We will be in the courtyard instead. Farrista sources the decor, builds it on the day, and puts every rupee on one page before you pay any of it.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#bill">Price my plan</a>
+        <a class="btn btn--secondary" href="#what">What we handle</a>
+      </div>
+    </div>
+    <div class="hairline"></div>
+  </section>
+
+  <section class="letter wrap">
+    <div class="sheet">
+      <p>You already know how this goes. The dates land in a family group at midnight your time. Someone sends a photograph of a venue. Someone else forwards three quotes from three decorators, none of them itemised, all of them final.</p>
+      <p>And you are nine thousand kilometres away, trying to work out whether four hundred chairs is reasonable, in a currency you do not pay rent in, for a courtyard you last stood in a decade ago.</p>
+    </div>
+    <p class="pull">We are not a marketplace. We are the person who stands there and checks.</p>
+    <div class="sheet">
+      <p>Farrista buys or hires the mandap, the seating, the tables and the lights at the rate we can actually get, builds the courtyard on the morning of the ceremony, and writes down what each thing cost. If an item is not on your page, you are not paying for it.</p>
+      <p>You can take one of our plans or choose each item yourself. Either way the unit prices are the same, and either way you see the breakdown.</p>
+      <div class="sign">
+        <p class="who">Farrista</p>
+        <p class="what">Sourcing and on-site setup</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="inset wrap rise" id="what">
+    <figure>
+      <video src="../assets/hands-offering-diya.mp4" muted loop playsinline preload="metadata" id="v1" aria-hidden="true"></video>
+      <figcaption>A lamp set down on the morning of a ceremony.</figcaption>
+    </figure>
+    <div>
+      <h2>Someone has to be holding the other end.</h2>
+      <p>A coordinator walks the courtyard before the final payment is due, counts the chairs against your page, checks the mandap is standing where you placed it, and only then do we ask for the balance.</p>
+      <p>That check is the whole reason the last payment comes last.</p>
+    </div>
+  </section>
+
+  <section class="rows wrap">
+    <h2>Three things we take off your hands.</h2>
+    <dl>
+      <div class="row"><dt>Sourcing</dt><dd>We buy or hire the decor at the rate we can get, and the rate we got is the rate on your page. No markup hidden inside a package.</dd></div>
+      <div class="row"><dt>Setting up</dt><dd>Our crew builds the courtyard on the day: mandap, seating, draped tables, lantern pillars. You do not coordinate anybody.</dd></div>
+      <div class="row"><dt>Accounting for it</dt><dd>Every item, its quantity, its unit price and its amount, on one page, before you pay. The three payments are shares of that one total.</dd></div>
+    </dl>
+  </section>
+
+  <section class="bill wrap" id="bill">
+    <h2>Your bill, before you agree to it.</h2>
+    <p class="say">Start from a plan or set the quantities yourself. The bill and the three payments update as you go.</p>
+
+    <div class="bill-sheet">
+      <div class="pick" role="group" aria-label="Start from a plan"></div>
+      <noscript>
+        <table>
+          <caption>The planner on this page needs scripting. These are the same prices and plans.</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col">What it includes</th><th scope="col" class="n">Total</th></tr></thead>
+          <tbody>
+            <tr><td class="what">Haldi and Mehendi</td><td>20 chairs, 3 tables, 1 mandap, 2 lantern pillars</td><td class="n">&#8377;4,240</td></tr>
+            <tr><td class="what">Sangeet Night</td><td>40 chairs, 6 tables, 1 mandap, 3 lantern pillars</td><td class="n">&#8377;5,630</td></tr>
+            <tr><td class="what">Royal Mandap</td><td>64 chairs, 8 tables, 2 mandaps, 4 lantern pillars</td><td class="n">&#8377;9,320</td></tr>
+            <tr><td class="what">Courtyard Lights</td><td>16 chairs, 2 tables, 6 lantern pillars</td><td class="n">&#8377;3,380</td></tr>
+          </tbody>
+        </table>
+        <p>Unit prices: banquet chair &#8377;20, draped table &#8377;180, floral mandap &#8377;2,400, diya lantern pillar &#8377;450. Paid in three parts: ten per cent to hold the date, forty per cent on confirmation, fifty per cent after the on-site check.</p>
+      </noscript>
+
+      <table>
+        <caption>Quantities and unit prices in Indian rupees. Change any quantity and the plan becomes your own.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col" class="n">Unit</th>
+            <th scope="col">Quantity</th>
+            <th scope="col" class="n">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="bill-body"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Total</td>
+            <td class="n"><span class="grand" id="grand" aria-live="polite">&#8377;0</span></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="pays">
+        <div>
+          <p class="amt" id="p-token">&#8377;0</p>
+          <p class="when">Ten per cent to hold the date. Refundable.</p>
+        </div>
+        <div>
+          <p class="amt" id="p-advance">&#8377;0</p>
+          <p class="when">Forty per cent once the plan is confirmed.</p>
+        </div>
+        <div>
+          <p class="amt" id="p-final">&#8377;0</p>
+          <p class="when">Fifty per cent after the courtyard is checked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close-band">
+    <div class="wrap">
+      <h2>Send the plan, not the worry.</h2>
+      <p>This is a sample page, so nothing is charged and no date is held. The prices and the payment split are the real ones.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#bill">Price my plan</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Farrista. Sourcing and on-site setup. Prices in Indian rupees.</span>
+    <span>Footage from <a href="https://mixkit.co/free-stock-video/">Mixkit</a>, under the Mixkit free licence.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var RUPEE = '₹';
+
+  var UNIT = { chair: 20, table: 180, mandap: 2400, lights: 450 };
+  var NAME = { chair: 'Banquet chairs', table: 'Draped tables', mandap: 'Floral mandap', lights: 'Diya lantern pillars' };
+  var LIMIT = { chair: [0, 120], table: [0, 16], mandap: [0, 4], lights: [0, 14] };
+  var KEYS = ['chair', 'table', 'mandap', 'lights'];
+  var PLANS = [
+    { id: 'haldi', name: 'Haldi and Mehendi', counts: { chair: 20, table: 3, mandap: 1, lights: 2 } },
+    { id: 'sangeet', name: 'Sangeet Night', counts: { chair: 40, table: 6, mandap: 1, lights: 3 } },
+    { id: 'royal', name: 'Royal Mandap', counts: { chair: 64, table: 8, mandap: 2, lights: 4 } },
+    { id: 'lights', name: 'Courtyard Lights', counts: { chair: 16, table: 2, mandap: 0, lights: 6 } }
+  ];
+  var counts = { chair: 40, table: 6, mandap: 1, lights: 3 };
+  var active = 'sangeet';
+
+  function inr(n) { return RUPEE + Math.round(n).toLocaleString('en-IN'); }
+  function sum(c) { return KEYS.reduce(function (t, k) { return t + c[k] * UNIT[k]; }, 0); }
+
+  var pick = document.querySelector('.pick');
+  pick.innerHTML = PLANS.map(function (p) {
+    return '<button type="button" data-plan="' + p.id + '" aria-pressed="' + (p.id === active) + '">' + p.name + '</button>';
+  }).join('') + '<button type="button" data-plan="custom" aria-pressed="false">My own quantities</button>';
+
+  pick.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-plan]');
+    if (!b) return;
+    active = b.dataset.plan;
+    if (active !== 'custom') {
+      var p = PLANS.filter(function (x) { return x.id === active; })[0];
+      KEYS.forEach(function (k) { counts[k] = p.counts[k]; });
+    }
+    marks(); rows(); totals();
+  });
+
+  function marks() {
+    [].forEach.call(pick.children, function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.plan === active));
+    });
+  }
+
+  var body = document.getElementById('bill-body');
+  function rows() {
+    body.innerHTML = KEYS.map(function (k) {
+      return '<tr><td class="what">' + NAME[k] + '</td><td class="n">' + inr(UNIT[k]) + '</td>' +
+        '<td><span class="stepper"><button type="button" class="btn btn--secondary" data-k="' + k + '" data-d="-1" aria-label="One fewer ' + NAME[k].toLowerCase() + '" style="min-height:2.5rem;padding:0 .75rem">−</button> ' +
+        '<output id="q-' + k + '">' + counts[k] + '</output> ' +
+        '<button type="button" class="btn btn--secondary" data-k="' + k + '" data-d="1" aria-label="One more ' + NAME[k].toLowerCase() + '" style="min-height:2.5rem;padding:0 .75rem">+</button></span></td>' +
+        '<td class="n" id="a-' + k + '">' + inr(counts[k] * UNIT[k]) + '</td></tr>';
+    }).join('');
+  }
+  body.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (!b) return;
+    var k = b.dataset.k, lim = LIMIT[k];
+    counts[k] = Math.max(lim[0], Math.min(lim[1], counts[k] + parseInt(b.dataset.d, 10)));
+    document.getElementById('q-' + k).textContent = counts[k];
+    document.getElementById('a-' + k).textContent = inr(counts[k] * UNIT[k]);
+    active = 'custom'; marks(); totals();
+  });
+
+  function totals() {
+    var t = sum(counts);
+    var token = Math.round(t * 0.1), adv = Math.round(t * 0.4);
+    document.getElementById('grand').textContent = inr(t);
+    document.getElementById('p-token').textContent = inr(token);
+    document.getElementById('p-advance').textContent = inr(adv);
+    document.getElementById('p-final').textContent = inr(t - token - adv);
+  }
+
+  if (!reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+    }, { threshold: 0.18 });
+    [].forEach.call(document.querySelectorAll('.rise'), function (el) { io.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll('.rise'), function (el) { el.classList.add('seen'); });
+  }
+
+  var v = document.getElementById('v1');
+  if (v && !reduce && fine) {
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { v.play().catch(function () {}); } else { v.pause(); }
+    }, { threshold: 0.3 }).observe(v);
+  }
+
+  rows(); totals();
+})();
+</script>
+<script src="fx/catalogue.js" defer data-bg="#f8f3e9" data-ink="#2a2520" data-muted="#6e6657" data-accent="#9a2b1f" data-accent-ink="#f8f3e9" data-rule="#cfc5b4"></script>
+</body>
+</html>

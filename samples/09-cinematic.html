@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farrista | The courtyard, built while you watch</title>
+<meta name="description" content="Farrista sources and builds Indian wedding decor on site for families living abroad, and itemises every rupee before you pay. Watch the courtyard come together." />
+<meta property="og:title" content="Farrista | The courtyard, built while you watch" />
+<meta property="og:description" content="Sourced, built on site, and itemised to the rupee." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0f0e12" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Indian wedding decor, sourced and set up on site","provider":{"@type":"Organization","name":"Farrista"},"areaServed":"Worldwide","offers":[{"@type":"Offer","name":"Haldi and Mehendi","priceCurrency":"INR","price":"4240"},{"@type":"Offer","name":"Sangeet Night","priceCurrency":"INR","price":"5630"},{"@type":"Offer","name":"Royal Mandap","priceCurrency":"INR","price":"9320"},{"@type":"Offer","name":"Courtyard Lights","priceCurrency":"INR","price":"3380"}]}
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom (lamp-black ground, candle amber, a single sindoor signal, warm off-white type) · shape: Cinematic Scroll · hero: full-bleed footage with the head on the lower third · nav: edge-aligned, dissolving on scroll · footer: mast · signature: three full-bleed chapters of real setup footage, each carrying one line, interleaved with the ledger so the feeling and the arithmetic sit on the same page · fonts: Cormorant Garamond, Jost */
+/* critique: a cinematic scroll slides into perfume-advert emptiness, so no chapter is allowed a second line, the photo panels never sit next to each other, and the ledger lands halfway down rather than at the end; motion is transform and opacity only and every chapter is legible with scripting off. No invented numbers, quotes or logos. */
+
+:root {
+  --ground: oklch(13% 0.008 300);
+  --ground-2: oklch(17% 0.01 300);
+  --ground-3: oklch(22% 0.012 295);
+  --type: oklch(96% 0.01 85);
+  --type-2: oklch(82% 0.012 85);
+  --muted: oklch(63% 0.015 85);
+  --rule: oklch(32% 0.012 300);
+  --amber: oklch(78% 0.13 75);
+  --amber-deep: oklch(68% 0.14 70);
+  --signal: oklch(58% 0.2 25);
+  --focus: oklch(78% 0.13 75);
+  --scrim-top: oklch(13% 0.008 300 / 0.25);
+  --scrim-mid: oklch(13% 0.008 300 / 0.55);
+  --scrim-bottom: oklch(13% 0.008 300 / 0.94);
+  --on-amber: oklch(16% 0.02 70);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 6.5rem;
+  --measure: 34rem; --container: 80rem;
+  --radius: 0;
+  --dur-short: 220ms; --dur-mid: 620ms; --dur-long: 1100ms;
+  --ease-out: cubic-bezier(.16,.84,.26,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--ground); color: var(--type-2); font-family: var(--font-body); font-size: 1.0625rem; font-weight: 300; line-height: 1.68; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; color: var(--type); line-height: 1.04; letter-spacing: -0.012em; overflow-wrap: break-word; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; transition: none; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3.5rem); }
+.label { font-family: var(--font-body); font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--type); color: var(--ground); padding: var(--space-sm) var(--space-md); z-index: 80; }
+.skip:focus { top: var(--space-md); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius); font-family: var(--font-body); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.01em; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn--primary { background: var(--amber); color: var(--on-amber); }
+.btn--primary:hover { background: var(--amber-deep); }
+.btn--ghost { border-color: var(--rule); color: var(--type); }
+.btn--ghost:hover { border-color: var(--type); }
+::selection { background: var(--amber); color: var(--on-amber); }
+
+/* progress hairline */
+.progress { position: fixed; inset-inline: 0; top: 0; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left center; z-index: 70; }
+
+/* nav */
+.nav { position: fixed; inset-inline: 0; top: 0; z-index: 60; transition: background-color var(--dur-mid) var(--ease-out), border-color var(--dur-mid) var(--ease-out); border-bottom: 1px solid transparent; }
+.nav.settled { background: var(--ground); border-bottom-color: var(--rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4.5rem; }
+.wordmark { font-family: var(--font-display); font-size: 1.75rem; color: var(--type); text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-right a:not(.btn) { font-size: 0.9375rem; text-decoration: none; color: var(--type-2); }
+.nav-right a:not(.btn):hover { color: var(--type); }
+@media (max-width: 54rem) { .nav-right a:not(.btn) { display: none; } }
+
+/* hero */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; align-items: end; overflow: clip; isolation: isolate; }
+.hero-media { position: absolute; inset: 0; z-index: -2; }
+.hero-media video, .hero-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); will-change: transform; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--scrim-top) 0%, var(--scrim-mid) 48%, var(--scrim-bottom) 100%); }
+.hero-copy { padding-block: 0 clamp(3rem, 9vh, 6rem); grid-row: 2; }
+.hero h1 { font-size: clamp(2.75rem, 7.4vw, 6.5rem); max-width: 24ch; }
+.hero-lede { margin-top: var(--space-md); max-width: var(--measure); font-size: 1.1875rem; color: var(--type-2); }
+.hero-actions { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+
+/* reveal by line */
+.lines > span { display: block; clip-path: inset(0 0 100% 0); transform: translateY(0.5em); animation: lift var(--dur-long) var(--ease-out) both; }
+.lines > span:nth-child(2) { animation-delay: 140ms; }
+.lines > span:nth-child(3) { animation-delay: 280ms; }
+@keyframes lift { to { clip-path: inset(0 0 0 0); transform: none; } }
+
+/* type-led sections */
+.quiet { padding-block: var(--space-2xl); }
+.quiet h2 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 22ch; }
+.quiet .say { margin-top: var(--space-lg); max-width: var(--measure); font-size: 1.125rem; }
+.quiet .say p + p { margin-top: var(--space-md); }
+
+.handles { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.handles h2 { font-size: clamp(1.75rem, 4vw, 3rem); max-width: 20ch; }
+.handles ol { list-style: none; margin-top: var(--space-xl); border-top: 1px solid var(--rule); counter-reset: h; }
+.handles li { counter-increment: h; display: grid; grid-template-columns: 3.5rem minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-sm) var(--space-lg); padding-block: var(--space-lg); border-bottom: 1px solid var(--rule); align-items: baseline; }
+.handles li::before { content: counter(h, decimal-leading-zero); font-family: var(--font-body); font-size: 0.875rem; color: var(--muted); }
+.handles h3 { font-size: 1.5rem; }
+.handles p { color: var(--type-2); max-width: 42ch; }
+@media (max-width: 48rem) { .handles li { grid-template-columns: 3rem minmax(0, 1fr); } .handles p { grid-column: 2; } }
+
+/* chapters */
+.chapter { position: relative; min-height: 86vh; display: grid; align-items: end; overflow: clip; isolation: isolate; border-top: 1px solid var(--rule); }
+.chapter-media { position: absolute; inset: 0; z-index: -2; }
+.chapter-media video, .chapter-media img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.chapter::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--scrim-top) 0%, var(--scrim-mid) 55%, var(--scrim-bottom) 100%); }
+.chapter .wrap { padding-block: clamp(2.5rem, 7vh, 5rem); }
+.chapter p.line { font-family: var(--font-display); font-weight: 300; color: var(--type); font-size: clamp(1.875rem, 5vw, 4rem); line-height: 1.08; max-width: 26ch; opacity: 0; transform: translateY(1.5rem); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.chapter.seen p.line { opacity: 1; transform: none; }
+.chapter .when { margin-top: var(--space-md); font-size: 0.875rem; color: var(--muted); }
+
+/* plan */
+.plan { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); background: var(--ground-2); }
+.plan h2 { font-size: clamp(2rem, 5vw, 3.5rem); max-width: 22ch; }
+.plan .say { margin-top: var(--space-md); max-width: var(--measure); }
+.tabs { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.tabs button { min-height: 2.875rem; padding: 0 var(--space-md); border: 1px solid var(--rule); background: none; color: var(--type-2); font-family: var(--font-body); font-size: 0.9375rem; border-radius: var(--radius); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.tabs button[aria-selected="true"] { background: var(--type); color: var(--ground); border-color: var(--type); }
+.panel { margin-top: var(--space-xl); }
+.panel[hidden] { display: none; }
+
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), minmax(0, 1fr))); gap: 0; border-top: 1px solid var(--rule); }
+.plans article { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; border-bottom: 1px solid var(--rule); }
+.plans article + article { border-left: 1px solid var(--rule); padding-left: var(--space-lg); }
+.plans h3 { font-size: 1.5rem; }
+.plans .sum { font-family: var(--font-display); font-size: 2.5rem; color: var(--type); margin-top: var(--space-xs); line-height: 1; font-variant-numeric: tabular-nums; }
+.plans ul { list-style: none; margin-top: var(--space-md); font-size: 0.9375rem; color: var(--muted); }
+.plans li { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: 0.3rem; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.plans li:last-child { border-bottom: 0; }
+.plans .btn { margin-top: var(--space-md); }
+@media (max-width: 52rem) { .plans article + article { border-left: 0; padding-left: 0; } }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; caption-side: bottom; padding-top: var(--space-md); font-size: 0.875rem; color: var(--muted); }
+th { text-align: left; font-size: 0.875rem; font-weight: 400; color: var(--muted); padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: 1px solid var(--rule); }
+td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th.n, td.n { text-align: right; padding-right: 0; }
+td.what { color: var(--type); }
+.stepper { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.stepper button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--rule); background: none; color: var(--type); font: inherit; font-size: 1.125rem; cursor: pointer; border-radius: var(--radius); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.stepper button:hover { background: var(--ground-3); border-color: var(--type-2); }
+.stepper output { min-width: 2.5rem; text-align: center; color: var(--type); }
+
+/* ledger */
+.ledger { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.ledger h2 { font-size: clamp(2rem, 5vw, 3.5rem); max-width: 18ch; }
+.ledger .say { margin-top: var(--space-md); max-width: var(--measure); }
+.total-line { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-md); border-top: 2px solid var(--amber); padding-top: var(--space-md); }
+.total-line .big { font-family: var(--font-display); font-size: clamp(3rem, 10vw, 7rem); color: var(--type); line-height: 0.95; font-variant-numeric: tabular-nums; }
+.splits { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), minmax(0, 1fr))); gap: 0; border-top: 1px solid var(--rule); }
+.splits div { padding: var(--space-lg) var(--space-lg) var(--space-md) 0; }
+.splits div + div { border-left: 1px solid var(--rule); padding-left: var(--space-lg); }
+.splits .amt { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3rem); color: var(--type); line-height: 1; font-variant-numeric: tabular-nums; }
+.splits .when { margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 46rem) { .splits div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); } }
+
+/* close */
+.close { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); background: var(--ground-2); }
+.close h2 { font-size: clamp(2.25rem, 6vw, 4.5rem); max-width: 22ch; }
+.close p { margin-top: var(--space-md); max-width: var(--measure); }
+.close .actions { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); }
+
+footer { padding-block: var(--space-xl); border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: space-between; }
+footer a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.rise { opacity: 0; transform: translateY(1.25rem); transition: opacity var(--dur-mid) var(--ease-out), transform var(--dur-mid) var(--ease-out); }
+.rise.seen { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lines > span { animation: none; clip-path: none; transform: none; }
+  .chapter p.line, .rise { opacity: 1; transform: none; transition: none; }
+  .hero-media video, .hero-media img, .chapter-media video, .chapter-media img { transform: none; will-change: auto; }
+  .progress { display: none; }
+  * { transition-duration: 1ms !important; }
+}
+</style>
+<link rel="stylesheet" href="fx/catalogue.css" />
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the plan</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#">Farrista</a>
+    <div class="nav-right">
+      <a href="#handles">What we handle</a>
+      <a href="#plan">The plan</a>
+      <a href="#ledger">The ledger</a>
+      <a class="btn btn--primary" href="#plan">Build my plan</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-media">
+      <video src="../assets/decor-ceiling-drapes.mp4" poster="../assets/farrista-mandap-courtyard.jpg" muted loop playsinline preload="metadata" id="hero-video" aria-hidden="true"></video>
+    </div>
+    <div class="wrap hero-copy">
+      <h1 class="lines"><span>We build the courtyard.</span><span>You watch it happen.</span></h1>
+      <p class="hero-lede">Indian wedding decor sourced, set up on site, and itemised to the rupee, for the family that cannot be in the room.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#plan">Build my plan</a>
+        <a class="btn btn--ghost" href="#ledger">See the ledger</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quiet wrap rise">
+    <h2>Distance is the only part we cannot fix.</h2>
+    <div class="say">
+      <p>Everything else is logistics: a decorator who will not itemise, a courtyard nobody has measured, a payment due before anyone has seen the mandap standing.</p>
+      <p>Farrista takes all of it, and writes down what each piece cost.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch1">
+    <div class="chapter-media">
+      <video src="../assets/wedding-table-decor-720.mp4" muted loop playsinline preload="none" aria-hidden="true" data-clip></video>
+    </div>
+    <div class="wrap">
+      <p class="line">The tables are dressed before the first guest has left the house.</p>
+      <p class="when">Draped tables, eighteen hundred rupees for ten.</p>
+    </div>
+  </section>
+
+  <section class="handles wrap" id="handles">
+    <h2>Three things we take off your hands.</h2>
+    <ol>
+      <li><h3>Sourcing</h3><p>We buy or hire the mandap, the seating, the tables and the lights at the rate we can get, and that rate is the one on your page.</p></li>
+      <li><h3>Setting up</h3><p>Our crew builds the courtyard on the morning of the ceremony. You coordinate nobody and chase no one.</p></li>
+      <li><h3>Accounting for it</h3><p>Every item, quantity, unit price and amount on one page, before you pay. The three payments are shares of that total.</p></li>
+    </ol>
+  </section>
+
+  <section class="chapter" id="ch2">
+    <div class="chapter-media">
+      <video src="../assets/diya-floral-offering.mp4" muted loop playsinline preload="none" aria-hidden="true" data-clip></video>
+    </div>
+    <div class="wrap">
+      <p class="line">The lamps are lit while the courtyard is still empty.</p>
+      <p class="when">Diya lantern pillars, four hundred and fifty rupees each.</p>
+    </div>
+  </section>
+
+  <section class="plan" id="plan">
+    <div class="wrap">
+      <h2>Take a plan, or choose every item yourself.</h2>
+      <p class="say">The unit prices do not change between the two. A plan is only a starting set of quantities.</p>
+
+      <div class="tabs" role="tablist" aria-label="How to plan">
+        <button type="button" role="tab" id="t-plans" aria-controls="p-plans" aria-selected="true">Our plans</button>
+        <button type="button" role="tab" id="t-items" aria-controls="p-items" aria-selected="false">Item by item</button>
+      </div>
+
+      <div class="panel" id="p-plans" role="tabpanel" aria-labelledby="t-plans">
+        <div class="plans" id="plans"></div>
+        <noscript>
+          <table>
+            <caption>The planner on this page needs scripting. These are the same prices and plans.</caption>
+            <thead><tr><th scope="col">Plan</th><th scope="col">What it includes</th><th scope="col" class="n">Total</th></tr></thead>
+            <tbody>
+              <tr><td class="what">Haldi and Mehendi</td><td>20 chairs, 3 tables, 1 mandap, 2 lantern pillars</td><td class="n">&#8377;4,240</td></tr>
+              <tr><td class="what">Sangeet Night</td><td>40 chairs, 6 tables, 1 mandap, 3 lantern pillars</td><td class="n">&#8377;5,630</td></tr>
+              <tr><td class="what">Royal Mandap</td><td>64 chairs, 8 tables, 2 mandaps, 4 lantern pillars</td><td class="n">&#8377;9,320</td></tr>
+              <tr><td class="what">Courtyard Lights</td><td>16 chairs, 2 tables, 6 lantern pillars</td><td class="n">&#8377;3,380</td></tr>
+            </tbody>
+          </table>
+          <p>Unit prices: banquet chair &#8377;20, draped table &#8377;180, floral mandap &#8377;2,400, diya lantern pillar &#8377;450. Paid in three parts: ten per cent to hold the date, forty per cent on confirmation, fifty per cent after the on-site check.</p>
+        </noscript>
+      </div>
+
+      <div class="panel" id="p-items" role="tabpanel" aria-labelledby="t-items">
+        <table>
+          <caption>Change any quantity and the ledger below follows.</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col" class="n">Unit price</th><th scope="col">Quantity</th><th scope="col" class="n">Amount</th></tr></thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ledger wrap" id="ledger">
+    <h2>What it comes to.</h2>
+    <p class="say">This is the figure the three payments are taken from. Nothing is added to it later.</p>
+    <div class="total-line">
+      <span class="label">Total for the plan above</span>
+      <span class="big" id="grand" aria-live="polite">&#8377;0</span>
+    </div>
+    <div class="splits">
+      <div><p class="amt" id="s-token">&#8377;0</p><p class="when">Ten per cent to hold the date. Refundable.</p></div>
+      <div><p class="amt" id="s-advance">&#8377;0</p><p class="when">Forty per cent once the plan is confirmed.</p></div>
+      <div><p class="amt" id="s-final">&#8377;0</p><p class="when">Fifty per cent after our coordinator checks the courtyard.</p></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch3">
+    <div class="chapter-media">
+      <video src="../assets/white-bouquet.mp4" muted loop playsinline preload="none" aria-hidden="true" data-clip></video>
+    </div>
+    <div class="wrap">
+      <p class="line">Counted, not estimated.</p>
+      <p class="when">Our coordinator checks the courtyard against your page before the last payment is due.</p>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2>Be there, in the only way you can.</h2>
+      <p>This is a sample page. Nothing is charged, no date is held, and the prices and the payment split are the real ones.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#plan">Build my plan</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Farrista. Sourcing and on-site setup. Prices in Indian rupees.</span>
+    <span>Footage from <a href="https://mixkit.co/free-stock-video/">Mixkit</a>, under the Mixkit free licence.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var RUPEE = '₹';
+
+  var UNIT = { chair: 20, table: 180, mandap: 2400, lights: 450 };
+  var NAME = { chair: 'Banquet chairs', table: 'Draped tables', mandap: 'Floral mandap', lights: 'Diya lantern pillars' };
+  var LIMIT = { chair: [0, 120], table: [0, 16], mandap: [0, 4], lights: [0, 14] };
+  var KEYS = ['chair', 'table', 'mandap', 'lights'];
+  var PLANS = [
+    { id: 'haldi', name: 'Haldi and Mehendi', counts: { chair: 20, table: 3, mandap: 1, lights: 2 } },
+    { id: 'sangeet', name: 'Sangeet Night', counts: { chair: 40, table: 6, mandap: 1, lights: 3 } },
+    { id: 'royal', name: 'Royal Mandap', counts: { chair: 64, table: 8, mandap: 2, lights: 4 } },
+    { id: 'lights', name: 'Courtyard Lights', counts: { chair: 16, table: 2, mandap: 0, lights: 6 } }
+  ];
+  var counts = { chair: 40, table: 6, mandap: 1, lights: 3 };
+
+  function inr(n) { return RUPEE + Math.round(n).toLocaleString('en-IN'); }
+  function sum(c) { return KEYS.reduce(function (t, k) { return t + c[k] * UNIT[k]; }, 0); }
+
+  /* plans */
+  var plansEl = document.getElementById('plans');
+  plansEl.innerHTML = PLANS.map(function (p) {
+    var lis = KEYS.filter(function (k) { return p.counts[k] > 0; }).map(function (k) {
+      return '<li><span>' + NAME[k] + '</span><span>' + p.counts[k] + '</span></li>';
+    }).join('');
+    return '<article><h3>' + p.name + '</h3><p class="sum">' + inr(sum(p.counts)) + '</p><ul>' + lis +
+      '</ul><button type="button" class="btn btn--ghost" data-plan="' + p.id + '">Use these quantities</button></article>';
+  }).join('');
+  plansEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-plan]');
+    if (!b) return;
+    var p = PLANS.filter(function (x) { return x.id === b.dataset.plan; })[0];
+    KEYS.forEach(function (k) { counts[k] = p.counts[k]; });
+    rows(); totals();
+    select(1);
+    document.getElementById('ledger').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  /* items */
+  var body = document.getElementById('items-body');
+  function rows() {
+    body.innerHTML = KEYS.map(function (k) {
+      return '<tr><td class="what">' + NAME[k] + '</td><td class="n">' + inr(UNIT[k]) + '</td>' +
+        '<td><span class="stepper"><button type="button" data-k="' + k + '" data-d="-1" aria-label="One fewer ' + NAME[k].toLowerCase() + '">−</button>' +
+        '<output id="q-' + k + '">' + counts[k] + '</output>' +
+        '<button type="button" data-k="' + k + '" data-d="1" aria-label="One more ' + NAME[k].toLowerCase() + '">+</button></span></td>' +
+        '<td class="n" id="a-' + k + '">' + inr(counts[k] * UNIT[k]) + '</td></tr>';
+    }).join('');
+  }
+  body.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (!b) return;
+    var k = b.dataset.k, lim = LIMIT[k];
+    counts[k] = Math.max(lim[0], Math.min(lim[1], counts[k] + parseInt(b.dataset.d, 10)));
+    document.getElementById('q-' + k).textContent = counts[k];
+    document.getElementById('a-' + k).textContent = inr(counts[k] * UNIT[k]);
+    totals();
+  });
+
+  function totals() {
+    var t = sum(counts);
+    var token = Math.round(t * 0.1), adv = Math.round(t * 0.4);
+    document.getElementById('grand').textContent = inr(t);
+    document.getElementById('s-token').textContent = inr(token);
+    document.getElementById('s-advance').textContent = inr(adv);
+    document.getElementById('s-final').textContent = inr(t - token - adv);
+  }
+
+  /* tabs */
+  var tabs = [document.getElementById('t-plans'), document.getElementById('t-items')];
+  var panels = [document.getElementById('p-plans'), document.getElementById('p-items')];
+  function select(i) {
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(i === j)); });
+    panels.forEach(function (p, j) { p.hidden = i !== j; });
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { select(i); }); });
+  select(0);
+
+  /* nav settles */
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('progress');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      nav.classList.toggle('settled', y > window.innerHeight * 0.7);
+      if (!reduce) {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
+        var hv = document.getElementById('hero-video');
+        if (hv && y < window.innerHeight) {
+          hv.style.transform = 'scale(' + (1.06 + (y / window.innerHeight) * 0.07).toFixed(4) + ')';
+        }
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* reveals */
+  if (!reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    [].forEach.call(document.querySelectorAll('.chapter, .rise'), function (el) { io.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll('.chapter, .rise'), function (el) { el.classList.add('seen'); });
+  }
+
+  /* footage plays only in view, and only where a pointer is fine */
+  if (!reduce && fine) {
+    var vids = [].slice.call(document.querySelectorAll('video'));
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (v.preload === 'none') { v.preload = 'metadata'; v.load(); }
+          v.play().catch(function () {});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.2 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
+
+  rows(); totals();
+})();
+</script>
+<script src="fx/catalogue.js" defer data-bg="#161418" data-ink="#f5efe6" data-muted="#9c978e" data-accent="#e9bd6d" data-accent-ink="#1d1812" data-rule="#3e3a40"></script>
+</body>
+</html>

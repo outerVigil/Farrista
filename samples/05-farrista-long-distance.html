@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farrista | Wedding decor handled on site for families abroad</title>
+  <meta name="description" content="Farrista is the person on the ground for your family's wedding. We source decor at fair rates, set it up on site, and show every rupee before you pay. Preview it in 3D." />
+  <meta property="og:title" content="Farrista | Wedding decor handled on site for families abroad" />
+  <meta property="og:description" content="We source it, set it up, and show you every rupee. Preview the courtyard in 3D." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="../assets/farrista-mandap-courtyard.jpg" />
+  <meta name="theme-color" content="#1b1d3d" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Farrista",
+        "description": "Wedding decor sourced, set up on site and itemised for families abroad."
+      },
+      {
+        "@type": "Service",
+        "name": "Indian wedding decor, sourced and set up on site",
+        "provider": { "@type": "Organization", "name": "Farrista" },
+        "areaServed": "Worldwide",
+        "serviceType": "Wedding decor and on-site setup",
+        "offers": [
+          { "@type": "Offer", "name": "Haldi & Mehendi package", "priceCurrency": "INR", "price": "4240" },
+          { "@type": "Offer", "name": "Sangeet Night package", "priceCurrency": "INR", "price": "5630" },
+          { "@type": "Offer", "name": "Royal Mandap package", "priceCurrency": "INR", "price": "9320" },
+          { "@type": "Offer", "name": "Courtyard Lights package", "priceCurrency": "INR", "price": "3380" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Can I bring my own vendor for some items?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Mark any item as sourced by you and it leaves the Farrista total." } },
+          { "@type": "Question", "name": "Can I see the decor before I pay?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The 3D preview uses the same quantities as your breakdown." } },
+          { "@type": "Question", "name": "Is there a hidden fee?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every rupee in your plan appears in the breakdown." } },
+          { "@type": "Question", "name": "When do I pay the final amount?", "acceptedAnswer": { "@type": "Answer", "text": "After the on-site coordinator checks the mandap and seating." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --night: #15162e;
+      --dusk: #1f2146;
+      --bone: #f4ede0;
+      --soft: #d6cfe2;
+      --paper: #f8f3ea;
+      --ink: #22212b;
+      --muted-ink: #4f4c5a;
+      --marigold: #e8ad3c;
+      --marigold-deep: #b97c17;
+      --sindoor: #9b2a2c;
+      --rule-dark: rgba(244, 237, 224, 0.2);
+      --rule-light: #d3c9b5;
+      --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
+      --text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--text); }
+    img, video, canvas { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+    .skip { position: absolute; left: 12px; top: -60px; background: var(--bone); color: var(--night); padding: 10px 14px; border-radius: 6px; z-index: 100; }
+    .skip:focus { top: 12px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+    .display { font-family: var(--display); font-weight: 500; letter-spacing: -0.012em; line-height: 1.06; }
+
+    /* ---------- Header ---------- */
+    .top { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .4s var(--ease), border-color .4s var(--ease); border-bottom: 1px solid transparent; color: var(--bone); }
+    .top.solid { background: rgba(21, 22, 46, 0.92); backdrop-filter: blur(8px); border-color: var(--rule-dark); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
+    .mark { font-family: var(--display); font-size: 24px; text-decoration: none; }
+    .top nav { display: flex; gap: clamp(12px, 2.4vw, 28px); align-items: center; }
+    .top nav a:not(.pill) { text-decoration: none; font-size: 15px; opacity: .85; min-height: 44px; display: inline-flex; align-items: center; }
+    .top nav a:not(.pill):hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+    .pill { background: var(--marigold); color: var(--night) !important; border-radius: 999px; padding: 10px 18px; font-weight: 650; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    @media (max-width: 720px) { .top nav a:not(.pill) { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: var(--bone); background: var(--night); overflow: hidden; isolation: isolate; }
+    .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(21,22,46,.55) 0%, rgba(21,22,46,.35) 35%, rgba(21,22,46,.92) 100%); }
+    .petals { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mix-blend-mode: screen; }
+    .hero-copy { padding: clamp(120px, 18vh, 180px) 0 clamp(56px, 9vh, 96px); max-width: 980px; }
+    .eyebrow-less h1 { font-size: clamp(44px, 7.6vw, 96px); }
+    .reveal { opacity: 0; transform: translateY(22px); animation: rise 1s var(--ease) forwards; }
+    .reveal.d1 { animation-delay: .15s; }
+    .reveal.d2 { animation-delay: .32s; }
+    .reveal.d3 { animation-delay: .5s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .hero-lede { margin-top: 24px; font-size: clamp(18px, 2.1vw, 21px); color: var(--soft); max-width: 36rem; }
+    .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 4px; font: inherit; font-weight: 650; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+    .btn-gold { background: var(--marigold); color: var(--night); }
+    .btn-gold:hover { background: #f0bb52; }
+    .btn-line { border-color: var(--rule-dark); color: var(--bone); background: transparent; }
+    .btn-line:hover { border-color: var(--bone); }
+
+    /* ---------- Promise ---------- */
+    .promise { padding: clamp(72px, 11vw, 128px) 0; }
+    .promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+    .promise-grid > div { padding: 28px 28px 8px 0; }
+    .promise-grid > div + div { padding-left: 28px; border-left: 1px solid var(--rule-light); }
+    .promise h2 { font-size: clamp(30px, 4vw, 44px); max-width: 22ch; margin-bottom: 40px; }
+    .promise h3 { font-family: var(--display); font-weight: 500; font-size: 24px; margin-bottom: 10px; }
+    .promise p { color: var(--muted-ink); }
+    .aside-note { margin-top: 36px; color: var(--muted-ink); font-size: 15px; }
+    @media (max-width: 800px) { .promise-grid { grid-template-columns: 1fr; } .promise-grid > div, .promise-grid > div + div { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--rule-light); } }
+
+    /* ---------- Plan builder + 3D ---------- */
+    .plan { background: var(--night); color: var(--bone); padding: clamp(72px, 10vw, 120px) 0; }
+    .plan h2 { font-size: clamp(32px, 4.4vw, 52px); max-width: 20ch; }
+    .plan-lede { margin-top: 14px; color: var(--soft); max-width: 42rem; }
+    .plan-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+    fieldset { border: 0; }
+    legend { font-family: var(--display); font-size: 22px; margin-bottom: 14px; }
+    .pkg-list { border-top: 1px solid var(--rule-dark); margin-bottom: 36px; }
+    .pkg-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px; padding: 16px 12px; margin: 0 -12px; min-height: 60px; border-bottom: 1px solid var(--rule-dark); cursor: pointer; border-radius: 4px; }
+    .pkg-row:hover { background: rgba(244, 237, 224, .04); }
+    .pkg-row input { width: 22px; height: 22px; accent-color: var(--marigold); }
+    .pkg-row .n { font-family: var(--display); font-size: 20px; }
+    .pkg-row .d { grid-column: 2 / 4; font-size: 14px; color: var(--soft); }
+    .pkg-row .p { font-variant-numeric: tabular-nums; font-weight: 650; }
+    .pkg-row:has(input:checked) { background: rgba(232, 173, 60, .12); }
+    .pkg-row:has(input:focus-visible) { outline: 3px solid var(--marigold); outline-offset: 2px; }
+    .item { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule-dark); }
+    .item .nm { font-weight: 650; }
+    .item .nm small { display: block; font-weight: 400; color: var(--soft); font-size: 14px; }
+    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--rule-dark); border-radius: 4px; }
+    .stepper button { width: 44px; height: 44px; background: none; border: 0; color: var(--bone); font: inherit; font-size: 22px; cursor: pointer; }
+    .stepper button:hover { background: rgba(244, 237, 224, .08); }
+    .stepper output { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 650; }
+    .self { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--soft); min-height: 44px; cursor: pointer; }
+    .self input { width: 20px; height: 20px; accent-color: var(--marigold); }
+    .studio { position: sticky; top: 90px; }
+    .stage { position: relative; aspect-ratio: 4 / 3.4; background: #1e1c1a; border: 1px solid var(--rule-dark); border-radius: 4px; overflow: hidden; }
+    #scene3d { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+    #scene3d:active { cursor: grabbing; }
+    .stage-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--soft); }
+    .stage.no-webgl .stage-fallback { display: flex; }
+    .cams { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .cams button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule-dark); background: none; color: var(--bone); font: inherit; font-size: 15px; cursor: pointer; }
+    .cams button[aria-pressed="true"] { background: var(--bone); color: var(--night); border-color: var(--bone); }
+    .caption { margin-top: 12px; font-size: 15px; color: var(--soft); }
+    @media (max-width: 860px) { .plan-grid { grid-template-columns: 1fr; } .studio { position: static; } }
+
+    /* ---------- Money ---------- */
+    .money { padding: clamp(72px, 10vw, 120px) 0; }
+    .money-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 36px; }
+    .money h2 { font-size: clamp(32px, 4.4vw, 52px); max-width: 16ch; }
+    .money-head p { color: var(--muted-ink); max-width: 30rem; }
+    .ledger-wrap { overflow-x: auto; border-top: 2px solid var(--ink); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 640px; }
+    caption { text-align: left; padding: 12px 0; color: var(--muted-ink); font-size: 15px; caption-side: bottom; }
+    th, td { text-align: left; padding: 16px 12px; border-bottom: 1px solid var(--rule-light); vertical-align: top; }
+    th { font-size: 14px; font-weight: 650; color: var(--muted-ink); }
+    td.num, th.num { text-align: right; }
+    td.out { color: var(--muted-ink); }
+    tr.excluded td { color: #7b7786; }
+    tr.excluded td:first-child { text-decoration: line-through; text-decoration-thickness: 1px; }
+    tfoot td { font-weight: 650; font-size: 18px; border-bottom: 0; }
+    tfoot tr.grand td { font-family: var(--display); font-size: 28px; padding-top: 22px; }
+    .bump { animation: bump .7s var(--ease); }
+    @keyframes bump { 0% { color: var(--sindoor); transform: scale(1.04); } 100% { color: inherit; transform: none; } }
+    .pay { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .pay > div { padding: 22px 22px 6px 0; border-top: 3px solid var(--night); }
+    .pay > div + div { padding-left: 22px; }
+    .pay .pct { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .pay .amt { font-weight: 650; font-size: 20px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .pay p { color: var(--muted-ink); font-size: 15px; margin-top: 6px; }
+    @media (max-width: 720px) { .pay { grid-template-columns: 1fr; } .pay > div + div { padding-left: 0; } }
+
+    /* ---------- Process ---------- */
+    .process { background: var(--dusk); color: var(--bone); padding: clamp(72px, 10vw, 120px) 0; }
+    .process h2 { font-size: clamp(32px, 4.4vw, 50px); max-width: 18ch; margin-bottom: 48px; }
+    .timeline { position: relative; list-style: none; padding-left: 40px; max-width: 720px; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--rule-dark); }
+    .timeline::after { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--marigold); transform-origin: top; transform: scaleY(var(--p, 0)); transition: transform .2s linear; }
+    .timeline li { position: relative; padding: 0 0 36px; }
+    .timeline li::before { content: ''; position: absolute; left: -40px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--dusk); border: 2px solid var(--marigold); }
+    .timeline li.on::before { background: var(--marigold); }
+    .timeline h3 { font-family: var(--display); font-weight: 500; font-size: 24px; margin-bottom: 4px; }
+    .timeline p { color: var(--soft); }
+
+    /* ---------- FAQ ---------- */
+    .faq { padding: clamp(72px, 10vw, 120px) 0; }
+    .faq h2 { font-size: clamp(32px, 4.4vw, 50px); margin-bottom: 36px; }
+    details { border-top: 1px solid var(--rule-light); padding: 4px 0; max-width: 800px; }
+    details:last-child { border-bottom: 1px solid var(--rule-light); }
+    summary { cursor: pointer; list-style: none; min-height: 56px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 650; font-size: 18px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 26px; font-weight: 400; transition: transform .3s var(--ease); }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { padding: 0 0 20px; color: var(--muted-ink); max-width: 40rem; }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--night); color: var(--soft); padding: 48px 0 56px; font-size: 15px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    footer .mark { color: var(--bone); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { animation: none; opacity: 1; transform: none; }
+      .bump { animation: none; }
+      .timeline::after { transition: none; }
+      .petals { display: none; }
+    }
+  </style>
+<link rel="stylesheet" href="fx/catalogue.css" />
+</head>
+<body>
+  <a class="skip" href="#plan">Skip to your plan</a>
+
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="mark" href="#">Farrista</a>
+      <nav aria-label="Main">
+        <a href="#promise">What we do</a>
+        <a href="#plan">Build your plan</a>
+        <a href="#money">Money breakdown</a>
+        <a href="#faq">Questions</a>
+        <a class="pill" href="#plan">Start planning</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video" id="hero-video" src="../assets/wedding-table-decor-720.mp4" poster="../assets/farrista-mandap-courtyard.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+      <div class="wrap hero-copy">
+        <h1 class="display reveal d1" id="hero-title">Your family's wedding, looked after from far away.</h1>
+        <p class="hero-lede reveal d2">Farrista is the person on the ground for you. We source the decor at fair rates, set it up on site, and show you every rupee before you pay.</p>
+        <div class="actions reveal d3">
+          <a class="btn btn-gold" href="#plan">Build my plan</a>
+          <a class="btn btn-line" href="#money">See the money breakdown</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise" id="promise" aria-labelledby="promise-title">
+      <div class="wrap">
+        <h2 class="display" id="promise-title">You should not have to chase vendors from another time zone.</h2>
+        <div class="promise-grid">
+          <div>
+            <h3>We source the decor</h3>
+            <p>We buy or hire the mandap, seating, tables and lights at the best rates we can find.</p>
+          </div>
+          <div>
+            <h3>We set it up</h3>
+            <p>Our crew builds the courtyard on the day. A coordinator checks the mandap and seating before the final payment.</p>
+          </div>
+          <div>
+            <h3>You see every rupee</h3>
+            <p>Each item, its quantity and its price sit in one breakdown. There are no hidden add-ons.</p>
+          </div>
+        </div>
+        <p class="aside-note">Prefer your own vendor for something? Mark that item as yours and it leaves the Farrista total.</p>
+      </div>
+    </section>
+
+    <section class="plan" id="plan" aria-labelledby="plan-title">
+      <div class="wrap">
+        <h2 class="display" id="plan-title">Choose a package, or build your own.</h2>
+        <p class="plan-lede">Packages use the same unit prices as building separately. Change any quantity and your plan becomes custom. The 3D preview shows the same quantities as your breakdown.</p>
+
+        <div class="plan-grid">
+          <div>
+            <fieldset>
+              <legend>Packages</legend>
+              <div class="pkg-list" id="pkg-list"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Build separately</legend>
+              <div id="items"></div>
+            </fieldset>
+          </div>
+
+          <div class="studio">
+            <figure class="stage" id="stage">
+              <canvas id="scene3d" role="img" aria-label="3D preview of your courtyard plan"></canvas>
+              <figcaption class="stage-fallback">3D preview needs a browser with WebGL. Your breakdown on the right still shows the full plan.</figcaption>
+            </figure>
+            <div class="cams" role="group" aria-label="Camera views">
+              <button type="button" data-cam="overview" aria-pressed="true">Full courtyard</button>
+              <button type="button" data-cam="mandap" aria-pressed="false">Mandap</button>
+              <button type="button" data-cam="seating" aria-pressed="false">Seating</button>
+            </div>
+            <p class="caption">Drag to turn the courtyard. The 3D view always shows the full plan, including items you source yourself.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="money" id="money" aria-labelledby="money-title">
+      <div class="wrap">
+        <div class="money-head">
+          <h2 class="display" id="money-title">Your money, line by line.</h2>
+          <p>Every item in your plan, with its quantity and price. Items you source yourself are listed but not added to the total.</p>
+        </div>
+        <div class="ledger-wrap">
+          <table>
+            <caption>Breakdown of your plan in Indian rupees</caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col" class="num">Qty</th>
+                <th scope="col" class="num">Unit price</th>
+                <th scope="col" class="num">Amount</th>
+                <th scope="col">Sourced by</th>
+              </tr>
+            </thead>
+            <tbody id="ledger"></tbody>
+            <tfoot>
+              <tr class="grand">
+                <td colspan="3">Total for Farrista's quote</td>
+                <td class="num" id="grand-total" aria-live="polite">₹0</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="pay" aria-label="Payment schedule">
+          <div>
+            <p class="pct">10%</p>
+            <p class="amt" id="pay-token">₹0</p>
+            <p>Token to hold your date. Refundable.</p>
+          </div>
+          <div>
+            <p class="pct">40%</p>
+            <p class="amt" id="pay-advance">₹0</p>
+            <p>Advance, after you confirm the plan.</p>
+          </div>
+          <div>
+            <p class="pct">50%</p>
+            <p class="amt" id="pay-final">₹0</p>
+            <p>Final, after the coordinator checks the mandap and seating.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 class="display" id="process-title">From booking to the big day.</h2>
+        <ol class="timeline" id="timeline">
+          <li><h3>Confirm your plan</h3><p>Pick a package or build your own. Mark anything you source yourself.</p></li>
+          <li><h3>Hold the date</h3><p>Pay the 10% token. It is refundable.</p></li>
+          <li><h3>Advance</h3><p>Pay 40% once you confirm the plan.</p></li>
+          <li><h3>Check on site</h3><p>Our coordinator checks the mandap and seating before the final payment.</p></li>
+          <li><h3>Final payment and setup</h3><p>Pay the remaining 50%. Our crew sets up the courtyard on the day.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="display" id="faq-title">Questions families ask.</h2>
+        <details>
+          <summary>Can I bring my own vendor for some items?</summary>
+          <p>Yes. Mark any item as sourced by you and it leaves the Farrista total. It stays visible in the breakdown so nothing is hidden.</p>
+        </details>
+        <details>
+          <summary>Can I see the decor before I pay?</summary>
+          <p>Yes. The 3D preview uses the same quantities as your breakdown, and you can turn it around to check each part.</p>
+        </details>
+        <details>
+          <summary>Is there a hidden fee?</summary>
+          <p>No. Every rupee in your plan appears in the breakdown.</p>
+        </details>
+        <details>
+          <summary>When do I pay the final amount?</summary>
+          <p>After the on-site coordinator checks the mandap and seating.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="mark">Farrista</span>
+      <span>Wedding decor sourced, set up on site and itemised for families abroad. Prices in Indian rupees.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    /* ---------- Header state ---------- */
+    const top = document.getElementById('top');
+    const onScroll = () => top.classList.toggle('solid', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- Hero video: desktop plays, phones keep the still poster ---------- */
+    const heroVideo = document.getElementById('hero-video');
+    if (!reduceMotion && finePointer) {
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) heroVideo.play().catch(() => {});
+        else heroVideo.pause();
+      }, { threshold: 0.2 });
+      io.observe(heroVideo);
+    }
+
+    /* ---------- Hero petals: a light canvas animation ---------- */
+    (function petals() {
+      if (reduceMotion) return;
+      const canvas = document.getElementById('petals');
+      const ctx = canvas.getContext('2d');
+      let w, h, dpr, items = [], running = true;
+      const N = window.innerWidth < 720 ? 14 : 28;
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function spawn(initial) {
+        return {
+          x: Math.random() * w,
+          y: initial ? Math.random() * h : -20,
+          r: 4 + Math.random() * 5,
+          vy: 0.25 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.02,
+          a: 0
+        };
+      }
+      function frame() {
+        if (running) {
+          ctx.clearRect(0, 0, w, h);
+          for (const p of items) {
+            p.y += p.vy;
+            p.phase += 0.01;
+            p.x += Math.sin(p.phase) * 0.4;
+            p.a += p.spin;
+            if (p.y > h + 20) Object.assign(p, spawn(false));
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.a);
+            ctx.fillStyle = 'rgba(232, 173, 60, 0.55)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      resize();
+      items = Array.from({ length: N }, () => spawn(true));
+      window.addEventListener('resize', resize);
+      new IntersectionObserver(([e]) => { running = e.isIntersecting; }).observe(canvas);
+      requestAnimationFrame(frame);
+    })();
+
+    /* ---------- Shared data ---------- */
+    const UNIT = { chair: 20, table: 180, mandap: 2400, lights: 450 };
+    const LABEL = { chair: 'Chairs', table: 'Draped tables', mandap: 'Floral mandap', lights: 'Diya lantern pillars' };
+    const SINGULAR = { chair: 'chair', table: 'table', mandap: 'mandap', lights: 'lantern pillar' };
+    const LIMITS = { chair: [0, 80], table: [0, 12], mandap: [0, 3], lights: [0, 10] };
+    const KEYS = ['chair', 'table', 'mandap', 'lights'];
+    const PACKAGES = [
+      { id: 'haldi', name: 'Haldi & Mehendi', counts: { chair: 20, table: 3, mandap: 1, lights: 2 }, note: 'Bright, simple courtyard for the morning ceremony.' },
+      { id: 'sangeet', name: 'Sangeet Night', counts: { chair: 40, table: 6, mandap: 1, lights: 3 }, note: 'Room for guests, with lanterns for the evening.' },
+      { id: 'royal', name: 'Royal Mandap', counts: { chair: 64, table: 8, mandap: 2, lights: 4 }, note: 'Two mandaps and full seating for a large family.' },
+      { id: 'lights', name: 'Courtyard Lights', counts: { chair: 16, table: 2, mandap: 0, lights: 6 }, note: 'Lanterns first, for a courtyard without a mandap.' }
+    ];
+    const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+    const state = {
+      counts: { chair: 24, table: 4, mandap: 1, lights: 2 },
+      self: { chair: false, table: false, mandap: false, lights: false },
+      pkg: 'custom',
+      cam: 'overview'
+    };
+
+    /* ---------- Package list ---------- */
+    const pkgList = document.getElementById('pkg-list');
+    function buildPackages() {
+      const rows = PACKAGES.map(p => {
+        const t = KEYS.reduce((s, k) => s + p.counts[k] * UNIT[k], 0);
+        return `<label class="pkg-row">
+          <input type="radio" name="pkg" value="${p.id}" ${state.pkg === p.id ? 'checked' : ''}>
+          <span class="n">${p.name}</span>
+          <span class="p">${inr(t)}</span>
+          <span class="d">${p.note} ${p.counts.chair} chairs, ${p.counts.table} tables, ${p.counts.mandap} mandap, ${p.counts.lights} lanterns.</span>
+        </label>`;
+      });
+      rows.push(`<label class="pkg-row">
+        <input type="radio" name="pkg" value="custom" ${state.pkg === 'custom' ? 'checked' : ''}>
+        <span class="n">My own plan</span>
+        <span class="p" aria-hidden="true"></span>
+        <span class="d">Set every quantity yourself below.</span>
+      </label>`);
+      pkgList.innerHTML = rows.join('');
+    }
+    pkgList.addEventListener('change', e => {
+      const v = e.target.value;
+      state.pkg = v;
+      if (v !== 'custom') {
+        const p = PACKAGES.find(x => x.id === v);
+        Object.assign(state.counts, p.counts);
+      }
+      renderItems();
+      update();
+    });
+
+    /* ---------- Item steppers ---------- */
+    const itemsBox = document.getElementById('items');
+    function renderItems() {
+      itemsBox.innerHTML = KEYS.map(k => `
+        <div class="item">
+          <div class="nm">${LABEL[k]}<small>${inr(UNIT[k])} each</small></div>
+          <div class="stepper">
+            <button type="button" data-k="${k}" data-d="-1" aria-label="Remove one ${SINGULAR[k]}">−</button>
+            <output id="qty-${k}" aria-live="polite">${state.counts[k]}</output>
+            <button type="button" data-k="${k}" data-d="1" aria-label="Add one ${SINGULAR[k]}">+</button>
+          </div>
+          <label class="self">
+            <input type="checkbox" data-self="${k}" ${state.self[k] ? 'checked' : ''}>
+            I'll source this myself
+          </label>
+        </div>`).join('');
+    }
+    itemsBox.addEventListener('click', e => {
+      const b = e.target.closest('button[data-k]');
+      if (!b) return;
+      const k = b.dataset.k;
+      const [min, max] = LIMITS[k];
+      state.counts[k] = Math.min(max, Math.max(min, state.counts[k] + parseInt(b.dataset.d, 10)));
+      state.pkg = 'custom';
+      buildPackages(); renderItems(); update();
+    });
+    itemsBox.addEventListener('change', e => {
+      const k = e.target.dataset.self;
+      if (!k) return;
+      state.self[k] = e.target.checked;
+      update();
+    });
+
+    /* ---------- Breakdown + payment ---------- */
+    const ledger = document.getElementById('ledger');
+    let lastTotal = null;
+    function update() {
+      let total = 0;
+      ledger.innerHTML = KEYS.map(k => {
+        const qty = state.counts[k];
+        const amount = qty * UNIT[k];
+        const mine = !state.self[k];
+        if (mine) total += amount;
+        return `<tr class="${mine ? '' : 'excluded'}">
+          <td>${LABEL[k]}</td>
+          <td class="num">${qty}</td>
+          <td class="num">${inr(UNIT[k])}</td>
+          <td class="num">${mine ? inr(amount) : '—'}</td>
+          <td class="out">${mine ? 'Farrista' : 'You (not in total)'}</td>
+        </tr>`;
+      }).join('');
+
+      const token = Math.round(total * 0.1);
+      const advance = Math.round(total * 0.5) - token;
+      const final = total - token - advance;
+      const grand = document.getElementById('grand-total');
+      grand.textContent = inr(total);
+      document.getElementById('pay-token').textContent = inr(token);
+      document.getElementById('pay-advance').textContent = inr(advance);
+      document.getElementById('pay-final').textContent = inr(final);
+
+      if (lastTotal !== null && lastTotal !== total && !reduceMotion) {
+        grand.classList.remove('bump');
+        void grand.offsetWidth;
+        grand.classList.add('bump');
+      }
+      lastTotal = total;
+
+      queueScene();
+    }
+
+    /* ---------- Process timeline progress ---------- */
+    const timeline = document.getElementById('timeline');
+    const steps = [...timeline.children];
+    function timelineProgress() {
+      const r = timeline.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.7 - r.top) / (r.height)));
+      timeline.style.setProperty('--p', reduceMotion ? 1 : p.toFixed(3));
+      steps.forEach((li, i) => li.classList.toggle('on', p >= (i + 0.5) / steps.length));
+    }
+    window.addEventListener('scroll', timelineProgress, { passive: true });
+    window.addEventListener('resize', timelineProgress);
+
+    /* ---------- 3D preview ---------- */
+    const canvas = document.getElementById('scene3d');
+    const stage = document.getElementById('stage');
+    let scene3d = null;
+
+    if (typeof THREE === 'undefined') {
+      stage.classList.add('no-webgl');
+    } else {
+      try {
+        scene3d = createScene(canvas);
+      } catch (err) {
+        stage.classList.add('no-webgl');
+      }
+    }
+
+    function queueScene() {
+      if (scene3d) scene3d.rebuild(state.counts);
+    }
+
+    function createScene(canvasEl) {
+      const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x1e1c1a);
+      scene.fog = new THREE.Fog(0x1e1c1a, 20, 36);
+
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+
+      scene.add(new THREE.HemisphereLight(0xf5dfb8, 0x2a2118, 0.7));
+      const sun = new THREE.DirectionalLight(0xffd9a0, 1.6);
+      sun.position.set(9, 16, 7);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50 });
+      sun.shadow.camera.updateProjectionMatrix();
+      sun.shadow.bias = -0.0005;
+      sun.shadow.normalBias = 0.03;
+      scene.add(sun);
+
+      const ground = new THREE.Mesh(
+        new THREE.CircleGeometry(20, 64),
+        new THREE.MeshStandardMaterial({ color: 0x4a3d30, roughness: 0.95 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      const aisle = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 11), new THREE.MeshStandardMaterial({ color: 0x8a1b2c, roughness: 0.9 }));
+      aisle.rotation.x = -Math.PI / 2;
+      aisle.position.set(0, 0.01, 2.2);
+      aisle.receiveShadow = true;
+      scene.add(aisle);
+
+      const gold = new THREE.MeshStandardMaterial({ color: 0xd9a64a, roughness: 0.3, metalness: 0.35 });
+      const brass = new THREE.MeshStandardMaterial({ color: 0xb08338, roughness: 0.4, metalness: 0.3 });
+      const ivory = new THREE.MeshStandardMaterial({ color: 0xf4ecdf, roughness: 0.9 });
+      const marble = new THREE.MeshStandardMaterial({ color: 0xeee8dd, roughness: 0.3 });
+      const sindoor = new THREE.MeshStandardMaterial({ color: 0x9e2a3c, roughness: 0.85, side: THREE.DoubleSide });
+      const marigold = new THREE.MeshStandardMaterial({ color: 0xe9891c, roughness: 0.55 });
+      const glow = new THREE.MeshStandardMaterial({ color: 0xffd778, emissive: 0xffb347, emissiveIntensity: 1.4 });
+
+      const chairSeat = new THREE.BoxGeometry(0.4, 0.025, 0.4);
+      const chairCushion = new THREE.BoxGeometry(0.34, 0.035, 0.34);
+      const chairBack = new THREE.BoxGeometry(0.34, 0.36, 0.02);
+      const chairLeg = new THREE.CylinderGeometry(0.014, 0.02, 0.44, 8);
+      const tableTop = new THREE.CylinderGeometry(0.8, 0.8, 0.02, 40);
+      const tablePedestal = new THREE.CylinderGeometry(0.06, 0.14, 0.72, 16);
+      const dais = new THREE.BoxGeometry(4, 0.4, 4);
+      const pillar = new THREE.CylinderGeometry(0.07, 0.1, 2.9, 16);
+      const canopy = new THREE.SphereGeometry(2.7, 40, 14, 0, Math.PI * 2, 0, Math.PI / 3);
+      const drape = new THREE.PlaneGeometry(3, 1.6);
+      const lanternBody = new THREE.CylinderGeometry(0.06, 0.12, 1.8, 16);
+      const lanternFlame = new THREE.SphereGeometry(0.17, 14, 10);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      function chair(x, z, yaw) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.y = yaw;
+        const seat = new THREE.Mesh(chairSeat, gold); seat.position.y = 0.45; seat.castShadow = true; g.add(seat);
+        const cush = new THREE.Mesh(chairCushion, ivory); cush.position.y = 0.478; g.add(cush);
+        const back = new THREE.Mesh(chairBack, gold); back.position.set(0, 0.66, -0.2); back.castShadow = true; g.add(back);
+        [[-0.16, -0.16], [0.16, -0.16], [-0.16, 0.16], [0.16, 0.16]].forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(chairLeg, gold); leg.position.set(lx, 0.22, lz); leg.castShadow = true; g.add(leg);
+        });
+        return g;
+      }
+
+      function table(x, z) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        const top = new THREE.Mesh(tableTop, ivory); top.position.y = 0.75; top.receiveShadow = true; top.castShadow = true; g.add(top);
+        const ped = new THREE.Mesh(tablePedestal, gold); ped.position.y = 0.37; ped.castShadow = true; g.add(ped);
+        return g;
+      }
+
+      function mandap(x, z) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        const base = new THREE.Mesh(dais, marble); base.position.y = 0.2; base.castShadow = true; base.receiveShadow = true; g.add(base);
+        [[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]].forEach(([px, pz]) => {
+          const p = new THREE.Mesh(pillar, gold); p.position.set(px, 1.85, pz); p.castShadow = true; g.add(p);
+        });
+        const roof = new THREE.Mesh(canopy, ivory); roof.position.y = 1.95; roof.castShadow = true; g.add(roof);
+        [[0, -1.5, 0], [1.5, 0, Math.PI / 2], [0, 1.5, 0], [-1.5, 0, Math.PI / 2]].forEach(([dx, dz, ry]) => {
+          const d = new THREE.Mesh(drape, sindoor); d.position.set(dx, 2.2, dz); d.rotation.y = ry; g.add(d);
+        });
+        const fire = new THREE.Mesh(lanternFlame, glow); fire.position.y = 0.7; g.add(fire);
+        return g;
+      }
+
+      function lantern(x, z) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        const body = new THREE.Mesh(lanternBody, brass); body.position.y = 0.9; body.castShadow = true; g.add(body);
+        const flame = new THREE.Mesh(lanternFlame, glow); flame.position.y = 1.98; g.add(flame);
+        return g;
+      }
+
+      /* Layout matches the Farrista studio: mandap centre, tables in two columns,
+         chairs in a ring around each table with the back on the outside, so every
+         sitter faces the table. */
+      function rebuild(counts) {
+        group.clear();
+        const mandapSpots = [[0, -3.4], [-4.5, -2.6], [4.5, -2.6]];
+        for (let i = 0; i < counts.mandap; i++) group.add(mandap(...mandapSpots[i]));
+
+        const tables = [];
+        for (let i = 0; i < counts.table; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const row = Math.floor(i / 2);
+          const pos = [side * 3.4, -0.6 + row * 2.6];
+          tables.push(pos);
+          group.add(table(pos[0], pos[1]));
+        }
+
+        const perTable = Math.ceil(counts.chair / Math.max(tables.length, 1));
+        for (let i = 0; i < counts.chair; i++) {
+          if (tables.length) {
+            const [tx, tz] = tables[Math.floor(i / perTable)];
+            const a = ((i % perTable) / perTable) * Math.PI * 2;
+            // Chair centre sits at angle a from the table; back is on the far side (local -z),
+            // so yaw -a - PI/2 turns the seat (local +z) toward the table centre.
+            group.add(chair(tx + Math.cos(a) * 1.15, tz + Math.sin(a) * 1.15, -a - Math.PI / 2));
+          } else {
+            const a = (i / counts.chair) * Math.PI * 2;
+            group.add(chair(Math.cos(a) * 3.8, Math.sin(a) * 3.8 + 1.5, -a - Math.PI / 2));
+          }
+        }
+
+        for (let i = 0; i < counts.lights; i++) {
+          const side = i % 2 === 0 ? -1 : 1;
+          const row = Math.floor(i / 2);
+          group.add(lantern(side * 1.5, -0.2 + row * 2.9));
+        }
+      }
+
+      /* Camera orbit */
+      const presets = {
+        overview: { theta: 0.72, phi: 0.92, radius: 13.5, target: [0, 0.8, -0.6] },
+        mandap: { theta: 0.2, phi: 1.05, radius: 7.2, target: [0, 1.2, -3.2] },
+        seating: { theta: 1.15, phi: 0.85, radius: 8.6, target: [0, 0.6, 2.0] }
+      };
+      const orbit = { ...presets.overview, target: new THREE.Vector3(...presets.overview.target) };
+      let visible = true;
+
+      function setCam(name) {
+        const p = presets[name];
+        orbit.theta = p.theta; orbit.phi = p.phi; orbit.radius = p.radius;
+        orbit.target.set(...p.target);
+      }
+
+      document.querySelectorAll('[data-cam]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-cam]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          setCam(btn.dataset.cam);
+        });
+      });
+
+      let dragging = false, px = 0, py = 0;
+      canvasEl.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; canvasEl.setPointerCapture(e.pointerId); });
+      canvasEl.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        orbit.theta -= (e.clientX - px) * 0.008;
+        orbit.phi = Math.max(0.35, Math.min(1.42, orbit.phi - (e.clientY - py) * 0.006));
+        px = e.clientX; py = e.clientY;
+      });
+      canvasEl.addEventListener('pointerup', () => { dragging = false; });
+      canvasEl.addEventListener('pointercancel', () => { dragging = false; });
+      canvasEl.addEventListener('wheel', e => {
+        e.preventDefault();
+        orbit.radius = Math.max(5, Math.min(20, orbit.radius + e.deltaY * 0.01));
+      }, { passive: false });
+
+      function resize() {
+        const w = canvasEl.clientWidth, h = canvasEl.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      new ResizeObserver(resize).observe(canvasEl);
+      resize();
+
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvasEl);
+
+      function loop() {
+        requestAnimationFrame(loop);
+        if (!visible) return;
+        if (!dragging && !reduceMotion) orbit.theta += 0.0016;
+        const t = orbit.target;
+        const sp = Math.sin(orbit.phi), cp = Math.cos(orbit.phi);
+        camera.position.set(
+          t.x + orbit.radius * sp * Math.cos(orbit.theta),
+          t.y + orbit.radius * cp,
+          t.z + orbit.radius * sp * Math.sin(orbit.theta)
+        );
+        camera.lookAt(t);
+        renderer.render(scene, camera);
+      }
+      loop();
+
+      return { rebuild };
+    }
+
+    /* ---------- Initial render ---------- */
+    buildPackages();
+    renderItems();
+    update();
+  </script>
+<script src="fx/catalogue.js" defer data-bg="#15162e" data-ink="#f4ede0" data-muted="#d6cfe2" data-accent="#e8ad3c" data-accent-ink="#15162e" data-rule="rgba(244,237,224,0.22)"></script>
+</body>
+</html>

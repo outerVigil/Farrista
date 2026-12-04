@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farrista | Your wedding decor, to the rupee</title>
+<meta name="description" content="Every item, quantity and unit price on one page before you pay. Farrista sources Indian wedding decor and sets it up on site for families living abroad." />
+<meta property="og:title" content="Farrista | Your wedding decor, to the rupee" />
+<meta property="og:description" content="Sourced, set up on site, and itemised before you pay a rupee." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#fbf8f3" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Indian wedding decor, sourced and set up on site","provider":{"@type":"Organization","name":"Farrista"},"areaServed":"Worldwide","offers":[{"@type":"Offer","name":"Haldi and Mehendi","priceCurrency":"INR","price":"4240"},{"@type":"Offer","name":"Sangeet Night","priceCurrency":"INR","price":"5630"},{"@type":"Offer","name":"Royal Mandap","priceCurrency":"INR","price":"9320"},{"@type":"Offer","name":"Courtyard Lights","priceCurrency":"INR","price":"3380"}]}
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: custom (chalk-warm paper, graphite ink, one indigo signal, hairline rules) · shape: Ledger First · hero: Split, the receipt itself on the right · nav: edge-aligned with one action · footer: mast · signature: a live receipt in the hero that writes itself line by line, with each item's share of the total drawn as a proportional hairline bar from real computed figures · fonts: Instrument Sans (one family, three weights) */
+/* critique: a ledger page goes cold, so the warmth is carried by one band of real setup footage and by copy that names what the money buys rather than listing features; the share bars are computed from the plan and are never decorative, and the figures are tabular so nothing shifts as they count. One family throughout, because a receipt with two typefaces stops looking like a receipt. No invented numbers, quotes or logos. */
+
+:root {
+  --paper: oklch(98% 0.008 85);
+  --paper-2: oklch(95.5% 0.01 85);
+  --paper-3: oklch(92% 0.012 82);
+  --ink: oklch(22% 0.01 265);
+  --ink-2: oklch(38% 0.009 265);
+  --muted: oklch(54% 0.01 265);
+  --rule: oklch(86% 0.008 265);
+  --rule-strong: oklch(70% 0.01 265);
+  --indigo: oklch(42% 0.14 268);
+  --indigo-deep: oklch(34% 0.13 268);
+  --indigo-soft: oklch(42% 0.14 268 / 0.14);
+  --on-indigo: oklch(99% 0.004 85);
+  --focus: oklch(42% 0.14 268);
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 6rem;
+  --measure: 33rem; --container: 78rem;
+  --radius: 2px;
+  --dur-short: 180ms; --dur-mid: 460ms; --dur-long: 760ms;
+  --ease-out: cubic-bezier(.2,.8,.25,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink-2); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { font-weight: 500; color: var(--ink); line-height: 1.08; letter-spacing: -0.021em; overflow-wrap: break-word; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.label { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--ink); color: var(--paper); padding: var(--space-sm) var(--space-md); z-index: 60; border-radius: var(--radius); }
+.skip:focus { top: var(--space-md); }
+.num { font-variant-numeric: tabular-nums; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.125rem; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius); font: inherit; font-size: 0.9375rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn--primary { background: var(--indigo); color: var(--on-indigo); }
+.btn--primary:hover { background: var(--indigo-deep); }
+.btn--quiet { border-color: var(--rule-strong); color: var(--ink); }
+.btn--quiet:hover { border-color: var(--ink); background: var(--paper-2); }
+::selection { background: var(--indigo-soft); }
+
+/* nav */
+.nav { border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 40; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4.25rem; }
+.wordmark { font-size: 1.3125rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-right a:not(.btn) { font-size: 0.9375rem; text-decoration: none; color: var(--muted); }
+.nav-right a:not(.btn):hover { color: var(--ink); }
+@media (max-width: 54rem) { .nav-right a:not(.btn) { display: none; } }
+
+/* hero: split, receipt on the right */
+.hero { padding-block: clamp(2.5rem, 7vh, 4.5rem) var(--space-2xl); }
+.hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); max-width: 20ch; }
+.hero-lede { margin-top: var(--space-md); max-width: var(--measure); font-size: 1.1875rem; }
+.hero-actions { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+.hero-actions .note { font-size: 0.9375rem; color: var(--muted); }
+.hero-facts { margin-top: var(--space-xl); border-top: 1px solid var(--rule); max-width: var(--measure); }
+.hero-facts div { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--rule); font-size: 0.9375rem; }
+.hero-facts span:last-child { color: var(--ink); font-weight: 500; }
+@media (max-width: 58rem) { .hero .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* the receipt */
+.receipt { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-lg); position: sticky; top: 5.5rem; }
+.receipt h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.receipt .sub { font-size: 0.875rem; color: var(--muted); margin-top: 0.15rem; }
+.receipt ul { list-style: none; margin-top: var(--space-md); border-top: 1px solid var(--rule); }
+.receipt li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--rule); font-size: 0.9375rem; opacity: 0; transform: translateY(0.35rem); animation: line var(--dur-mid) var(--ease-out) both; }
+.receipt li:nth-child(1) { animation-delay: 120ms; }
+.receipt li:nth-child(2) { animation-delay: 220ms; }
+.receipt li:nth-child(3) { animation-delay: 320ms; }
+.receipt li:nth-child(4) { animation-delay: 420ms; }
+@keyframes line { to { opacity: 1; transform: none; } }
+.receipt li .nm { color: var(--ink); font-weight: 500; }
+.receipt li .amt { color: var(--ink); font-weight: 600; }
+.receipt li .qty { grid-column: 1 / -1; color: var(--muted); font-size: 0.8125rem; }
+.receipt .bar { grid-column: 1 / -1; height: 2px; background: var(--indigo); border-radius: 1px; transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-long) var(--ease-out); margin-top: 0.3rem; }
+.receipt.drawn .bar { transform: scaleX(var(--share, 0)); }
+.receipt .sumline { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); margin-top: var(--space-md); padding-top: var(--space-md); border-top: 2px solid var(--ink); }
+.receipt .sumline .big { font-size: 2.125rem; font-weight: 600; color: var(--ink); letter-spacing: -0.03em; }
+.receipt .foot { margin-top: var(--space-sm); font-size: 0.8125rem; color: var(--muted); }
+
+/* plan */
+.plan { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.plan h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); max-width: 22ch; }
+.plan .say { margin-top: var(--space-md); max-width: var(--measure); }
+.tabs { margin-top: var(--space-lg); display: inline-flex; border: 1px solid var(--rule-strong); border-radius: var(--radius); overflow: clip; }
+.tabs button { min-height: 2.875rem; padding: 0 var(--space-md); border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.tabs button + button { border-left: 1px solid var(--rule-strong); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.panel { margin-top: var(--space-xl); }
+.panel[hidden] { display: none; }
+
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), minmax(0, 1fr))); gap: 0; border-top: 1px solid var(--rule); }
+.plans article { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; border-bottom: 1px solid var(--rule); }
+.plans article + article { border-left: 1px solid var(--rule); padding-left: var(--space-lg); }
+.plans h3 { font-size: 1.25rem; }
+.plans .sum { font-size: 2rem; font-weight: 600; color: var(--ink); letter-spacing: -0.03em; margin-top: var(--space-xs); }
+.plans dl { margin-top: var(--space-md); font-size: 0.875rem; color: var(--muted); }
+.plans dl div { display: flex; justify-content: space-between; gap: var(--space-sm); padding-block: 0.22rem; }
+.plans .btn { margin-top: var(--space-md); }
+@media (max-width: 50rem) { .plans article + article { border-left: 0; padding-left: 0; } }
+
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; caption-side: bottom; padding-top: var(--space-md); font-size: 0.875rem; color: var(--muted); }
+th { text-align: left; font-size: 0.8125rem; font-weight: 500; color: var(--muted); padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: 1px solid var(--rule-strong); }
+td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th.r, td.r { text-align: right; padding-right: 0; }
+td.what { color: var(--ink); font-weight: 500; }
+.stepper { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.stepper button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink); font: inherit; font-size: 1.125rem; border-radius: var(--radius); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.stepper button:hover { background: var(--paper-3); border-color: var(--ink); }
+.stepper output { min-width: 2.5rem; text-align: center; color: var(--ink); font-weight: 500; }
+
+/* payments */
+.pays { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); background: var(--paper-2); }
+.pays h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); max-width: 20ch; }
+.pays .say { margin-top: var(--space-md); max-width: var(--measure); }
+.pays ol { list-style: none; margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), minmax(0, 1fr))); gap: 0; border-top: 1px solid var(--rule-strong); counter-reset: p; }
+.pays li { counter-increment: p; padding: var(--space-lg) var(--space-lg) var(--space-md) 0; }
+.pays li + li { border-left: 1px solid var(--rule); padding-left: var(--space-lg); }
+.pays li::before { content: counter(p); display: block; font-size: 0.8125rem; color: var(--muted); margin-bottom: var(--space-xs); }
+.pays .amt { font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 600; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
+.pays .pct { margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--indigo); font-weight: 500; }
+.pays .when { margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 46rem) { .pays li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); } }
+
+/* includes */
+.incl { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.incl h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); max-width: 20ch; }
+.incl dl { margin-top: var(--space-xl); border-top: 1px solid var(--rule); }
+.incl div.row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--space-xs) var(--space-xl); padding-block: var(--space-lg); border-bottom: 1px solid var(--rule); }
+.incl dt { color: var(--ink); font-weight: 600; }
+.incl dd { max-width: 44ch; }
+@media (max-width: 44rem) { .incl div.row { grid-template-columns: minmax(0, 1fr); } }
+
+/* footage band */
+.band { border-top: 1px solid var(--rule); }
+.band .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); }
+.band figure { margin: 0; position: relative; aspect-ratio: 1 / 1; overflow: clip; background: var(--paper-3); }
+.band video { width: 100%; height: 100%; object-fit: cover; }
+.band figcaption { padding: var(--space-sm) var(--space-md); font-size: 0.8125rem; color: var(--muted); background: var(--paper); }
+@media (max-width: 44rem) { .band .strip { grid-template-columns: minmax(0, 1fr); } }
+
+/* close */
+.close { padding-block: var(--space-2xl); border-top: 1px solid var(--rule); }
+.close h2 { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 22ch; }
+.close p { margin-top: var(--space-md); max-width: var(--measure); }
+.close .actions { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-md); }
+
+footer { padding-block: var(--space-xl); border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: space-between; }
+footer a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.rise { opacity: 0; transform: translateY(1rem); transition: opacity var(--dur-mid) var(--ease-out), transform var(--dur-mid) var(--ease-out); }
+.rise.seen { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .receipt li { animation: none; opacity: 1; transform: none; }
+  .receipt .bar { transition: none; }
+  .rise { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 1ms !important; }
+}
+</style>
+<link rel="stylesheet" href="fx/catalogue.css" />
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the plan</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#">Farrista</a>
+    <div class="nav-right">
+      <a href="#plan">Plan</a>
+      <a href="#pays">Payments</a>
+      <a href="#incl">What is included</a>
+      <a class="btn btn--primary" href="#plan">Price my plan</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <h1>Your wedding decor, priced to the rupee.</h1>
+        <p class="hero-lede">Farrista sources the mandap, seating, tables and lights, sets it all up in the courtyard, and shows you the arithmetic before you pay any of it.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#plan">Price my plan</a>
+          <a class="btn btn--quiet" href="#incl">What is included</a>
+        </div>
+        <div class="hero-facts">
+          <div><span>Banquet chair</span><span class="num">&#8377;20 each</span></div>
+          <div><span>Draped table</span><span class="num">&#8377;180 each</span></div>
+          <div><span>Floral mandap</span><span class="num">&#8377;2,400 each</span></div>
+          <div><span>Diya lantern pillar</span><span class="num">&#8377;450 each</span></div>
+        </div>
+      </div>
+
+      <aside class="receipt" id="receipt" aria-label="Running receipt for your plan">
+        <h2>Running receipt</h2>
+        <p class="sub" id="receipt-sub">Sangeet Night</p>
+        <ul id="receipt-lines"></ul>
+        <div class="sumline">
+          <span class="label">Total</span>
+          <span class="big num" id="grand" aria-live="polite">&#8377;0</span>
+        </div>
+        <p class="foot">The bar under each line is that item's share of the total.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="plan" id="plan">
+    <div class="wrap">
+      <h2>Take a plan, or set every quantity yourself.</h2>
+      <p class="say">Unit prices are identical either way. A plan is a starting set of quantities, not a different price list.</p>
+
+      <div class="tabs" role="tablist" aria-label="How to plan">
+        <button type="button" role="tab" id="t-plans" aria-controls="p-plans" aria-selected="true">Plans</button>
+        <button type="button" role="tab" id="t-items" aria-controls="p-items" aria-selected="false">Item by item</button>
+      </div>
+
+      <div class="panel" id="p-plans" role="tabpanel" aria-labelledby="t-plans">
+        <div class="plans" id="plans"></div>
+        <noscript>
+          <table>
+            <caption>The receipt and planner on this page need scripting. These are the same prices and plans.</caption>
+            <thead><tr><th scope="col">Plan</th><th scope="col">What it includes</th><th scope="col" class="r">Total</th></tr></thead>
+            <tbody>
+              <tr><td class="what">Haldi and Mehendi</td><td>20 chairs, 3 tables, 1 mandap, 2 lantern pillars</td><td class="r num">&#8377;4,240</td></tr>
+              <tr><td class="what">Sangeet Night</td><td>40 chairs, 6 tables, 1 mandap, 3 lantern pillars</td><td class="r num">&#8377;5,630</td></tr>
+              <tr><td class="what">Royal Mandap</td><td>64 chairs, 8 tables, 2 mandaps, 4 lantern pillars</td><td class="r num">&#8377;9,320</td></tr>
+              <tr><td class="what">Courtyard Lights</td><td>16 chairs, 2 tables, 6 lantern pillars</td><td class="r num">&#8377;3,380</td></tr>
+            </tbody>
+          </table>
+          <p>Unit prices: banquet chair &#8377;20, draped table &#8377;180, floral mandap &#8377;2,400, diya lantern pillar &#8377;450. Paid in three parts: ten per cent to hold the date, forty per cent on confirmation, fifty per cent after the on-site check.</p>
+        </noscript>
+      </div>
+
+      <div class="panel" id="p-items" role="tabpanel" aria-labelledby="t-items">
+        <table>
+          <caption>The receipt at the top of the page follows these quantities.</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col" class="r">Unit price</th><th scope="col">Quantity</th><th scope="col" class="r">Amount</th></tr></thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="pays" id="pays">
+    <div class="wrap">
+      <h2>Paid in three parts, never in one.</h2>
+      <p class="say">Each part is a share of the total above, and the last one waits for a person to stand in the courtyard and check.</p>
+      <ol>
+        <li>
+          <p class="amt num" id="p-token">&#8377;0</p>
+          <p class="pct">10 per cent</p>
+          <p class="when">Holds the date. Refundable if you change your mind.</p>
+        </li>
+        <li>
+          <p class="amt num" id="p-advance">&#8377;0</p>
+          <p class="pct">40 per cent</p>
+          <p class="when">Due once you confirm the items. This is what we buy and hire with.</p>
+        </li>
+        <li>
+          <p class="amt num" id="p-final">&#8377;0</p>
+          <p class="pct">50 per cent</p>
+          <p class="when">Due after our coordinator counts the courtyard against your page.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="incl wrap" id="incl">
+    <h2>What the figure covers.</h2>
+    <dl>
+      <div class="row"><dt>Sourcing</dt><dd>Buying or hiring the decor at the rate we can get. The rate we got is the rate on your page.</dd></div>
+      <div class="row"><dt>Setting up</dt><dd>Our crew builds the courtyard on the morning of the ceremony: mandap, seating, draped tables, lantern pillars.</dd></div>
+      <div class="row"><dt>The on-site check</dt><dd>A coordinator counts the items against your page and confirms the mandap is standing where you placed it, before the final payment is due.</dd></div>
+      <div class="row"><dt>Items you source yourself</dt><dd>Set a quantity to zero and it leaves the total. Bring your own florist or your own lights if you would rather.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band">
+    <div class="strip">
+      <figure>
+        <video src="../assets/wedding-table-decor-720.mp4" muted loop playsinline preload="none" aria-hidden="true" data-clip></video>
+        <figcaption>Draped tables, dressed on the day.</figcaption>
+      </figure>
+      <figure>
+        <video src="../assets/diya-floral-offering.mp4" muted loop playsinline preload="none" aria-hidden="true" data-clip></video>
+        <figcaption>Lantern pillars, lit before the guests arrive.</figcaption>
+      </figure>
+      <figure>
+        <video src="../assets/white-bouquet.mp4" muted loop playsinline preload="none" aria-hidden="true" data-clip></video>
+        <figcaption>Flowers, counted against your page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="close wrap rise">
+    <h2>See the whole number before you commit to any of it.</h2>
+    <p>This is a sample page. Nothing is charged and no date is held. The unit prices and the payment split are the real ones.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#plan">Price my plan</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Farrista. Sourcing and on-site setup. Prices in Indian rupees.</span>
+    <span>Footage from <a href="https://mixkit.co/free-stock-video/">Mixkit</a>, under the Mixkit free licence.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var RUPEE = '₹';
+
+  var UNIT = { chair: 20, table: 180, mandap: 2400, lights: 450 };
+  var NAME = { chair: 'Banquet chairs', table: 'Draped tables', mandap: 'Floral mandap', lights: 'Diya lantern pillars' };
+  var LIMIT = { chair: [0, 120], table: [0, 16], mandap: [0, 4], lights: [0, 14] };
+  var KEYS = ['chair', 'table', 'mandap', 'lights'];
+  var PLANS = [
+    { id: 'haldi', name: 'Haldi and Mehendi', counts: { chair: 20, table: 3, mandap: 1, lights: 2 } },
+    { id: 'sangeet', name: 'Sangeet Night', counts: { chair: 40, table: 6, mandap: 1, lights: 3 } },
+    { id: 'royal', name: 'Royal Mandap', counts: { chair: 64, table: 8, mandap: 2, lights: 4 } },
+    { id: 'lights', name: 'Courtyard Lights', counts: { chair: 16, table: 2, mandap: 0, lights: 6 } }
+  ];
+  var counts = { chair: 40, table: 6, mandap: 1, lights: 3 };
+  var planName = 'Sangeet Night';
+
+  function inr(n) { return RUPEE + Math.round(n).toLocaleString('en-IN'); }
+  function sum(c) { return KEYS.reduce(function (t, k) { return t + c[k] * UNIT[k]; }, 0); }
+
+  /* receipt */
+  var linesEl = document.getElementById('receipt-lines');
+  var receipt = document.getElementById('receipt');
+  function receiptLines() {
+    var t = sum(counts) || 1;
+    linesEl.innerHTML = KEYS.map(function (k) {
+      var amt = counts[k] * UNIT[k];
+      return '<li style="--share:' + (amt / t).toFixed(4) + '">' +
+        '<span class="nm">' + NAME[k] + '</span>' +
+        '<span class="amt num">' + inr(amt) + '</span>' +
+        '<span class="qty num">' + counts[k] + ' at ' + inr(UNIT[k]) + '</span>' +
+        '<span class="bar"></span></li>';
+    }).join('');
+    document.getElementById('receipt-sub').textContent = planName;
+    requestAnimationFrame(function () { receipt.classList.add('drawn'); });
+  }
+
+  /* counting figures, tabular so nothing shifts */
+  function setFigure(el, to) {
+    var from = parseInt((el.textContent || '0').replace(/[^0-9]/g, ''), 10) || 0;
+    if (reduce || from === to) { el.textContent = inr(to); return; }
+    var start = performance.now(), dur = 420;
+    function step(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = inr(from + (to - from) * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* plans */
+  var plansEl = document.getElementById('plans');
+  plansEl.innerHTML = PLANS.map(function (p) {
+    var rows = KEYS.map(function (k) {
+      return '<div><span>' + NAME[k] + '</span><span class="num">' + p.counts[k] + '</span></div>';
+    }).join('');
+    return '<article><h3>' + p.name + '</h3><p class="sum num">' + inr(sum(p.counts)) + '</p><dl>' + rows +
+      '</dl><button type="button" class="btn btn--quiet" data-plan="' + p.id + '">Use these quantities</button></article>';
+  }).join('');
+  plansEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-plan]');
+    if (!b) return;
+    var p = PLANS.filter(function (x) { return x.id === b.dataset.plan; })[0];
+    KEYS.forEach(function (k) { counts[k] = p.counts[k]; });
+    planName = p.name;
+    receipt.classList.remove('drawn');
+    rows(); receiptLines(); totals();
+  });
+
+  /* items */
+  var body = document.getElementById('items-body');
+  function rows() {
+    body.innerHTML = KEYS.map(function (k) {
+      return '<tr><td class="what">' + NAME[k] + '</td><td class="r num">' + inr(UNIT[k]) + '</td>' +
+        '<td><span class="stepper"><button type="button" data-k="' + k + '" data-d="-1" aria-label="One fewer ' + NAME[k].toLowerCase() + '">−</button>' +
+        '<output class="num" id="q-' + k + '">' + counts[k] + '</output>' +
+        '<button type="button" data-k="' + k + '" data-d="1" aria-label="One more ' + NAME[k].toLowerCase() + '">+</button></span></td>' +
+        '<td class="r num" id="a-' + k + '">' + inr(counts[k] * UNIT[k]) + '</td></tr>';
+    }).join('');
+  }
+  body.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (!b) return;
+    var k = b.dataset.k, lim = LIMIT[k];
+    counts[k] = Math.max(lim[0], Math.min(lim[1], counts[k] + parseInt(b.dataset.d, 10)));
+    document.getElementById('q-' + k).textContent = counts[k];
+    document.getElementById('a-' + k).textContent = inr(counts[k] * UNIT[k]);
+    planName = 'Your own quantities';
+    receipt.classList.remove('drawn');
+    receiptLines(); totals();
+  });
+
+  function totals() {
+    var t = sum(counts);
+    var token = Math.round(t * 0.1), adv = Math.round(t * 0.4);
+    setFigure(document.getElementById('grand'), t);
+    setFigure(document.getElementById('p-token'), token);
+    setFigure(document.getElementById('p-advance'), adv);
+    setFigure(document.getElementById('p-final'), t - token - adv);
+  }
+
+  /* tabs */
+  var tabs = [document.getElementById('t-plans'), document.getElementById('t-items')];
+  var panels = [document.getElementById('p-plans'), document.getElementById('p-items')];
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', String(i === j)); });
+      panels.forEach(function (p, j) { p.hidden = i !== j; });
+    });
+  });
+  panels[1].hidden = true;
+
+  /* reveals */
+  if (!reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    [].forEach.call(document.querySelectorAll('.rise'), function (el) { io.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll('.rise'), function (el) { el.classList.add('seen'); });
+  }
+
+  /* footage */
+  if (!reduce && fine) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (v.preload === 'none') { v.preload = 'metadata'; v.load(); }
+          v.play().catch(function () {});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.3 });
+    [].forEach.call(document.querySelectorAll('video[data-clip]'), function (v) { vio.observe(v); });
+  }
+
+  rows(); receiptLines(); totals();
+})();
+</script>
+<script src="fx/catalogue.js" defer data-bg="#fbf8f3" data-ink="#2b2d3a" data-muted="#6a6c78" data-accent="#3b3d8f" data-accent-ink="#ffffff" data-rule="#d6d6dc"></script>
+</body>
+</html>

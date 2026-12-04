@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farrista | From first light to the last lantern</title>
+<meta name="description" content="Slide through the day and watch the courtyard change from morning to night. Each light has its own set-up and price, sourced and built on site and itemised to the rupee." />
+<meta property="og:title" content="Farrista | From first light to the last lantern" />
+<meta property="og:description" content="Move the sun across your wedding day and see the set-up and total change with it." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#2a1a14" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Indian wedding decor for every part of the day","provider":{"@type":"Organization","name":"Farrista"},"areaServed":"Worldwide","offers":[{"@type":"Offer","name":"Haldi and Mehendi, morning","priceCurrency":"INR","price":"4240"},{"@type":"Offer","name":"Sangeet Night, evening","priceCurrency":"INR","price":"5630"},{"@type":"Offer","name":"Courtyard Lights, night","priceCurrency":"INR","price":"3380"}]}
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: atmospheric · theme: custom (sky that changes with the slider, bone type, one lantern-gold signal) · shape: Scrubbed Timeline · hero: the sky itself, driven by one range input · nav: edge-aligned, one action · footer: mast · signature: a single slider that moves the light through the day, recolouring the page and switching the set-up and the total with it · fonts: Bodoni Moda, Inter */
+/* critique: a slider can become a gimmick, so the slider is the only control that drives the page, every change is a real set-up with a real price, and the reduced-motion version snaps rather than fades. No invented numbers, quotes or logos. */
+
+:root {
+  --sky-top: oklch(38% 0.11 40);
+  --sky-bottom: oklch(20% 0.05 290);
+  --ink: oklch(96% 0.01 85);
+  --ink-2: oklch(84% 0.015 80);
+  --muted: oklch(72% 0.02 75);
+  --rule: oklch(100% 0 0 / 0.2);
+  --gold: oklch(82% 0.14 78);
+  --on-gold: oklch(20% 0.03 60);
+  --focus: oklch(85% 0.14 78);
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --space-sm: 0.75rem; --space-md: 1.25rem; --space-lg: 2rem; --space-xl: 3.5rem; --space-2xl: 6rem;
+  --container: 74rem;
+  --radius: 4px;
+  --dur-short: 180ms; --dur-mid: 420ms; --ease-out: cubic-bezier(.2,.8,.25,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body { color: var(--ink-2); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom)) fixed; transition: background var(--dur-mid) var(--ease-out); min-height: 100vh; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; color: var(--ink); line-height: 1.06; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--ink); color: var(--sky-bottom); padding: var(--space-sm) var(--space-md); border-radius: var(--radius); z-index: 100; }
+.skip:focus { top: var(--space-md); }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 var(--space-lg); border-radius: var(--radius); border: 1px solid transparent; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.btn--gold { background: var(--gold); color: var(--on-gold); }
+.btn--gold:hover { filter: brightness(1.06); }
+
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
+.wordmark { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); text-decoration: none; }
+
+.sun { padding-block: clamp(2.5rem, 7vh, 4.5rem) var(--space-xl); }
+.sun h1 { font-size: clamp(2.5rem, 6.2vw, 4.75rem); max-width: 16ch; }
+.sun .lede { margin-top: var(--space-md); max-width: 36rem; font-size: 1.1rem; color: var(--ink-2); }
+.dial { margin-top: var(--space-xl); }
+.dial-label { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-sm); flex-wrap: wrap; }
+.dial-label label { font-weight: 600; color: var(--ink); }
+.dial-label output { font-family: var(--font-display); font-size: 1.75rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 2.75rem; accent-color: var(--gold); cursor: pointer; }
+.stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-sm); font-size: 0.875rem; color: var(--muted); }
+.stops span:nth-child(2) { text-align: center; }
+.stops span:nth-child(3) { text-align: right; }
+
+.scene { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: var(--space-xl) var(--space-2xl); align-items: start; }
+.card { border: 1px solid var(--rule); border-radius: var(--radius); background: rgba(0,0,0,0.18); padding: var(--space-lg); }
+.card .media { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: clip; background: #000; margin-bottom: var(--space-md); }
+.card .media video, .card .media img { width: 100%; height: 100%; object-fit: cover; }
+.card .time { font-size: 0.875rem; color: var(--gold); font-weight: 600; }
+.card h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); margin-top: 0.25rem; }
+.card p { margin-top: var(--space-sm); color: var(--ink-2); }
+.lines { width: 100%; border-collapse: collapse; margin-top: var(--space-lg); }
+.lines th { text-align: left; font-size: 0.8rem; font-weight: 500; color: var(--muted); padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); }
+.lines td { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.lines .r { text-align: right; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--space-md); }
+.total .big { font-family: var(--font-display); font-size: 2.5rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-md); font-size: 0.8rem; color: var(--muted); }
+.split div { border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.6rem; }
+.split b { display: block; font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 0.15rem; }
+.card .btn { margin-top: var(--space-lg); width: 100%; }
+.note { font-size: 0.85rem; color: var(--muted); margin-top: var(--space-sm); }
+
+footer { padding-block: var(--space-lg) var(--space-xl); border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+@media (max-width: 52rem) { .scene { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 36rem) { .split { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } * { transition-duration: 1ms !important; } }
+</style>
+<link rel="stylesheet" href="fx/plan.css" />
+</head>
+<body>
+<a class="skip" href="#scene">Skip to the courtyard</a>
+<header class="wrap nav">
+  <a class="wordmark" href="#">Farrista</a>
+  <a class="btn btn--gold" href="#scene">Plan my day</a>
+</header>
+
+<main>
+  <section class="wrap sun">
+    <h1>From first light to the last lantern.</h1>
+    <p class="lede">Move the sun across your wedding day. The courtyard, its set-up and its total change with the light.</p>
+    <div class="dial">
+      <div class="dial-label">
+        <label for="sun">Time of day</label>
+        <output id="sun-out" for="sun">Morning</output>
+      </div>
+      <input type="range" id="sun" min="0" max="100" value="0" step="1" aria-describedby="sun-hint" />
+      <div class="stops" aria-hidden="true"><span>Morning</span><span>Evening</span><span>Night</span></div>
+      <p class="note" id="sun-hint">Each light is a real set-up. Drag to see its breakdown and total.</p>
+    </div>
+  </section>
+
+  <section class="wrap scene" id="scene" aria-live="polite">
+    <article class="card">
+      <div class="media"><video id="m-video" muted loop playsinline preload="metadata" aria-hidden="true" src="../assets/decor-ceiling-drapes.mp4" poster="../assets/farrista-mandap-courtyard.jpg"></video></div>
+      <p class="time" id="c-time">Morning</p>
+      <h2 id="c-name">Haldi and Mehendi</h2>
+      <p id="c-desc">A bright, simple courtyard for the morning ceremony.</p>
+    </article>
+    <div class="card">
+      <h2>What it includes</h2>
+      <table class="lines">
+        <thead><tr><th scope="col">Item</th><th scope="col" class="r">Qty</th><th scope="col" class="r">Amount</th></tr></thead>
+        <tbody id="c-lines"></tbody>
+      </table>
+      <div class="total"><span>Total</span><span class="big" id="c-total">&#8377;0</span></div>
+      <div class="split" aria-label="Payment split">
+        <div>Token, 10%<b id="c-token">&#8377;0</b></div>
+        <div>Advance, 40%<b id="c-adv">&#8377;0</b></div>
+        <div>Final, 50%<b id="c-final">&#8377;0</b></div>
+      </div>
+      <button type="button" class="btn btn--gold" id="c-hold">Hold this date</button>
+      <p class="note">Sample only. Nothing is charged and no date is held.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Farrista. Prices in Indian rupees. Footage from Mixkit under its free licence.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var RUPEE = '₹';
+  var UNIT = { chair: 20, table: 180, mandap: 2400, lights: 450 };
+  var NAME = { chair: 'Banquet chairs', table: 'Draped tables', mandap: 'Floral mandap', lights: 'Diya lantern pillars' };
+  var KEYS = ['chair', 'table', 'mandap', 'lights'];
+
+  /* each part of the day: its set-up, its sky and its footage */
+  var LIGHTS = [
+    { from: 0, time: 'Morning', name: 'Haldi and Mehendi', desc: 'A bright, simple courtyard for the morning ceremony.', counts: { chair: 20, table: 3, mandap: 1, lights: 2 }, sky: ['oklch(80% 0.10 75)', 'oklch(55% 0.13 45)'], ink: 'oklch(22% 0.03 40)', video: '../assets/decor-ceiling-drapes.mp4' },
+    { from: 34, time: 'Evening', name: 'Sangeet Night', desc: 'Six draped tables and lanterns that come into their own after dark.', counts: { chair: 40, table: 6, mandap: 1, lights: 3 }, sky: ['oklch(52% 0.15 30)', 'oklch(26% 0.07 300)'], ink: 'oklch(96% 0.01 85)', video: '../assets/diya-floral-offering.mp4' },
+    { from: 67, time: 'Night', name: 'Courtyard Lights', desc: 'Six lantern pillars and two tables, for the courtyard after dark.', counts: { chair: 16, table: 2, mandap: 0, lights: 6 }, sky: ['oklch(28% 0.06 290)', 'oklch(14% 0.03 280)'], ink: 'oklch(96% 0.01 85)', video: '../assets/hands-offering-diya.mp4' }
+  ];
+
+  function inr(n) { return RUPEE + Math.round(n).toLocaleString('en-IN'); }
+  function sum(c) { return KEYS.reduce(function (t, k) { return t + c[k] * UNIT[k]; }, 0); }
+  function lightFor(v) {
+    var cur = LIGHTS[0];
+    LIGHTS.forEach(function (l) { if (v >= l.from) cur = l; });
+    return cur;
+  }
+
+  var root = document.documentElement.style;
+  var body = document.body;
+  var slider = document.getElementById('sun');
+  var out = document.getElementById('sun-out');
+  var shown = null;
+  var vid = document.getElementById('m-video');
+
+  function apply(v) {
+    var l = lightFor(v);
+    root.setProperty('--sky-top', l.sky[0]);
+    root.setProperty('--sky-bottom', l.sky[1]);
+    root.setProperty('--ink', l.ink);
+    body.style.background = 'linear-gradient(180deg,' + l.sky[0] + ',' + l.sky[1] + ') fixed';
+    out.textContent = l.time;
+    if (shown === l) return;
+    shown = l;
+    document.getElementById('c-time').textContent = l.time;
+    document.getElementById('c-name').textContent = l.name;
+    document.getElementById('c-desc').textContent = l.desc;
+    document.getElementById('c-lines').innerHTML = KEYS.filter(function (k) { return l.counts[k] > 0; }).map(function (k) {
+      return '<tr><td>' + NAME[k] + ' &times; ' + l.counts[k] + '</td><td class="r"></td><td class="r num">' + inr(l.counts[k] * UNIT[k]) + '</td></tr>';
+    }).join('');
+    var t = sum(l.counts), token = Math.round(t * 0.1), adv = Math.round(t * 0.4);
+    document.getElementById('c-total').textContent = inr(t);
+    document.getElementById('c-token').textContent = inr(token);
+    document.getElementById('c-adv').textContent = inr(adv);
+    document.getElementById('c-final').textContent = inr(t - token - adv);
+    if (vid && l.video && vid.getAttribute('src') !== l.video) {
+      vid.setAttribute('src', l.video);
+      if (!reduce && fine) vid.play().catch(function () {});
+    }
+  }
+
+  slider.addEventListener('input', function () { apply(parseInt(this.value, 10)); });
+  apply(0);
+
+  var hold = document.getElementById('c-hold');
+  hold.addEventListener('click', function () {
+    this.textContent = 'Sample: no date is held';
+    this.disabled = true;
+  });
+
+  /* the footage pauses when the card leaves the screen */
+  if (vid && !reduce && fine) {
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) vid.play().catch(function () {}); else vid.pause();
+    }, { threshold: 0.3 }).observe(vid);
+  }
+})();
+</script>
+<script src="fx/plan.js" defer data-bg="#2a1a14" data-ink="#f6ecdf" data-muted="#cdbba8" data-accent="#e8ad3c" data-accent-ink="#2a1a14" data-rule="#5a4234" data-heading="Build the day you pick, or choose a package."></script>
+</body>
+</html>
