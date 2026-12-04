@@ -242,7 +242,6 @@
       height: 100%;
       object-fit: cover;
       object-position: 56% 42%;
-      will-change: transform, opacity;
       transform-origin: center center;
     }
 
@@ -666,7 +665,7 @@
     .canvas-stage.mode-move { cursor: crosshair; }
     .canvas-stage:active { cursor: grabbing; }
 
-    #studio-canvas { display: block; width: 100%; height: 100%; }
+    #studio-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
     .viewport-hint {
       position: absolute;
@@ -1007,7 +1006,7 @@
       <div class="section-header">
         <h2 class="heading-lg">Walk around your wedding courtyard in 3D.</h2>
         <p class="body-muted">
-          Switch lighting between Shaadi Night, Sangeet Dusk, and Haldi Morning, or drag mandaps and tables directly on the floor.
+          Switch lighting between Shaadi Night, Sangeet Dusk, and Haldi Morning, or drag mandaps, tables, and individual chairs directly on the floor.
         </p>
       </div>
 
@@ -1161,6 +1160,7 @@
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
     // 1. Navbar scroll state
     const navbar = document.getElementById('navbar');
@@ -1202,6 +1202,14 @@
       });
     }
 
+    let heroVisible = true;
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      if (!heroVideo) return;
+      if (!heroVisible) heroVideo.pause();
+      else if (heroVideo.currentTime < SETTLE_TIME) heroVideo.play().catch(() => {});
+    }).observe(document.getElementById('hero'));
+
     if (window.gsap && !prefersReducedMotion) {
       gsap.registerPlugin(ScrollTrigger);
 
@@ -1240,7 +1248,7 @@
       });
 
       // Layered Hero Parallax (video sinks, foreground UI lifts at different speeds)
-      gsap.to('.hero-subject-wrap', {
+      if (!isCoarsePointer) gsap.to('.hero-subject-wrap', {
         y: 64,
         ease: 'none',
         scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
@@ -1320,7 +1328,7 @@
     }
 
     // Subtle Mouse-Reactive Depth Parallax on Hero Video
-    if (!prefersReducedMotion && heroVideo) {
+    if (!prefersReducedMotion && !isCoarsePointer && heroVideo) {
       document.getElementById('hero').addEventListener('pointermove', (e) => {
         const x = (e.clientX / window.innerWidth - 0.5) * 10;
         const y = (e.clientY / window.innerHeight - 0.5) * 8;
@@ -1413,7 +1421,7 @@
       if (!window.THREE) return;
       const canvas = document.getElementById('hero-canvas');
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(isCoarsePointer ? 1 : Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
       const scene = new THREE.Scene();
@@ -1440,6 +1448,7 @@
 
       function animate(now) {
         requestAnimationFrame(animate);
+        if (!heroVisible) return;
         if (!prefersReducedMotion) {
           pts.rotation.y += 0.0006;
           pts.position.y = Math.sin(now * 0.0007) * 0.14;
@@ -1457,7 +1466,7 @@
       const hint = document.getElementById('viewport-hint');
 
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(isCoarsePointer ? 1 : Math.min(window.devicePixelRatio, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1529,7 +1538,7 @@
       scene.add(itemGroup);
       let draggableRoots = [];
       let lanternFlames = [];
-      const customOffsets = { mandap: [], table: [], lights: [] };
+      const customOffsets = { mandap: [], table: [], lights: [], chair: [] };
 
       const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6b85c, roughness: 0.25, metalness: 0.85 });
       const sindoorMat = new THREE.MeshStandardMaterial({ color: 0x9e1f32, roughness: 0.75 });
@@ -1609,25 +1618,43 @@
         return g;
       }
 
+      const chairBackShape = new THREE.Shape();
+      chairBackShape.moveTo(-0.17, 0);
+      chairBackShape.lineTo(0.17, 0);
+      chairBackShape.lineTo(0.17, 0.36);
+      chairBackShape.quadraticCurveTo(0.17, 0.47, 0, 0.47);
+      chairBackShape.quadraticCurveTo(-0.17, 0.47, -0.17, 0.36);
+      chairBackShape.lineTo(-0.17, 0);
+      const chairBackGeo = new THREE.ExtrudeGeometry(chairBackShape, { depth: 0.018, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2, curveSegments: 16 });
+      const chairLegGeo = new THREE.CylinderGeometry(0.014, 0.02, 0.44, 10);
+
       function createChair(x, z, rotY) {
         const g = new THREE.Group();
         g.position.set(x, 0, z);
         g.rotation.y = rotY;
-        const seat = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.06, 0.4), ivoryMat);
-        seat.position.y = 0.44;
-        seat.castShadow = true;
-        const back = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.48, 0.05), goldMat);
-        back.position.set(0, 0.68, -0.18);
-        back.castShadow = true;
-        g.add(seat, back);
 
-        const legGeo = new THREE.CylinderGeometry(0.02, 0.02, 0.41, 8);
-        [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]].forEach(([lx, lz]) => {
-          const leg = new THREE.Mesh(legGeo, goldMat);
-          leg.position.set(lx, 0.205, lz);
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.025, 0.4), goldMat);
+        frame.position.y = 0.45;
+        frame.castShadow = true;
+        g.add(frame);
+
+        const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.035, 0.34), ivoryMat);
+        cushion.position.y = 0.478;
+        cushion.castShadow = true;
+        g.add(cushion);
+
+        [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(chairLegGeo, goldMat);
+          leg.position.set(lx, 0.22, lz);
           leg.castShadow = true;
           g.add(leg);
         });
+
+        const back = new THREE.Mesh(chairBackGeo, goldMat);
+        back.position.set(0, 0.46, -0.2);
+        back.rotation.x = -0.08;
+        back.castShadow = true;
+        g.add(back);
         return g;
       }
 
@@ -1725,19 +1752,23 @@
         }
 
         const perTable = Math.ceil(state.counts.chair / Math.max(tablePositions.length, 1));
-        let placed = 0;
-        for (let ti = 0; ti < tablePositions.length && placed < state.counts.chair; ti++) {
-          const [tx, tz] = tablePositions[ti];
-          for (let ci = 0; ci < perTable && placed < state.counts.chair; ci++) {
-            const a = (ci / perTable) * Math.PI * 2;
-            itemGroup.add(createChair(tx + Math.cos(a) * 1.15, tz + Math.sin(a) * 1.15, -a + Math.PI / 2));
-            placed++;
+        for (let i = 0; i < state.counts.chair; i++) {
+          let def;
+          let a;
+          if (tablePositions.length) {
+            const ti = Math.floor(i / perTable);
+            const [tx, tz] = tablePositions[ti];
+            a = ((i % perTable) / perTable) * Math.PI * 2;
+            def = [tx + Math.cos(a) * 1.15, tz + Math.sin(a) * 1.15];
+          } else {
+            a = (i / state.counts.chair) * Math.PI * 2;
+            def = [Math.cos(a) * 3.8, Math.sin(a) * 3.8 + 1.5];
           }
-        }
-        while (placed < state.counts.chair) {
-          const a = (placed / state.counts.chair) * Math.PI * 2;
-          itemGroup.add(createChair(Math.cos(a) * 3.8, Math.sin(a) * 3.8 + 1.5, -a + Math.PI / 2));
-          placed++;
+          const pos = customOffsets.chair[i] || def;
+          const c = createChair(pos[0], pos[1], -a + Math.PI / 2);
+          c.userData = { draggable: true, kind: 'chair', index: i };
+          itemGroup.add(c);
+          draggableRoots.push(c);
         }
 
         for (let i = 0; i < state.counts.lights; i++) {
@@ -1785,7 +1816,7 @@
         state.counts.table = selectedPkg.table;
         state.counts.mandap = selectedPkg.mandap;
         state.counts.lights = selectedPkg.lights;
-        customOffsets.mandap = []; customOffsets.table = []; customOffsets.lights = [];
+        customOffsets.mandap = []; customOffsets.table = []; customOffsets.lights = []; customOffsets.chair = [];
         applyTier(selectedPkg.tier);
         rebuildScene();
         updatePricing();
@@ -1821,12 +1852,12 @@
           btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
           state.mode = btn.dataset.mode;
           stage.classList.toggle('mode-move', state.mode === 'move');
-          hint.textContent = state.mode === 'move' ? 'Drag any mandap, table, or lantern' : 'Drag to rotate 360°';
+          hint.textContent = state.mode === 'move' ? 'Drag any mandap, table, chair, or lantern' : 'Drag to rotate 360°';
         });
       });
 
       document.getElementById('reset-layout').addEventListener('click', () => {
-        customOffsets.mandap = []; customOffsets.table = []; customOffsets.lights = [];
+        customOffsets.mandap = []; customOffsets.table = []; customOffsets.lights = []; customOffsets.chair = [];
         rebuildScene();
       });
 
@@ -1894,8 +1925,12 @@
       rebuildScene();
       updatePricing();
 
+      let studioVisible = true;
+      new IntersectionObserver(([entry]) => { studioVisible = entry.isIntersecting; }).observe(stage);
+
       function renderLoop() {
         requestAnimationFrame(renderLoop);
+        if (!studioVisible) return;
         if (state.autoSpin && !dragging) orbit.theta += 0.0018;
         camera.position.x = orbit.target.x + orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta);
         camera.position.y = orbit.target.y + orbit.radius * Math.cos(orbit.phi);
