@@ -1485,8 +1485,16 @@
       const sunLight = new THREE.DirectionalLight(0xffdfb0, 1.8);
       sunLight.position.set(10, 14, 8);
       sunLight.castShadow = true;
-      sunLight.shadow.mapSize.width = 1024;
-      sunLight.shadow.mapSize.height = 1024;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.camera.left = -10;
+      sunLight.shadow.camera.right = 10;
+      sunLight.shadow.camera.top = 10;
+      sunLight.shadow.camera.bottom = -10;
+      sunLight.shadow.camera.near = 1;
+      sunLight.shadow.camera.far = 40;
+      sunLight.shadow.camera.updateProjectionMatrix();
+      sunLight.shadow.bias = -0.0005;
       scene.add(sunLight);
 
       const floor = new THREE.Mesh(
@@ -1598,6 +1606,14 @@
         back.position.set(0, 0.68, -0.18);
         back.castShadow = true;
         g.add(seat, back);
+
+        const legGeo = new THREE.CylinderGeometry(0.02, 0.02, 0.41, 8);
+        [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]].forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(legGeo, goldMat);
+          leg.position.set(lx, 0.205, lz);
+          leg.castShadow = true;
+          g.add(leg);
+        });
         return g;
       }
 
